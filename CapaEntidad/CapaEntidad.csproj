@@ -41,12 +41,15 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DTOs\DtoCambiarPasswordUsuario.cs" />
+    <Compile Include="DTOs\DtoGuardarUsuario.cs" />
+    <Compile Include="DTOs\DtoRol.cs" />
+    <Compile Include="DTOs\DtoUsuarioListado.cs" />
+    <Compile Include="DTOs\DtoUsuarioLogin.cs" />
+    <Compile Include="Entidades\EUsuario.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Responses\Respuesta.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="DTOs\" />
-    <Folder Include="Entidades\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

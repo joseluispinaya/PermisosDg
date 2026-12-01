@@ -5,6 +5,8 @@
 
 body.auth-body {
     min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
     background: radial-gradient(ellipse at center, #1c0e48 0%, #0B0521 100%);
     color: #e2e8f0;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -12,6 +14,8 @@ body.auth-body {
 
 /* Authentication Card */
 .auth-card {
+    position: relative;
+    margin-top: 3.25rem;
     background-color: #120935;
     color: #e2e8f0;
     border-top: 4px solid #0d6efd !important;
@@ -21,14 +25,34 @@ body.auth-body {
 
 /* Floating Logo on Card Top Border */
 .auth-logo {
+    position: absolute;
+    top: -4.25rem;
+    left: 50%;
+    width: 100%;
+    transform: translateX(-50%);
     z-index: 10;
 }
 
 .auth-logo img,
 .auth-logo-img {
-    width: 120px;
+    width: 112px;
+    max-width: 40vw;
+    max-height: 112px;
     height: auto;
     display: block;
+}
+
+.auth-card .card-body {
+    padding: 3.8rem 1.5rem 1.5rem;
+}
+
+.auth-heading {
+    margin-bottom: 1.65rem;
+}
+
+.auth-heading p {
+    color: #8f88aa;
+    font-size: 0.85rem;
 }
 
 .auth-card .card-title {
@@ -39,7 +63,7 @@ body.auth-body {
 /* Form Controls */
 .auth-card .form-label {
     color: #cbd5e1;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-weight: 500;
 }
 
@@ -48,7 +72,7 @@ body.auth-body {
     border: 1px solid rgba(255, 255, 255, 0.15);
     color: #ffffff;
     border-radius: 0.5rem;
-    padding: 0.65rem 0.85rem;
+    padding: 0.62rem 0.8rem;
     transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, background-color 0.15s ease-in-out;
 }
 
@@ -76,8 +100,21 @@ body.auth-body {
     color: rgba(255, 255, 255, 0.6);
     border-top-right-radius: 0.5rem;
     border-bottom-right-radius: 0.5rem;
-    padding: 0.65rem 0.85rem;
+    padding: 0.62rem 0.8rem;
     transition: all 0.15s ease-in-out;
+}
+
+.auth-field + .auth-field {
+    margin-top: 1.15rem;
+}
+
+.auth-options {
+    margin-top: 1.15rem;
+    margin-bottom: 1.45rem;
+}
+
+.auth-options a {
+    font-size: 0.8rem;
 }
 
 .auth-card .btn-password-toggle:hover,
@@ -128,11 +165,40 @@ body.auth-body {
 
 /* Buttons */
 .auth-card .btn-primary {
-    padding: 0.7rem 1.25rem;
+    padding: 0.68rem 1.25rem;
     font-weight: 600;
     border-radius: 0.5rem;
     box-shadow: 0 4px 12px rgba(13, 110, 253, 0.35);
     transition: all 0.2s ease-in-out;
+}
+
+@media (max-width: 575.98px) {
+    .auth-card {
+        margin-top: 2.8rem;
+    }
+
+    .auth-card .card-body {
+        padding: 3.45rem 1.15rem 1.25rem;
+    }
+
+    .auth-logo {
+        top: -3.75rem;
+    }
+
+    .auth-logo img,
+    .auth-logo-img {
+        width: 96px;
+        max-height: 96px;
+    }
+
+    .auth-options {
+        align-items: flex-start !important;
+        gap: 0.75rem;
+    }
+
+    .auth-options a {
+        text-align: right;
+    }
 }
 
 .auth-card .btn-primary:hover {
