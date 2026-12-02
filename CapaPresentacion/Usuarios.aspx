@@ -42,20 +42,55 @@
     </div>
 
     <!-- INICIO DEL MODAL PARA NUEVO / EDITAR USUARIO -->
-    <div class="modal fade" id="modalUsuario" tabindex="-1" aria-labelledby="modalStandardLabel" aria-hidden="true">
+    <div class="modal fade" id="modalUsuario" tabindex="-1" aria-labelledby="modalUsuarioLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title fw-bold" id="modalStandardLabel">
-                        <i class="fas fa-info-circle text-primary me-2"></i>Modal Usuario
+                    <h5 class="modal-title fw-bold" id="modalUsuarioLabel">
+                        <i class="fas fa-user-cog text-primary me-2"></i>Registrar Usuario
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
 
                 <div class="modal-body">
-                    <p class="mb-0">
-                        Para este modal es para el registro y edicion de usuarios no se debe usar la etiqueta form 
-                    </p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="txtNombres" class="form-label fw-semibold small">Nombres</label>
+                            <input type="text" class="form-control" id="txtNombres" maxlength="100" placeholder="Ingrese nombres">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="txtApellidos" class="form-label fw-semibold small">Apellidos</label>
+                            <input type="text" class="form-control" id="txtApellidos" maxlength="100" placeholder="Ingrese apellidos">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="txtNroCi" class="form-label fw-semibold small">Nro. Cédula de Identidad</label>
+                            <input type="text" class="form-control" id="txtNroCi" maxlength="20" placeholder="Ingrese número de CI">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="txtCorreo" class="form-label fw-semibold small">Correo Electrónico</label>
+                            <input type="email" class="form-control" id="txtCorreo" maxlength="150" placeholder="usuario@correo.com">
+                        </div>
+
+                        <div class="col-md-8">
+                            <label for="cboRol" class="form-label fw-semibold small">Rol</label>
+                            <select id="cboRol" class="form-select">
+                                <option value="0">Seleccione un rol</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-end">
+                            <div class="form-check form-switch mb-2">
+                                <input class="form-check-input" type="checkbox" id="chkActivo" checked>
+                                <label class="form-check-label fw-semibold small" for="chkActivo">Usuario Activo</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div id="lblPasswordInfo" class="alert alert-info py-2 px-3 mb-0" role="alert">
+                                <i class="fas fa-key me-2"></i>La contraseña inicial del usuario será su número de C.I.
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="modal-footer">
