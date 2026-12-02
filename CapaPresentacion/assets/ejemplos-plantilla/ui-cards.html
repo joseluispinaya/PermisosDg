@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El_Zero_Byte - Tarjetas (Cards)</title>
+
+    <!-- Config (Theme Early Init) -->
+    <script src="assets/js/config.js"></script>
+
+    <!-- Vendors Base -->
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/css/all.min.css" rel="stylesheet" />
+
+    <!-- Plugins Específicos (Solo si se usan en la página, ej. Datatables) -->
+
+    <!-- Template CSS -->
+    <link href="assets/css/app.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div id="app" class="app">
+        <!-- Header -->
+        <header id="header" class="header navbar navbar-expand bg-body border-bottom fixed-top px-3">
+            <div class="container-fluid px-0">
+                <!-- Hamburger Button -->
+                <button class="btn btn-outline-secondary me-3" id="sidebar-toggle" type="button"
+                    aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <!-- Brand visible on mobile view -->
+                <span class="navbar-brand d-md-none fw-bold mb-0">El_Zero_Byte</span>
+
+                <!-- Header Actions (Dark/Light Switch & Profile Dropdown) -->
+                <ul class="navbar-nav ms-auto align-items-center gap-3">
+                    <!-- Toggle Dark/Light Mode -->
+                    <li class="nav-item">
+                        <div class="form-check form-switch m-0 d-flex align-items-center">
+                            <input class="form-check-input" type="checkbox" role="switch" id="theme-toggle">
+                            <label class="form-check-label ms-2 d-none d-sm-inline" for="theme-toggle">
+                                <i class="fas fa-moon text-muted me-1"></i>Modo Oscuro
+                            </label>
+                        </div>
+                    </li>
+
+                    <!-- User Profile Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 p-0 text-decoration-none"
+                            href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="assets/img/user/user-1.jpg" alt="Avatar" class="rounded-circle border" width="36"
+                                height="36">
+                            <span class="d-none d-sm-inline fw-semibold text-body">Usuario Demo</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="userDropdown">
+                            <li class="dropdown-header">
+                                <h6 class="mb-0 text-truncate">Usuario Demo</h6>
+                                <small class="text-muted">admin@elzerobyte.com</small>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2" href="#">
+                                    <i class="fas fa-user fa-fw text-muted"></i>
+                                    <span>Mi Perfil</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2" href="#">
+                                    <i class="fas fa-cog fa-fw text-muted"></i>
+                                    <span>Configuración</span>
+                                </a>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2 text-danger" href="#">
+                                    <i class="fas fa-sign-out-alt fa-fw"></i>
+                                    <span>Cerrar Sesión</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </header>
+
+        <!-- Sidenav -->
+        <aside id="sidebar" class="sidebar">
+            <!-- Brand / Logo text -->
+            <div class="sidebar-header d-flex align-items-center px-3 py-3 border-bottom">
+                <a href="index.html"
+                    class="sidebar-brand text-decoration-none d-flex align-items-center gap-2 text-white">
+                    <i class="fas fa-cube text-primary"></i>
+                    <span class="fs-5 fw-bold">El_Zero_Byte</span>
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="sidebar-nav py-3">
+                <ul class="nav flex-column px-2 gap-1">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link text-white-50 d-flex align-items-center gap-2">
+                            <i class="fas fa-tachometer-alt fa-fw"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link text-white-50 d-flex align-items-center gap-2">
+                            <i class="fas fa-users fa-fw"></i>
+                            <span>Usuarios</span>
+                        </a>
+                    </li>
+
+                    <!-- Elementos UI (Dropdown Collapse) -->
+                    <li class="nav-item has-submenu">
+                        <a class="nav-link text-white d-flex align-items-center gap-2" href="#uiElementsSubmenu"
+                            data-bs-toggle="collapse" role="button" aria-expanded="true"
+                            aria-controls="uiElementsSubmenu">
+                            <i class="fas fa-layer-group fa-fw text-primary"></i>
+                            <span class="fw-semibold">Elementos UI</span>
+                            <i class="fas fa-chevron-down ms-auto sidebar-arrow"></i>
+                        </a>
+                        <div class="collapse show" id="uiElementsSubmenu">
+                            <ul class="nav flex-column sidebar-submenu">
+                                <li class="nav-item">
+                                    <a href="ui-general.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>General</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="ui-cards.html" class="nav-link active d-flex align-items-center gap-2">
+                                        <i class="fas fa-circle fa-xs me-1"></i>
+                                        <span>Tarjetas</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="ui-buttons.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Botones</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="ui-modal-sweet.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Modal &amp; SweetAlert</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Formularios (Dropdown Collapse) -->
+                    <li class="nav-item has-submenu">
+                        <a class="nav-link text-white-50 d-flex align-items-center gap-2 collapsed" href="#formsSubmenu" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="formsSubmenu">
+                            <i class="fas fa-list-ol fa-fw"></i>
+                            <span>Formularios</span>
+                            <i class="fas fa-chevron-down ms-auto sidebar-arrow"></i>
+                        </a>
+                        <div class="collapse" id="formsSubmenu">
+                            <ul class="nav flex-column sidebar-submenu">
+                                <li class="nav-item">
+                                    <a href="form-elements.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Básicos</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="form-plugins.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Complementos</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="form-file-upload.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Archivos</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <!-- Autenticación (Dropdown Collapse) -->
+                    <li class="nav-item has-submenu">
+                        <a class="nav-link text-white-50 d-flex align-items-center gap-2 collapsed" href="#authSubmenu"
+                            data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="authSubmenu">
+                            <i class="fas fa-key fa-fw"></i>
+                            <span>Autenticación</span>
+                            <i class="fas fa-chevron-down ms-auto sidebar-arrow"></i>
+                        </a>
+                        <div class="collapse" id="authSubmenu">
+                            <ul class="nav flex-column sidebar-submenu">
+                                <li class="nav-item">
+                                    <a href="auth-login.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Login</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="auth-register.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Registro</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="auth-recoverpw.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Recuperar</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a href="table_datatable.html" class="nav-link text-white-50 d-flex align-items-center gap-2">
+                            <i class="fas fa-table fa-fw"></i>
+                            <span>Tablas</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link text-white-50 d-flex align-items-center gap-2">
+                            <i class="fas fa-cog fa-fw"></i>
+                            <span>Configuración</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Sidebar Mobile Backdrop -->
+        <div class="sidebar-backdrop"></div>
+
+        <!-- Content Area -->
+        <main id="content" class="content">
+            <div class="container-fluid p-4">
+                <!-- Page Title -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+                    <div>
+                        <h1 class="h3 fw-bold mb-1">Tarjetas (Cards)</h1>
+                        <p class="text-muted mb-0">Galería de tarjetas de Bootstrap 5 con estilos, bordes temáticos y
+                            estructuras adaptativas.</p>
+                    </div>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0">
+                            <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Inicio</a>
+                            </li>
+                            <li class="breadcrumb-item">Elementos UI</li>
+                            <li class="breadcrumb-item active" aria-current="page">Tarjetas</li>
+                        </ol>
+                    </nav>
+                </div>
+
+                <!-- 1. BÁSICOS & GRID -->
+                <section class="mb-5">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h4 class="fw-bold mb-0">
+                            <i class="fas fa-th-large text-primary me-2"></i>Básicos &amp; Grid
+                        </h4>
+                        <span class="badge bg-primary bg-opacity-10 text-primary">4 Columnas</span>
+                    </div>
+                    <p class="text-muted">Diseño base con encabezados, contenido fluido y llamadas a la acción con
+                        distribución responsiva.</p>
+
+                    <div class="row g-4">
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="card shadow rounded-4 h-100">
+                                <div class="card-body d-flex flex-column">
+                                    <div class="mb-2">
+                                        <span class="badge bg-primary">Novedad</span>
+                                    </div>
+                                    <h5 class="card-title fw-bold">Plan Estándar</h5>
+                                    <p class="card-text text-muted flex-grow-1">
+                                        Ideal para equipos pequeños que inician su gestión de proyectos con métricas en
+                                        tiempo real.
+                                    </p>
+                                    <a href="#" class="btn btn-primary rounded-pill mt-3">Comenzar</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="card shadow rounded-4 h-100">
+                                <div class="card-body d-flex flex-column">
+                                    <div class="mb-2">
+                                        <span class="badge bg-success">Popular</span>
+                                    </div>
+                                    <h5 class="card-title fw-bold">Plan Pro</h5>
+                                    <p class="card-text text-muted flex-grow-1">
+                                        Funcionalidades avanzadas, reportes automatizados y soporte prioritario 24/7
+                                        para tu empresa.
+                                    </p>
+                                    <a href="#" class="btn btn-success rounded-pill mt-3">Adquirir Pro</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="card shadow rounded-4 h-100">
+                                <div class="card-body d-flex flex-column">
+                                    <div class="mb-2">
+                                        <span class="badge bg-warning text-dark">Empresas</span>
+                                    </div>
+                                    <h5 class="card-title fw-bold">Corporativo</h5>
+                                    <p class="card-text text-muted flex-grow-1">
+                                        Infraestructura dedicada, seguridad de grado bancario y personalizaciones a
+                                        medida.
+                                    </p>
+                                    <a href="#" class="btn btn-warning rounded-pill text-dark mt-3">Contactar</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="card shadow rounded-4 h-100">
+                                <div class="card-body d-flex flex-column">
+                                    <div class="mb-2">
+                                        <span class="badge bg-info text-dark">Gratis</span>
+                                    </div>
+                                    <h5 class="card-title fw-bold">Desarrollo</h5>
+                                    <p class="card-text text-muted flex-grow-1">
+                                        Entorno sandbox para pruebas de integración de APIs y prototipado rápido de
+                                        software.
+                                    </p>
+                                    <a href="#" class="btn btn-outline-info rounded-pill mt-3">Probar Demo</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="my-5">
+
+                <!-- 2. BORDES DE COLOR -->
+                <section class="mb-5">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h4 class="fw-bold mb-0">
+                            <i class="fas fa-palette text-success me-2"></i>Bordes de Color
+                        </h4>
+                        <span class="badge bg-success bg-opacity-10 text-success">border-top border-4</span>
+                    </div>
+                    <p class="text-muted">Acentos visuales con bordes superiores gruesos que categorizan métricas o
+                        estados críticos.</p>
+
+                    <div class="row g-4">
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="card shadow border-top border-4 border-primary rounded-4 h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <h6 class="text-uppercase text-muted fw-bold small mb-0">Ventas Totales</h6>
+                                        <i class="fas fa-shopping-cart text-primary fa-lg"></i>
+                                    </div>
+                                    <h3 class="fw-bold mb-1">$45,820</h3>
+                                    <span class="text-success small fw-semibold">
+                                        <i class="fas fa-arrow-up me-1"></i>+14.8% este mes
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="card shadow border-top border-4 border-success rounded-4 h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <h6 class="text-uppercase text-muted fw-bold small mb-0">Nuevos Clientes</h6>
+                                        <i class="fas fa-user-plus text-success fa-lg"></i>
+                                    </div>
+                                    <h3 class="fw-bold mb-1">1,432</h3>
+                                    <span class="text-success small fw-semibold">
+                                        <i class="fas fa-arrow-up me-1"></i>+8.2% este mes
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="card shadow border-top border-4 border-warning rounded-4 h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <h6 class="text-uppercase text-muted fw-bold small mb-0">Tickets Pendientes</h6>
+                                        <i class="fas fa-life-ring text-warning fa-lg"></i>
+                                    </div>
+                                    <h3 class="fw-bold mb-1">28</h3>
+                                    <span class="text-warning small fw-semibold">
+                                        <i class="fas fa-clock me-1"></i>4 requieren atención
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="card shadow border-top border-4 border-danger rounded-4 h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <h6 class="text-uppercase text-muted fw-bold small mb-0">Tasa de Rebote</h6>
+                                        <i class="fas fa-chart-pie text-danger fa-lg"></i>
+                                    </div>
+                                    <h3 class="fw-bold mb-1">2.4%</h3>
+                                    <span class="text-danger small fw-semibold">
+                                        <i class="fas fa-arrow-down me-1"></i>-0.6% mejora
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="my-5">
+
+                <!-- 3. CON IMÁGENES -->
+                <section class="mb-5">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h4 class="fw-bold mb-0">
+                            <i class="fas fa-image text-info me-2"></i>Con Imágenes
+                        </h4>
+                        <span class="badge bg-info bg-opacity-10 text-info">rounded-top-4</span>
+                    </div>
+                    <p class="text-muted">Imágenes adaptadas de forma armónica a las esquinas superiores redondeadas de
+                        las tarjetas.</p>
+
+                    <div class="row g-4">
+                        <div class="col-12 col-md-6 col-xl-4">
+                            <div class="card shadow rounded-4 h-100 overflow-hidden">
+                                <div class="bg-body-secondary text-center py-4 rounded-top-4">
+                                    <img src="assets/img/logo-sm.png" class="img-fluid rounded-top-4"
+                                        style="max-height: 90px;" alt="Logo El_Zero_Byte">
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Ecosistema El_Zero_Byte</h5>
+                                    <p class="card-text text-muted flex-grow-1">
+                                        Módulos preconstruidos optimizados para desarrollo ágil y alto rendimiento en
+                                        plataformas empresariales.
+                                    </p>
+                                    <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <span class="text-muted small"><i class="far fa-clock me-1"></i>Actualizado
+                                            hoy</span>
+                                        <a href="#" class="btn btn-sm btn-outline-primary rounded-pill">Explorar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-xl-4">
+                            <div class="card shadow rounded-4 h-100 overflow-hidden">
+                                <div class="bg-primary bg-opacity-10 text-center py-4 rounded-top-4">
+                                    <img src="https://libreriaconavi.com/imgprod/mouseBt.jpeg"
+                                        class="img-fluid rounded-top-4" style="max-height: 90px;"
+                                        alt="Logo El_Zero_Byte">
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Componentes UI Premium</h5>
+                                    <p class="card-text text-muted flex-grow-1">
+                                        Integración nativa con Bootstrap 5.3.3 y compatibilidad total con temas claros y
+                                        oscuros sincronizados.
+                                    </p>
+                                    <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <span class="text-muted small"><i class="far fa-check-circle me-1"></i>Versión
+                                            2.0</span>
+                                        <a href="#" class="btn btn-sm btn-primary rounded-pill">Ver Docs</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-xl-4">
+                            <div class="card shadow rounded-4 h-100 overflow-hidden">
+                                <div class="bg-dark bg-opacity-10 text-center py-4 rounded-top-4">
+                                    <img src="assets/img/logo-sm.png" class="img-fluid rounded-top-4"
+                                        style="max-height: 90px;" alt="Logo El_Zero_Byte">
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">Plugins Especializados</h5>
+                                    <p class="card-text text-muted flex-grow-1">
+                                        Soporte para DataTables, Select2, SweetAlert2 y datepickers listos para
+                                        producción sin dependencias CDN.
+                                    </p>
+                                    <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <span class="text-muted small"><i class="fas fa-bolt text-warning me-1"></i>Plug
+                                            &amp; Play</span>
+                                        <a href="table_datatable.html"
+                                            class="btn btn-sm btn-outline-secondary rounded-pill">Ver Tablas</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="my-5">
+
+                <!-- 4. HORIZONTALES -->
+                <section class="mb-5">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h4 class="fw-bold mb-0">
+                            <i class="fas fa-arrows-alt-h text-warning me-2"></i>Horizontales
+                        </h4>
+                        <span class="badge bg-warning bg-opacity-10 text-warning">Grid g-0</span>
+                    </div>
+                    <p class="text-muted">Diseño apaisado donde la imagen acompaña lateralmente al contenido
+                        descriptivo.</p>
+
+                    <div class="row g-4">
+                        <div class="col-12 col-lg-6">
+                            <div class="card shadow rounded-4 overflow-hidden h-100">
+                                <div class="row g-0 h-100 align-items-center">
+                                    <div
+                                        class="col-md-4 bg-body-secondary d-flex align-items-center justify-content-center p-4 h-100">
+                                        <img src="https://libreriaconavi.com/imgprod/mouseBt.jpeg"
+                                            class="img-fluid rounded" style="max-height: 80px;" alt="Miniatura">
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="card-body p-4">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="badge bg-primary-subtle text-primary">Arquitectura</span>
+                                                <small class="text-muted">Hace 2 horas</small>
+                                            </div>
+                                            <h5 class="card-title fw-bold mb-2">Microservicios y Alta Concurrencia</h5>
+                                            <p class="card-text text-muted small">
+                                                Optimización de recursos y balanceo de carga para sistemas de misión
+                                                crítica con alta tolerancia a fallos.
+                                            </p>
+                                            <a href="#" class="btn btn-sm btn-primary rounded-pill">Leer Artículo</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6">
+                            <div class="card shadow rounded-4 overflow-hidden h-100">
+                                <div class="row g-0 h-100 align-items-center">
+                                    <div
+                                        class="col-md-4 bg-primary bg-opacity-10 d-flex align-items-center justify-content-center p-4 h-100">
+                                        <img src="assets/img/logo-sm.png" class="img-fluid rounded"
+                                            style="max-height: 80px;" alt="Miniatura">
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="card-body p-4">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="badge bg-success-subtle text-success">UI/UX Design</span>
+                                                <small class="text-muted">Ayer</small>
+                                            </div>
+                                            <h5 class="card-title fw-bold mb-2">Sistemas de Diseño Reactivos</h5>
+                                            <p class="card-text text-muted small">
+                                                Pautas de accesibilidad WCAG y consistencia visual en interfaces de
+                                                usuario complejas y paneles administrativos.
+                                            </p>
+                                            <a href="#" class="btn btn-sm btn-outline-success rounded-pill">Ver Guía</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="my-5">
+
+                <!-- 5. PERFIL & DISEÑO CUSTOM -->
+                <section class="mb-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h4 class="fw-bold mb-0">
+                            <i class="fas fa-user-circle text-info me-2"></i>Perfil &amp; Diseño Custom
+                        </h4>
+                        <span class="badge bg-primary bg-opacity-10 text-primary">Tarjeta de Perfil</span>
+                    </div>
+                    <p class="text-muted">Tarjeta de perfil enriquecida con métricas, avatar estilizado, estado y
+                        acciones directas.</p>
+
+                    <div class="row g-4">
+                        <div class="col-12 col-md-6 col-xl-4">
+                            <div class="card shadow rounded-4 text-center overflow-hidden">
+                                <!-- Banner Header -->
+                                <div class="bg-primary py-4 position-relative"
+                                    style="background: linear-gradient(135deg, #0B0521 0%, #1e1b4b 100%);">
+                                    <span class="badge bg-success position-absolute top-0 end-0 m-3">
+                                        <i class="fas fa-circle fa-xs me-1"></i>En Línea
+                                    </span>
+                                </div>
+                                <div class="card-body pt-0 px-4 pb-4">
+                                    <!-- Avatar superpuesto -->
+                                    <div class="position-relative d-inline-block" style="margin-top: -45px;">
+                                        <img src="assets/img/user/user-1.jpg" alt="Foto de Perfil"
+                                            class="rounded-circle border border-4 border-body shadow" width="90"
+                                            height="90">
+                                    </div>
+
+                                    <h5 class="fw-bold mt-3 mb-0">María González</h5>
+                                    <p class="text-muted small mb-3">Desarrolladora Full Stack Senior</p>
+
+                                    <!-- Estadísticas del perfil -->
+                                    <div
+                                        class="row g-0 py-3 my-2 border-top border-bottom rounded-3 bg-body-secondary bg-opacity-50">
+                                        <div class="col-4 border-end">
+                                            <h6 class="fw-bold mb-0">48</h6>
+                                            <small class="text-muted small">Proyectos</small>
+                                        </div>
+                                        <div class="col-4 border-end">
+                                            <h6 class="fw-bold mb-0">2.4k</h6>
+                                            <small class="text-muted small">Seguidores</small>
+                                        </div>
+                                        <div class="col-4">
+                                            <h6 class="fw-bold mb-0">4.9</h6>
+                                            <small class="text-muted small">Rating</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Botones de Acción -->
+                                    <div class="d-flex gap-2 mt-3">
+                                        <button type="button" class="btn btn-primary flex-fill rounded-pill">
+                                            <i class="fas fa-user-plus me-1"></i>Seguir
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary flex-fill rounded-pill">
+                                            <i class="fas fa-envelope me-1"></i>Mensaje
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-xl-4">
+                            <div class="card shadow rounded-4 text-center overflow-hidden">
+                                <!-- Banner Header -->
+                                <div class="py-4 position-relative"
+                                    style="background: linear-gradient(135deg, #1e3a8a 0%, #0d9488 100%);">
+                                    <span class="badge bg-secondary position-absolute top-0 end-0 m-3">
+                                        <i class="fas fa-moon fa-xs me-1"></i>Ausente
+                                    </span>
+                                </div>
+                                <div class="card-body pt-0 px-4 pb-4">
+                                    <!-- Avatar superpuesto -->
+                                    <div class="position-relative d-inline-block" style="margin-top: -45px;">
+                                        <img src="assets/img/user/user-2.jpg" alt="Foto de Perfil"
+                                            class="rounded-circle border border-4 border-body shadow" width="90"
+                                            height="90">
+                                    </div>
+
+                                    <h5 class="fw-bold mt-3 mb-0">Alejandro Silva</h5>
+                                    <p class="text-muted small mb-3">Diseñador UI/UX &amp; Product Lead</p>
+
+                                    <!-- Estadísticas del perfil -->
+                                    <div
+                                        class="row g-0 py-3 my-2 border-top border-bottom rounded-3 bg-body-secondary bg-opacity-50">
+                                        <div class="col-4 border-end">
+                                            <h6 class="fw-bold mb-0">82</h6>
+                                            <small class="text-muted small">Diseños</small>
+                                        </div>
+                                        <div class="col-4 border-end">
+                                            <h6 class="fw-bold mb-0">5.1k</h6>
+                                            <small class="text-muted small">Seguidores</small>
+                                        </div>
+                                        <div class="col-4">
+                                            <h6 class="fw-bold mb-0">5.0</h6>
+                                            <small class="text-muted small">Rating</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Botones de Acción -->
+                                    <div class="d-flex gap-2 mt-3">
+                                        <button type="button" class="btn btn-primary flex-fill rounded-pill">
+                                            <i class="fas fa-user-plus me-1"></i>Seguir
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary flex-fill rounded-pill">
+                                            <i class="fas fa-envelope me-1"></i>Mensaje
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-xl-4">
+                            <div class="card shadow rounded-4 text-center overflow-hidden">
+                                <!-- Banner Header -->
+                                <div class="py-4 position-relative"
+                                    style="background: linear-gradient(135deg, #701a75 0%, #4338ca 100%);">
+                                    <span class="badge bg-success position-absolute top-0 end-0 m-3">
+                                        <i class="fas fa-circle fa-xs me-1"></i>En Línea
+                                    </span>
+                                </div>
+                                <div class="card-body pt-0 px-4 pb-4">
+                                    <!-- Avatar superpuesto -->
+                                    <div class="position-relative d-inline-block" style="margin-top: -45px;">
+                                        <img src="assets/img/user/user-3.jpg" alt="Foto de Perfil"
+                                            class="rounded-circle border border-4 border-body shadow" width="90"
+                                            height="90">
+                                    </div>
+
+                                    <h5 class="fw-bold mt-3 mb-0">Camila Torres</h5>
+                                    <p class="text-muted small mb-3">DevOps &amp; Seguridad Cloud</p>
+
+                                    <!-- Estadísticas del perfil -->
+                                    <div
+                                        class="row g-0 py-3 my-2 border-top border-bottom rounded-3 bg-body-secondary bg-opacity-50">
+                                        <div class="col-4 border-end">
+                                            <h6 class="fw-bold mb-0">63</h6>
+                                            <small class="text-muted small">Deployments</small>
+                                        </div>
+                                        <div class="col-4 border-end">
+                                            <h6 class="fw-bold mb-0">3.8k</h6>
+                                            <small class="text-muted small">Seguidores</small>
+                                        </div>
+                                        <div class="col-4">
+                                            <h6 class="fw-bold mb-0">4.8</h6>
+                                            <small class="text-muted small">Rating</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Botones de Acción -->
+                                    <div class="d-flex gap-2 mt-3">
+                                        <button type="button" class="btn btn-primary flex-fill rounded-pill">
+                                            <i class="fas fa-user-plus me-1"></i>Seguir
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary flex-fill rounded-pill">
+                                            <i class="fas fa-envelope me-1"></i>Mensaje
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Vendors JS Base -->
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template JS -->
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>

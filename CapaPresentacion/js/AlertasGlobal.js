@@ -1,0 +1,78 @@
+﻿
+// Configuración base de Toast (notificación pequeña)
+const Toast = Swal.mixin({
+    toast: true,
+    position: 'top-end',
+    showConfirmButton: false,
+    timer: 3000,
+    timerProgressBar: true,
+    didOpen: (toast) => {
+        toast.onmouseenter = Swal.stopTimer;
+        toast.onmouseleave = Swal.resumeTimer;
+    }
+});
+
+// 1. Toast ejemplo de uso Toast.fire({ icon: 'success', title: 'Notificación Toast: Operación completada' });
+
+// 2. Alertas Básicas por tipo
+function alertaBasica(titulo, mensaje, icono) {
+
+    let btnClass = 'btn-primary';
+
+    // Asignamos el color del botón
+    if (icono === 'success') btnClass = 'btn-success';
+    else if (icono === 'warning') btnClass = 'btn-warning';
+    else if (icono === 'error') btnClass = 'btn-danger';
+    else if (icono === 'info') btnClass = 'btn-info';
+
+    Swal.fire({
+        title: titulo,
+        text: mensaje,
+        icon: icono,
+        confirmButtonText: "Entendido",
+        buttonsStyling: false, // Esto es importante para usar los botones de Bootstrap
+        customClass: {
+            confirmButton: 'btn ' + btnClass
+        }
+    });
+}
+
+// 3. Alerta con Timer (autocierre)
+function alertaTimer(titulo, tiempo = 3000) {
+    let timerInterval;
+
+    Swal.fire({
+        title: titulo,
+        html: 'Esta ventana se cerrará automáticamente en <b></b> milisegundos.',
+        timer: tiempo,
+        timerProgressBar: true,
+        confirmButtonColor: '#0d6efd',
+        didOpen: () => {
+            Swal.showLoading();
+            const timer = Swal.getPopup().querySelector('b');
+            timerInterval = setInterval(() => {
+                timer.textContent = `${Swal.getTimerLeft()}`;
+            }, 100);
+        },
+        willClose: () => {
+            // Limpiamos el intervalo cuando se cierra para no consumir memoria
+            clearInterval(timerInterval);
+        }
+    });
+}
+
+// 4. Alerta con Contenido HTML Personalizado
+function alertaHtmlPersonalizada(titulo, smshtml, icono) {
+    Swal.fire({
+        title: titulo,
+        icon: icono,
+        html: smshtml,
+        showCloseButton: true,
+        focusConfirm: false,
+        confirmButtonText: '<i class="fas fa-check me-1"></i> Entendido',
+        confirmButtonAriaLabel: 'Thumbs up, great!',
+        confirmButtonColor: '#0d6efd'
+    });
+}
+
+// fin 

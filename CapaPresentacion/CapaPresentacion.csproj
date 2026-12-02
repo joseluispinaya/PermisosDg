@@ -87,6 +87,10 @@
     <Content Include="assets\css\app.css" />
     <Content Include="assets\css\auth.css" />
     <Content Include="assets\css\bootstrap.min.css" />
+    <None Include="assets\ejemplos-plantilla\form-elements.html" />
+    <None Include="assets\ejemplos-plantilla\ui-buttons.html" />
+    <None Include="assets\ejemplos-plantilla\ui-cards.html" />
+    <None Include="assets\ejemplos-plantilla\ui-general.html" />
     <Content Include="assets\img\dg-ag.png" />
     <Content Include="assets\img\favicon.ico" />
     <Content Include="assets\img\logo-sm.png" />
@@ -146,7 +150,11 @@
     <Content Include="assets\plugins\toastr\toastr.min.css" />
     <Content Include="assets\plugins\toastr\toastr.min.js" />
     <Content Include="Inicio.aspx" />
+    <Content Include="js\AlertasGlobal.js" />
+    <Content Include="js\Login.js" />
+    <Content Include="js\Usuarios.js" />
     <Content Include="Login.aspx" />
+    <Content Include="Usuarios.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -173,6 +181,13 @@
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SesionHelper.cs" />
+    <Compile Include="Usuarios.aspx.cs">
+      <DependentUpon>Usuarios.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Usuarios.aspx.designer.cs">
+      <DependentUpon>Usuarios.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Utilidades.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -206,9 +221,7 @@
       <Name>CapaNegocio</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="js\" />
-  </ItemGroup>
+  <ItemGroup />
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>

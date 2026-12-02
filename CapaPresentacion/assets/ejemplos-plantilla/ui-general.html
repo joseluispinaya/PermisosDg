@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El_Zero_Byte - Componentes Generales UI</title>
+
+    <!-- Config (Theme Early Init) -->
+    <script src="assets/js/config.js"></script>
+
+    <!-- Vendors Base -->
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/css/all.min.css" rel="stylesheet" />
+    
+    <!-- Template CSS -->
+    <link href="assets/css/app.css" rel="stylesheet" />
+</head>
+<body>
+    <div id="app" class="app">
+        <!-- Header -->
+        <header id="header" class="header navbar navbar-expand bg-body border-bottom fixed-top px-3">
+            <div class="container-fluid px-0">
+                <!-- Hamburger Button -->
+                <button class="btn btn-outline-secondary me-3" id="sidebar-toggle" type="button" aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <!-- Brand visible on mobile view -->
+                <span class="navbar-brand d-md-none fw-bold mb-0">El_Zero_Byte</span>
+
+                <!-- Header Actions (Dark/Light Switch & Profile Dropdown) -->
+                <ul class="navbar-nav ms-auto align-items-center gap-3">
+                    <!-- Toggle Dark/Light Mode -->
+                    <li class="nav-item">
+                        <div class="form-check form-switch m-0 d-flex align-items-center">
+                            <input class="form-check-input" type="checkbox" role="switch" id="theme-toggle">
+                            <label class="form-check-label ms-2 d-none d-sm-inline" for="theme-toggle">
+                                <i class="fas fa-moon text-muted me-1"></i>Modo Oscuro
+                            </label>
+                        </div>
+                    </li>
+
+                    <!-- User Profile Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 p-0 text-decoration-none" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="assets/img/user/user-1.jpg" alt="Avatar" class="rounded-circle border" width="36" height="36">
+                            <span class="d-none d-sm-inline fw-semibold text-body">Usuario Demo</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="userDropdown">
+                            <li class="dropdown-header">
+                                <h6 class="mb-0 text-truncate">Usuario Demo</h6>
+                                <small class="text-muted">admin@elzerobyte.com</small>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2" href="#">
+                                    <i class="fas fa-user fa-fw text-muted"></i>
+                                    <span>Mi Perfil</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2" href="#">
+                                    <i class="fas fa-cog fa-fw text-muted"></i>
+                                    <span>Configuración</span>
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2 text-danger" href="#">
+                                    <i class="fas fa-sign-out-alt fa-fw"></i>
+                                    <span>Cerrar Sesión</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </header>
+
+        <!-- Sidenav -->
+        <aside id="sidebar" class="sidebar">
+            <!-- Brand / Logo text -->
+            <div class="sidebar-header d-flex align-items-center px-3 py-3 border-bottom">
+                <a href="index.html" class="sidebar-brand text-decoration-none d-flex align-items-center gap-2 text-white">
+                    <i class="fas fa-cube text-primary"></i>
+                    <span class="fs-5 fw-bold">El_Zero_Byte</span>
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="sidebar-nav py-3">
+                <ul class="nav flex-column px-2 gap-1">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link text-white-50 d-flex align-items-center gap-2">
+                            <i class="fas fa-tachometer-alt fa-fw"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link text-white-50 d-flex align-items-center gap-2">
+                            <i class="fas fa-users fa-fw"></i>
+                            <span>Usuarios</span>
+                        </a>
+                    </li>
+
+                    <!-- Elementos UI (Dropdown Collapse) -->
+                    <li class="nav-item has-submenu">
+                        <a class="nav-link text-white d-flex align-items-center gap-2" href="#uiElementsSubmenu" data-bs-toggle="collapse" role="button" aria-expanded="true" aria-controls="uiElementsSubmenu">
+                            <i class="fas fa-layer-group fa-fw text-primary"></i>
+                            <span class="fw-semibold">Elementos UI</span>
+                            <i class="fas fa-chevron-down ms-auto sidebar-arrow"></i>
+                        </a>
+                        <div class="collapse show" id="uiElementsSubmenu">
+                            <ul class="nav flex-column sidebar-submenu">
+                                <li class="nav-item">
+                                    <a href="ui-general.html" class="nav-link active d-flex align-items-center gap-2">
+                                        <i class="fas fa-circle fa-xs me-1"></i>
+                                        <span>General</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="ui-cards.html" class="nav-link text-white-50 d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Tarjetas</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="ui-buttons.html" class="nav-link text-white-50 d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Botones</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="ui-modal-sweet.html" class="nav-link text-white-50 d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Modal &amp; SweetAlert</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Formularios (Dropdown Collapse) -->
+                    <li class="nav-item has-submenu">
+                        <a class="nav-link text-white-50 d-flex align-items-center gap-2 collapsed" href="#formsSubmenu" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="formsSubmenu">
+                            <i class="fas fa-list-ol fa-fw"></i>
+                            <span>Formularios</span>
+                            <i class="fas fa-chevron-down ms-auto sidebar-arrow"></i>
+                        </a>
+                        <div class="collapse" id="formsSubmenu">
+                            <ul class="nav flex-column sidebar-submenu">
+                                <li class="nav-item">
+                                    <a href="form-elements.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Básicos</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="form-plugins.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Complementos</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="form-file-upload.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Archivos</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <!-- Autenticación (Dropdown Collapse) -->
+                    <li class="nav-item has-submenu">
+                        <a class="nav-link text-white-50 d-flex align-items-center gap-2 collapsed" href="#authSubmenu"
+                            data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="authSubmenu">
+                            <i class="fas fa-key fa-fw"></i>
+                            <span>Autenticación</span>
+                            <i class="fas fa-chevron-down ms-auto sidebar-arrow"></i>
+                        </a>
+                        <div class="collapse" id="authSubmenu">
+                            <ul class="nav flex-column sidebar-submenu">
+                                <li class="nav-item">
+                                    <a href="auth-login.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Login</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="auth-register.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Registro</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="auth-recoverpw.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Recuperar</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a href="table_datatable.html" class="nav-link text-white-50 d-flex align-items-center gap-2">
+                            <i class="fas fa-table fa-fw"></i>
+                            <span>Tablas</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link text-white-50 d-flex align-items-center gap-2">
+                            <i class="fas fa-cog fa-fw"></i>
+                            <span>Configuración</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Sidebar Mobile Backdrop -->
+        <div class="sidebar-backdrop"></div>
+
+        <!-- Content Area -->
+        <main id="content" class="content">
+            <div class="container-fluid p-4">
+                <!-- Page Title -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+                    <div>
+                        <h1 class="h3 fw-bold mb-1">Componentes Generales UI</h1>
+                        <p class="text-muted mb-0">Alertas, insignias, listas interactivas, skeleton loaders, acordeones y pestañas de Bootstrap 5.</p>
+                    </div>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0">
+                            <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Inicio</a></li>
+                            <li class="breadcrumb-item">Elementos UI</li>
+                            <li class="breadcrumb-item active" aria-current="page">General</li>
+                        </ol>
+                    </nav>
+                </div>
+
+                <div class="row g-4">
+                    <!-- 1. ALERTS -->
+                    <div class="col-12 col-lg-6">
+                        <div class="card shadow rounded-4 h-100">
+                            <div class="card-header bg-transparent border-bottom py-3">
+                                <h5 class="card-title fw-bold mb-0">
+                                    <i class="fas fa-exclamation-circle me-2 text-primary"></i>Alertas (Alerts)
+                                </h5>
+                            </div>
+                            <div class="card-body p-4">
+                                <p class="text-muted small mb-3">Mensajes informativos contextuales con iconos y botón de cierre opcional.</p>
+
+                                <!-- Colores Base -->
+                                <h6 class="fw-semibold text-uppercase small text-muted mb-2">Colores Base</h6>
+                                <div class="alert alert-primary rounded-3 py-2 px-3 mb-2" role="alert">
+                                    Alerta primaria: Notificación relevante del sistema.
+                                </div>
+                                <div class="alert alert-success rounded-3 py-2 px-3 mb-3" role="alert">
+                                    Alerta de éxito: La acción se completó satisfactoriamente.
+                                </div>
+
+                                <!-- Con Icono -->
+                                <h6 class="fw-semibold text-uppercase small text-muted mb-2">Con Icono FontAwesome</h6>
+                                <div class="alert alert-info rounded-3 py-2 px-3 d-flex align-items-center mb-2" role="alert">
+                                    <i class="fas fa-info-circle fa-lg me-2"></i>
+                                    <div>Hay una nueva actualización disponible en la plataforma.</div>
+                                </div>
+                                <div class="alert alert-warning rounded-3 py-2 px-3 d-flex align-items-center mb-3" role="alert">
+                                    <i class="fas fa-exclamation-triangle fa-lg me-2"></i>
+                                    <div>Tu sesión expirará pronto por inactividad.</div>
+                                </div>
+
+                                <!-- Con Icono y Dismissible -->
+                                <h6 class="fw-semibold text-uppercase small text-muted mb-2">Con Icono y Dismissible</h6>
+                                <div class="alert alert-danger alert-dismissible fade show rounded-3 py-2 px-3 d-flex align-items-center mb-0" role="alert">
+                                    <i class="fas fa-times-circle fa-lg me-2"></i>
+                                    <div class="pe-3">Error al conectar con la pasarela de pagos. Puedes reintentar.</div>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. BADGES -->
+                    <div class="col-12 col-lg-6">
+                        <div class="card shadow rounded-4 h-100">
+                            <div class="card-header bg-transparent border-bottom py-3">
+                                <h5 class="card-title fw-bold mb-0">
+                                    <i class="fas fa-certificate me-2 text-warning"></i>Insignias (Badges)
+                                </h5>
+                            </div>
+                            <div class="card-body p-4">
+                                <p class="text-muted small mb-3">Etiquetas compactas para contadores, estados y categorías.</p>
+
+                                <!-- Colores Base Sólidos -->
+                                <h6 class="fw-semibold text-uppercase small text-muted mb-2">Colores Base Sólidos</h6>
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    <span class="badge text-bg-primary">Primary</span>
+                                    <span class="badge text-bg-secondary">Secondary</span>
+                                    <span class="badge text-bg-success">Success</span>
+                                    <span class="badge text-bg-danger">Danger</span>
+                                    <span class="badge text-bg-warning">Warning</span>
+                                    <span class="badge text-bg-info">Info</span>
+                                    <span class="badge text-bg-dark">Dark</span>
+                                </div>
+
+                                <!-- Outline Badges -->
+                                <h6 class="fw-semibold text-uppercase small text-muted mb-2">Variantes Outline</h6>
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    <span class="badge bg-transparent border border-primary text-primary">Primary</span>
+                                    <span class="badge bg-transparent border border-success text-success">Success</span>
+                                    <span class="badge bg-transparent border border-danger text-danger">Danger</span>
+                                    <span class="badge bg-transparent border border-warning text-warning">Warning</span>
+                                    <span class="badge bg-transparent border border-info text-info">Info</span>
+                                </div>
+
+                                <!-- Con Iconos & Tamaños -->
+                                <h6 class="fw-semibold text-uppercase small text-muted mb-2">Con Iconos &amp; Tamaños</h6>
+                                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                                    <span class="badge text-bg-primary fs-6 p-2 d-inline-flex align-items-center gap-1">
+                                        <i class="fas fa-star"></i>
+                                        <span>Destacado (.fs-6)</span>
+                                    </span>
+                                    <span class="badge text-bg-success p-2 d-inline-flex align-items-center gap-1">
+                                        <i class="fas fa-shield-alt"></i>
+                                        <span>Verificado (.p-2)</span>
+                                    </span>
+                                    <span class="badge text-bg-danger d-inline-flex align-items-center gap-1">
+                                        <i class="fas fa-fire"></i>
+                                        <span>Hot</span>
+                                    </span>
+                                </div>
+
+                                <!-- Pills -->
+                                <h6 class="fw-semibold text-uppercase small text-muted mb-2">Redondeados (Pills)</h6>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="badge rounded-pill text-bg-primary px-3">Nuevo</span>
+                                    <span class="badge rounded-pill text-bg-success px-3">Activo</span>
+                                    <span class="badge rounded-pill text-bg-warning text-dark px-3">Pendiente</span>
+                                    <span class="badge rounded-pill bg-transparent border border-info text-info px-3">Versión 2.0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. LIST GROUP -->
+                    <div class="col-12 col-lg-6">
+                        <div class="card shadow rounded-4 h-100">
+                            <div class="card-header bg-transparent border-bottom py-3">
+                                <h5 class="card-title fw-bold mb-0">
+                                    <i class="fas fa-list-ul me-2 text-success"></i>Grupos de Lista (List Group)
+                                </h5>
+                            </div>
+                            <div class="card-body p-4">
+                                <p class="text-muted small mb-3">Listas interactivas con estados activos, iconos y métricas asociadas.</p>
+
+                                <!-- Lista Simple con Iconos -->
+                                <h6 class="fw-semibold text-uppercase small text-muted mb-2">Lista Simple con Iconos</h6>
+                                <div class="list-group mb-4">
+                                    <a href="#" class="list-group-item list-group-item-action active d-flex align-items-center gap-2" aria-current="true">
+                                        <i class="fas fa-inbox fa-fw"></i>
+                                        <span>Bandeja de Entrada</span>
+                                    </a>
+                                    <a href="#" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+                                        <i class="fas fa-paper-plane fa-fw text-muted"></i>
+                                        <span>Mensajes Enviados</span>
+                                    </a>
+                                    <a href="#" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+                                        <i class="fas fa-file-alt fa-fw text-muted"></i>
+                                        <span>Borradores Guardados</span>
+                                    </a>
+                                </div>
+
+                                <!-- Lista Compleja con Badges y Flexbox -->
+                                <h6 class="fw-semibold text-uppercase small text-muted mb-2">Lista con Badges (Flexbox)</h6>
+                                <div class="list-group">
+                                    <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="fas fa-tasks text-primary fa-fw"></i>
+                                            <span>Tareas Asignadas</span>
+                                        </div>
+                                        <span class="badge bg-primary rounded-pill">14</span>
+                                    </a>
+                                    <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="fas fa-bell text-warning fa-fw"></i>
+                                            <span>Alertas de Seguridad</span>
+                                        </div>
+                                        <span class="badge bg-warning text-dark rounded-pill">3</span>
+                                    </a>
+                                    <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="fas fa-check-double text-success fa-fw"></i>
+                                            <span>Casos Resueltos</span>
+                                        </div>
+                                        <span class="badge bg-success rounded-pill">98</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. PLACEHOLDER (Skeleton Loaders) -->
+                    <div class="col-12 col-lg-6">
+                        <div class="card shadow rounded-4 h-100">
+                            <div class="card-header bg-transparent border-bottom py-3">
+                                <h5 class="card-title fw-bold mb-0">
+                                    <i class="fas fa-spinner me-2 text-info"></i>Skeleton Loaders (Placeholders)
+                                </h5>
+                            </div>
+                            <div class="card-body p-4">
+                                <p class="text-muted small mb-3">Simula la carga asíncrona de datos con animaciones suaves nativas de Bootstrap.</p>
+
+                                <div class="row g-3">
+                                    <!-- Skeleton Wave -->
+                                    <div class="col-12 col-sm-6">
+                                        <div class="card p-3 border shadow-sm rounded-3">
+                                            <div class="placeholder-wave mb-3">
+                                                <div class="bg-secondary bg-opacity-25 rounded" style="height: 120px;"></div>
+                                            </div>
+                                            <h6 class="placeholder-glow mb-2">
+                                                <span class="placeholder col-8 rounded"></span>
+                                            </h6>
+                                            <p class="placeholder-glow mb-3">
+                                                <span class="placeholder col-7 rounded"></span>
+                                                <span class="placeholder col-4 rounded"></span>
+                                                <span class="placeholder col-6 rounded"></span>
+                                            </p>
+                                            <a class="btn btn-primary disabled placeholder col-6 rounded-pill" aria-disabled="true"></a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Skeleton Glow -->
+                                    <div class="col-12 col-sm-6">
+                                        <div class="card p-3 border shadow-sm rounded-3">
+                                            <div class="placeholder-glow mb-3">
+                                                <div class="bg-secondary bg-opacity-25 rounded" style="height: 120px;"></div>
+                                            </div>
+                                            <h6 class="placeholder-glow mb-2">
+                                                <span class="placeholder col-6 rounded"></span>
+                                            </h6>
+                                            <p class="placeholder-glow mb-3">
+                                                <span class="placeholder col-9 rounded"></span>
+                                                <span class="placeholder col-5 rounded"></span>
+                                                <span class="placeholder col-8 rounded"></span>
+                                            </p>
+                                            <a class="btn btn-secondary disabled placeholder col-6 rounded-pill" aria-disabled="true"></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. ACCORDIONS -->
+                    <div class="col-12 col-lg-6">
+                        <div class="card shadow rounded-4 h-100">
+                            <div class="card-header bg-transparent border-bottom py-3">
+                                <h5 class="card-title fw-bold mb-0">
+                                    <i class="fas fa-bars-staggered me-2 text-danger"></i>Acordeón (Accordion)
+                                </h5>
+                            </div>
+                            <div class="card-body p-4">
+                                <p class="text-muted small mb-3">Colapsables verticales funcionales con conmutación nativa.</p>
+
+                                <div class="accordion" id="accordionExample">
+                                    <!-- Item 1 -->
+                                    <div class="accordion-item rounded-3 mb-2 overflow-hidden border">
+                                        <h2 class="accordion-header" id="headingOne">
+                                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                                <i class="fas fa-cube text-primary me-2"></i>Módulos de la Plantilla
+                                            </button>
+                                        </h2>
+                                        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                            <div class="accordion-body small text-muted">
+                                                La plantilla <strong>El_Zero_Byte</strong> está diseñada con una arquitectura modular y empaquetada localmente para garantizar independencia absoluta de recursos CDN.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Item 2 -->
+                                    <div class="accordion-item rounded-3 mb-2 overflow-hidden border">
+                                        <h2 class="accordion-header" id="headingTwo">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                                <i class="fas fa-adjust text-success me-2"></i>Gestión de Temas y Dark Mode
+                                            </button>
+                                        </h2>
+                                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+                                            <div class="accordion-body small text-muted">
+                                                El sistema de temas conmuta el atributo <code>data-bs-theme</code> en la etiqueta <code>&lt;html&gt;</code>, almacenando la preferencia en <code>localStorage</code> y previniendo parpadeos de carga.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Item 3 -->
+                                    <div class="accordion-item rounded-3 overflow-hidden border">
+                                        <h2 class="accordion-header" id="headingThree">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                                <i class="fas fa-shield-alt text-warning me-2"></i>Seguridad y Escalabilidad
+                                            </button>
+                                        </h2>
+                                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
+                                            <div class="accordion-body small text-muted">
+                                                Todas las dependencias están empaquetadas en <code>/assets/plugins/</code>, preparadas para integraciones seguras con cualquier backend empresarial.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. TABS (Pestañas) -->
+                    <div class="col-12 col-lg-6">
+                        <div class="card shadow rounded-4 h-100">
+                            <div class="card-header bg-transparent border-bottom py-3">
+                                <h5 class="card-title fw-bold mb-0">
+                                    <i class="fas fa-folder me-2 text-primary"></i>Pestañas (Tabs &amp; Pills)
+                                </h5>
+                            </div>
+                            <div class="card-body p-4">
+                                <p class="text-muted small mb-3">Navegación dinámica por pestañas con iconos e intercambio fluido de paneles.</p>
+
+                                <!-- Nav Tabs con Iconos -->
+                                <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active d-inline-flex align-items-center gap-2" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-tab-pane" type="button" role="tab" aria-controls="home-tab-pane" aria-selected="true">
+                                            <i class="fas fa-home"></i>
+                                            <span>Resumen</span>
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link d-inline-flex align-items-center gap-2" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane" type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">
+                                            <i class="fas fa-chart-line"></i>
+                                            <span>Estadísticas</span>
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link d-inline-flex align-items-center gap-2" id="settings-tab" data-bs-toggle="tab" data-bs-target="#settings-tab-pane" type="button" role="tab" aria-controls="settings-tab-pane" aria-selected="false">
+                                            <i class="fas fa-cog"></i>
+                                            <span>Ajustes</span>
+                                        </button>
+                                    </li>
+                                </ul>
+
+                                <!-- Tab Content -->
+                                <div class="tab-content" id="myTabContent">
+                                    <div class="tab-pane fade show active" id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab" tabindex="0">
+                                        <h6 class="fw-bold mb-1">Vista General de Rendimiento</h6>
+                                        <p class="text-muted small mb-0">
+                                            Aquí puedes consultar un desglose consolidado de la actividad reciente del servidor y el estado de los módulos centrales.
+                                        </p>
+                                    </div>
+                                    <div class="tab-pane fade" id="profile-tab-pane" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
+                                        <h6 class="fw-bold mb-1">Métricas de Tráfico y Usuarios</h6>
+                                        <p class="text-muted small mb-0">
+                                            Consumos de ancho de banda promedio: <strong>24.8 GB</strong> transferidos hoy, con una latencia media de <strong>32 ms</strong>.
+                                        </p>
+                                    </div>
+                                    <div class="tab-pane fade" id="settings-tab-pane" role="tabpanel" aria-labelledby="settings-tab" tabindex="0">
+                                        <h6 class="fw-bold mb-1">Preferencias de Interfaz</h6>
+                                        <p class="text-muted small mb-0">
+                                            Personaliza el comportamiento del menú lateral, alertas flotantes y notificaciones automáticas por correo.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Vendors JS Base -->
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template JS -->
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
+

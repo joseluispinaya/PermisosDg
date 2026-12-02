@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El_Zero_Byte - Controles Básicos de Formulario</title>
+
+    <!-- Config (Theme Early Init) -->
+    <script src="assets/js/config.js"></script>
+
+    <!-- Vendors Base -->
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/css/all.min.css" rel="stylesheet" />
+    
+    <!-- Template CSS -->
+    <link href="assets/css/app.css" rel="stylesheet" />
+</head>
+<body>
+    <div id="app" class="app">
+        <!-- Header -->
+        <header id="header" class="header navbar navbar-expand bg-body border-bottom fixed-top px-3">
+            <div class="container-fluid px-0">
+                <!-- Hamburger Button -->
+                <button class="btn btn-outline-secondary me-3" id="sidebar-toggle" type="button" aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <!-- Brand visible on mobile view -->
+                <span class="navbar-brand d-md-none fw-bold mb-0">El_Zero_Byte</span>
+
+                <!-- Header Actions (Dark/Light Switch & Profile Dropdown) -->
+                <ul class="navbar-nav ms-auto align-items-center gap-3">
+                    <!-- Toggle Dark/Light Mode -->
+                    <li class="nav-item">
+                        <div class="form-check form-switch m-0 d-flex align-items-center">
+                            <input class="form-check-input" type="checkbox" role="switch" id="theme-toggle">
+                            <label class="form-check-label ms-2 d-none d-sm-inline" for="theme-toggle">
+                                <i class="fas fa-moon text-muted me-1"></i>Modo Oscuro
+                            </label>
+                        </div>
+                    </li>
+
+                    <!-- User Profile Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 p-0 text-decoration-none" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="assets/img/user/user-1.jpg" alt="Avatar" class="rounded-circle border" width="36" height="36">
+                            <span class="d-none d-sm-inline fw-semibold text-body">Usuario Demo</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="userDropdown">
+                            <li class="dropdown-header">
+                                <h6 class="mb-0 text-truncate">Usuario Demo</h6>
+                                <small class="text-muted">admin@elzerobyte.com</small>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2" href="#">
+                                    <i class="fas fa-user fa-fw text-muted"></i>
+                                    <span>Mi Perfil</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2" href="#">
+                                    <i class="fas fa-cog fa-fw text-muted"></i>
+                                    <span>Configuración</span>
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2 text-danger" href="#">
+                                    <i class="fas fa-sign-out-alt fa-fw"></i>
+                                    <span>Cerrar Sesión</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </header>
+
+        <!-- Sidenav -->
+        <aside id="sidebar" class="sidebar">
+            <!-- Brand / Logo text -->
+            <div class="sidebar-header d-flex align-items-center px-3 py-3 border-bottom">
+                <a href="index.html" class="sidebar-brand text-decoration-none d-flex align-items-center gap-2 text-white">
+                    <i class="fas fa-cube text-primary"></i>
+                    <span class="fs-5 fw-bold">El_Zero_Byte</span>
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="sidebar-nav py-3">
+                <ul class="nav flex-column px-2 gap-1">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link text-white-50 d-flex align-items-center gap-2">
+                            <i class="fas fa-tachometer-alt fa-fw"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link text-white-50 d-flex align-items-center gap-2">
+                            <i class="fas fa-users fa-fw"></i>
+                            <span>Usuarios</span>
+                        </a>
+                    </li>
+
+                    <!-- Elementos UI (Dropdown Collapse) -->
+                    <li class="nav-item has-submenu">
+                        <a class="nav-link text-white-50 d-flex align-items-center gap-2 collapsed" href="#uiElementsSubmenu" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="uiElementsSubmenu">
+                            <i class="fas fa-layer-group fa-fw"></i>
+                            <span>Elementos UI</span>
+                            <i class="fas fa-chevron-down ms-auto sidebar-arrow"></i>
+                        </a>
+                        <div class="collapse" id="uiElementsSubmenu">
+                            <ul class="nav flex-column sidebar-submenu">
+                                <li class="nav-item">
+                                    <a href="ui-general.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>General</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="ui-cards.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Tarjetas</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="ui-buttons.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Botones</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="ui-modal-sweet.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Modal &amp; SweetAlert</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Formularios (Dropdown Collapse) -->
+                    <li class="nav-item has-submenu">
+                        <a class="nav-link text-white d-flex align-items-center gap-2" href="#formsSubmenu" data-bs-toggle="collapse" role="button" aria-expanded="true" aria-controls="formsSubmenu">
+                            <i class="fas fa-list-ol fa-fw text-primary"></i>
+                            <span class="fw-semibold">Formularios</span>
+                            <i class="fas fa-chevron-down ms-auto sidebar-arrow"></i>
+                        </a>
+                        <div class="collapse show" id="formsSubmenu">
+                            <ul class="nav flex-column sidebar-submenu">
+                                <li class="nav-item">
+                                    <a href="form-elements.html" class="nav-link active d-flex align-items-center gap-2">
+                                        <i class="fas fa-circle fa-xs me-1"></i>
+                                        <span>Básicos</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="form-plugins.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Complementos</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="form-file-upload.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Archivos</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <!-- Autenticación (Dropdown Collapse) -->
+                    <li class="nav-item has-submenu">
+                        <a class="nav-link text-white-50 d-flex align-items-center gap-2 collapsed" href="#authSubmenu"
+                            data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="authSubmenu">
+                            <i class="fas fa-key fa-fw"></i>
+                            <span>Autenticación</span>
+                            <i class="fas fa-chevron-down ms-auto sidebar-arrow"></i>
+                        </a>
+                        <div class="collapse" id="authSubmenu">
+                            <ul class="nav flex-column sidebar-submenu">
+                                <li class="nav-item">
+                                    <a href="auth-login.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Login</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="auth-register.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Registro</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="auth-recoverpw.html" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Recuperar</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a href="table_datatable.html" class="nav-link text-white-50 d-flex align-items-center gap-2">
+                            <i class="fas fa-table fa-fw"></i>
+                            <span>Tablas</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link text-white-50 d-flex align-items-center gap-2">
+                            <i class="fas fa-cog fa-fw"></i>
+                            <span>Configuración</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Sidebar Mobile Backdrop -->
+        <div class="sidebar-backdrop"></div>
+
+        <!-- Content Area -->
+        <main id="content" class="content">
+            <div class="container-fluid p-4">
+                <!-- Page Title -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+                    <div>
+                        <h1 class="h3 fw-bold mb-1">Controles Básicos de Formulario</h1>
+                        <p class="text-muted mb-0">Colección completa de entradas, selectores, opciones y diseños de formularios con estilos nativos de Bootstrap 5.</p>
+                    </div>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0">
+                            <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Inicio</a></li>
+                            <li class="breadcrumb-item">Formularios</li>
+                            <li class="breadcrumb-item active" aria-current="page">Básicos</li>
+                        </ol>
+                    </nav>
+                </div>
+
+                <!-- 1. CONTROLES DE TEXTO BÁSICOS -->
+                <div class="card shadow rounded-4 mb-4">
+                    <div class="card-header bg-transparent border-bottom py-3">
+                        <h5 class="card-title fw-bold mb-0">
+                            <i class="fas fa-edit me-2 text-primary"></i>Controles de Texto Básicos
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="text-muted mb-4">
+                            Campos de entrada estándar con soporte para tipos de datos comunes, textos de ayuda y estados de solo lectura y deshabilitado.
+                        </p>
+
+                        <div class="row g-4">
+                            <!-- Input Texto Normal -->
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <label for="basicTextInput" class="form-label fw-semibold small">Entrada de Texto</label>
+                                <input type="text" class="form-control" id="basicTextInput" placeholder="Ej. Juan Pérez">
+                                <div class="form-text">Texto de ayuda explicativo para el usuario.</div>
+                            </div>
+
+                            <!-- Input Password -->
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <label for="basicPasswordInput" class="form-label fw-semibold small">Contraseña</label>
+                                <input type="password" class="form-control" id="basicPasswordInput" value="supersecretpassword">
+                                <div class="form-text">Debe contener al menos 8 caracteres.</div>
+                            </div>
+
+                            <!-- Input Email -->
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <label for="basicEmailInput" class="form-label fw-semibold small">Correo Electrónico</label>
+                                <input type="email" class="form-control" id="basicEmailInput" placeholder="nombre@ejemplo.com">
+                            </div>
+
+                            <!-- Input Number -->
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <label for="basicNumberInput" class="form-label fw-semibold small">Número / Cantidad</label>
+                                <input type="number" class="form-control" id="basicNumberInput" min="0" max="100" value="25" step="5">
+                            </div>
+
+                            <!-- Input Readonly -->
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <label for="basicReadonlyInput" class="form-label fw-semibold small">Solo Lectura (Readonly)</label>
+                                <input type="text" class="form-control" id="basicReadonlyInput" value="Información protegida contra edición" readonly>
+                            </div>
+
+                            <!-- Input Disabled -->
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <label for="basicDisabledInput" class="form-label fw-semibold small">Deshabilitado (Disabled)</label>
+                                <input type="text" class="form-control" id="basicDisabledInput" value="Campo no editable ni enviable" disabled>
+                            </div>
+
+                            <!-- Textarea -->
+                            <div class="col-12">
+                                <label for="basicTextarea" class="form-label fw-semibold small">Área de Texto (Textarea)</label>
+                                <textarea class="form-control" id="basicTextarea" rows="3" placeholder="Escribe aquí tu descripción o comentarios extensos..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-4">
+                    <!-- 2. TAMAÑOS Y SELECTS -->
+                    <div class="col-12 col-lg-6">
+                        <div class="card shadow rounded-4 h-100">
+                            <div class="card-header bg-transparent border-bottom py-3">
+                                <h5 class="card-title fw-bold mb-0">
+                                    <i class="fas fa-expand-arrows-alt me-2 text-success"></i>Tamaños y Selectores
+                                </h5>
+                            </div>
+                            <div class="card-body p-4">
+                                <p class="text-muted mb-3">
+                                    Utiliza <code>.form-control-lg</code> o <code>.form-control-sm</code> (y sus equivalentes <code>.form-select-*</code>) para escalar los controles.
+                                </p>
+
+                                <!-- Inputs Sizes -->
+                                <h6 class="fw-semibold text-uppercase small text-muted mb-2">Escalas de Input</h6>
+                                <div class="mb-3">
+                                    <label class="form-label small text-muted mb-1">Grande (.form-control-lg)</label>
+                                    <input class="form-control form-control-lg" type="text" placeholder="Input grande">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small text-muted mb-1">Predeterminado</label>
+                                    <input class="form-control" type="text" placeholder="Input normal">
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label small text-muted mb-1">Pequeño (.form-control-sm)</label>
+                                    <input class="form-control form-control-sm" type="text" placeholder="Input pequeño">
+                                </div>
+
+                                <hr class="my-4">
+
+                                <!-- Select Sizes -->
+                                <h6 class="fw-semibold text-uppercase small text-muted mb-2">Escalas de Select</h6>
+                                <div class="mb-3">
+                                    <label class="form-label small text-muted mb-1">Select Grande (.form-select-lg)</label>
+                                    <select class="form-select form-select-lg" aria-label="Select grande">
+                                        <option selected>Abre este menú de selección grande</option>
+                                        <option value="1">Opción 1</option>
+                                        <option value="2">Opción 2</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small text-muted mb-1">Select Predeterminado</label>
+                                    <select class="form-select" aria-label="Select normal">
+                                        <option selected>Abre este menú de selección normal</option>
+                                        <option value="1">Opción 1</option>
+                                        <option value="2">Opción 2</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small text-muted mb-1">Select Pequeño (.form-select-sm)</label>
+                                    <select class="form-select form-select-sm" aria-label="Select pequeño">
+                                        <option selected>Abre este menú de selección pequeño</option>
+                                        <option value="1">Opción 1</option>
+                                        <option value="2">Opción 2</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="form-label small text-muted mb-1">Select Múltiple</label>
+                                    <select class="form-select" multiple aria-label="Select múltiple" size="3">
+                                        <option value="1" selected>Opción A (Seleccionada)</option>
+                                        <option value="2">Opción B</option>
+                                        <option value="3" selected>Opción C (Seleccionada)</option>
+                                        <option value="4">Opción D</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. ETIQUETAS FLOTANTES -->
+                    <div class="col-12 col-lg-6">
+                        <div class="card shadow rounded-4 h-100">
+                            <div class="card-header bg-transparent border-bottom py-3">
+                                <h5 class="card-title fw-bold mb-0">
+                                    <i class="fas fa-tag me-2 text-warning"></i>Etiquetas Flotantes (.form-floating)
+                                </h5>
+                            </div>
+                            <div class="card-body p-4">
+                                <p class="text-muted mb-4">
+                                    El contenedor <code>.form-floating</code> anima las etiquetas sobre los campos cuando se hace foco o contienen texto.
+                                </p>
+
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="floatingName" placeholder="Nombre completo">
+                                    <label for="floatingName">Nombre Completo</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    <input type="email" class="form-control" id="floatingEmail" placeholder="nombre@ejemplo.com">
+                                    <label for="floatingEmail">Dirección de Correo</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    <input type="password" class="form-control" id="floatingPassword" placeholder="Contraseña">
+                                    <label for="floatingPassword">Contraseña de Acceso</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    <select class="form-select" id="floatingSelect" aria-label="Selector flotante">
+                                        <option selected>Selecciona una opción</option>
+                                        <option value="1">Administrador de Sistema</option>
+                                        <option value="2">Editor de Contenidos</option>
+                                        <option value="3">Usuario Invitado</option>
+                                    </select>
+                                    <label for="floatingSelect">Rol de Usuario</label>
+                                </div>
+
+                                <div class="form-floating">
+                                    <textarea class="form-control" placeholder="Deja un comentario aquí" id="floatingTextarea" style="height: 110px"></textarea>
+                                    <label for="floatingTextarea">Comentarios Adicionales</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. CHECKS, RADIOS & SWITCHES -->
+                <div class="card shadow rounded-4 mb-4">
+                    <div class="card-header bg-transparent border-bottom py-3">
+                        <h5 class="card-title fw-bold mb-0">
+                            <i class="fas fa-check-square me-2 text-info"></i>Checks, Radios &amp; Switches
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="text-muted mb-4">
+                            Opciones de selección booleana y múltiple dispuestas en formato apilado y en línea con <code>.form-check-inline</code>.
+                        </p>
+
+                        <div class="row g-4">
+                            <!-- Checkboxes -->
+                            <div class="col-12 col-md-4">
+                                <h6 class="fw-semibold text-uppercase small text-muted mb-3">Casillas de Verificación (Checkboxes)</h6>
+                                
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" value="" id="checkDefault">
+                                    <label class="form-check-label" for="checkDefault">
+                                        Checkbox no marcado
+                                    </label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" value="" id="checkChecked" checked>
+                                    <label class="form-check-label" for="checkChecked">
+                                        Checkbox marcado por defecto
+                                    </label>
+                                </div>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" value="" id="checkDisabled" disabled>
+                                    <label class="form-check-label" for="checkDisabled">
+                                        Checkbox deshabilitado
+                                    </label>
+                                </div>
+
+                                <div class="border-top pt-3">
+                                    <label class="form-label small text-muted d-block mb-2">Variante en Línea (.form-check-inline)</label>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="checkbox" id="inlineCheckbox1" value="1" checked>
+                                        <label class="form-check-label" for="inlineCheckbox1">Opción 1</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="checkbox" id="inlineCheckbox2" value="2">
+                                        <label class="form-check-label" for="inlineCheckbox2">Opción 2</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Radios -->
+                            <div class="col-12 col-md-4">
+                                <h6 class="fw-semibold text-uppercase small text-muted mb-3">Botones de Radio (Radios)</h6>
+
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="flexRadioDefault" id="radio1" checked>
+                                    <label class="form-check-label" for="radio1">
+                                        Radio opción 1 seleccionada
+                                    </label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="flexRadioDefault" id="radio2">
+                                    <label class="form-check-label" for="radio2">
+                                        Radio opción 2
+                                    </label>
+                                </div>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="radio" name="flexRadioDisabled" id="radioDisabled" disabled>
+                                    <label class="form-check-label" for="radioDisabled">
+                                        Radio deshabilitado
+                                    </label>
+                                </div>
+
+                                <div class="border-top pt-3">
+                                    <label class="form-label small text-muted d-block mb-2">Variante en Línea (.form-check-inline)</label>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1" checked>
+                                        <label class="form-check-label" for="inlineRadio1">Sí</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option2">
+                                        <label class="form-check-label" for="inlineRadio2">No</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Switches -->
+                            <div class="col-12 col-md-4">
+                                <h6 class="fw-semibold text-uppercase small text-muted mb-3">Interruptores (.form-switch)</h6>
+
+                                <div class="form-check form-switch mb-2">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="switchDefault">
+                                    <label class="form-check-label" for="switchDefault">Notificaciones push desactivadas</label>
+                                </div>
+                                <div class="form-check form-switch mb-2">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="switchChecked" checked>
+                                    <label class="form-check-label" for="switchChecked">Autenticación de dos factores activa</label>
+                                </div>
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="switchDisabled" disabled>
+                                    <label class="form-check-label" for="switchDisabled">Permisos de lectura (fijo)</label>
+                                </div>
+
+                                <div class="border-top pt-3">
+                                    <label class="form-label small text-muted d-block mb-2">Switches en Línea</label>
+                                    <div class="form-check form-switch form-check-inline">
+                                        <input class="form-check-input" type="checkbox" role="switch" id="inlineSwitch1" checked>
+                                        <label class="form-check-label" for="inlineSwitch1">WiFi</label>
+                                    </div>
+                                    <div class="form-check form-switch form-check-inline">
+                                        <input class="form-check-input" type="checkbox" role="switch" id="inlineSwitch2">
+                                        <label class="form-check-label" for="inlineSwitch2">Bluetooth</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. INPUT GROUPS -->
+                <div class="card shadow rounded-4 mb-4">
+                    <div class="card-header bg-transparent border-bottom py-3">
+                        <h5 class="card-title fw-bold mb-0">
+                            <i class="fas fa-layer-group me-2 text-danger"></i>Grupos de Entrada (Input Groups)
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="text-muted mb-4">
+                            Extiende los controles de formulario añadiendo textos fijos, iconos, selectores integrados o botones a cualquier lado del campo.
+                        </p>
+
+                        <div class="row g-4">
+                            <!-- Input Groups con Texto -->
+                            <div class="col-12 col-md-6">
+                                <label class="form-label fw-semibold small">Con Texto e Indicador Monetario</label>
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text">@</span>
+                                    <input type="text" class="form-control" placeholder="Nombre de usuario" aria-label="Usuario">
+                                </div>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="text" class="form-control" placeholder="Monto total" aria-label="Monto">
+                                    <span class="input-group-text">.00</span>
+                                </div>
+                            </div>
+
+                            <!-- Input Groups con Iconos FontAwesome -->
+                            <div class="col-12 col-md-6">
+                                <label class="form-label fw-semibold small">Con Iconos de FontAwesome</label>
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text"><i class="fas fa-user text-muted"></i></span>
+                                    <input type="text" class="form-control" placeholder="Nombre completo">
+                                </div>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-lock text-muted"></i></span>
+                                    <input type="password" class="form-control" placeholder="Clave de seguridad">
+                                </div>
+                            </div>
+
+                            <!-- Input Groups Escalas -->
+                            <div class="col-12 col-md-6">
+                                <label class="form-label fw-semibold small">Escalas de Input Group</label>
+                                <div class="input-group input-group-sm mb-3">
+                                    <span class="input-group-text">Pequeño</span>
+                                    <input type="text" class="form-control" placeholder="Tamaño .input-group-sm">
+                                </div>
+                                <div class="input-group input-group-lg">
+                                    <span class="input-group-text">Grande</span>
+                                    <input type="text" class="form-control" placeholder="Tamaño .input-group-lg">
+                                </div>
+                            </div>
+
+                            <!-- Combinado con Select e Input -->
+                            <div class="col-12 col-md-6">
+                                <label class="form-label fw-semibold small">Combinado con Select e Input en el Mismo Grupo</label>
+                                <div class="input-group mb-3">
+                                    <select class="form-select" style="max-width: 140px;">
+                                        <option selected>https://</option>
+                                        <option value="1">http://</option>
+                                        <option value="2">ftp://</option>
+                                    </select>
+                                    <input type="text" class="form-control" placeholder="elzerobyte.com">
+                                </div>
+
+                                <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="Buscar registros...">
+                                    <button class="btn btn-primary d-inline-flex align-items-center gap-2" type="button">
+                                        <i class="fas fa-search"></i>
+                                        <span>Buscar</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. LAYOUTS DE FORMULARIOS -->
+                <div class="card shadow rounded-4 mb-4">
+                    <div class="card-header bg-transparent border-bottom py-3">
+                        <h5 class="card-title fw-bold mb-0">
+                            <i class="fas fa-columns me-2 text-primary"></i>Layouts de Formularios
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="text-muted mb-4">
+                            Diferentes distribuciones para adaptarse a flujos de trabajo verticales, formularios compactos horizontales, formularios en línea y barras de filtro avanzadas.
+                        </p>
+
+                        <!-- Layout 1: Formulario Vertical Clásico -->
+                        <div class="mb-5">
+                            <h6 class="fw-bold mb-3 border-bottom pb-2">
+                                <i class="fas fa-align-left text-primary me-2"></i>1. Formulario Vertical Clásico
+                            </h6>
+                            <form>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="vertEmail" class="form-label fw-semibold small">Correo Electrónico</label>
+                                        <input type="email" class="form-control" id="vertEmail" placeholder="tu@correo.com">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="vertPassword" class="form-label fw-semibold small">Contraseña</label>
+                                        <input type="password" class="form-control" id="vertPassword" placeholder="••••••••">
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="vertAddress" class="form-label fw-semibold small">Dirección Principal</label>
+                                        <input type="text" class="form-control" id="vertAddress" placeholder="Av. Principal #1234">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="vertCity" class="form-label fw-semibold small">Ciudad</label>
+                                        <input type="text" class="form-control" id="vertCity" placeholder="Santiago">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="vertCountry" class="form-label fw-semibold small">País</label>
+                                        <select id="vertCountry" class="form-select">
+                                            <option selected>Selecciona país...</option>
+                                            <option>Chile</option>
+                                            <option>México</option>
+                                            <option>España</option>
+                                            <option>Argentina</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label for="vertZip" class="form-label fw-semibold small">Código Postal</label>
+                                        <input type="text" class="form-control" id="vertZip" placeholder="8320000">
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="vertTerms">
+                                            <label class="form-check-label" for="vertTerms">
+                                                Acepto los términos y condiciones de servicio
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="button" class="btn btn-primary px-4">Guardar Registro</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Layout 2: Formulario Horizontal -->
+                        <div class="mb-5">
+                            <h6 class="fw-bold mb-3 border-bottom pb-2">
+                                <i class="fas fa-grip-lines text-success me-2"></i>2. Formulario Horizontal (.row &amp; .col-form-label)
+                            </h6>
+                            <form>
+                                <div class="row mb-3">
+                                    <label for="horizEmail" class="col-sm-3 col-form-label fw-semibold small">Correo Electrónico</label>
+                                    <div class="col-sm-9">
+                                        <input type="email" class="form-control" id="horizEmail" placeholder="usuario@empresa.com">
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <label for="horizPass" class="col-sm-3 col-form-label fw-semibold small">Contraseña</label>
+                                    <div class="col-sm-9">
+                                        <input type="password" class="form-control" id="horizPass" placeholder="••••••••">
+                                    </div>
+                                </div>
+                                <fieldset class="row mb-3">
+                                    <legend class="col-form-label col-sm-3 pt-0 fw-semibold small">Tipo de Facturación</legend>
+                                    <div class="col-sm-9">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="gridRadios" id="gridRadios1" value="option1" checked>
+                                            <label class="form-check-label" for="gridRadios1">Facturación mensual estándar</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="gridRadios" id="gridRadios2" value="option2">
+                                            <label class="form-check-label" for="gridRadios2">Facturación anual con 20% descuento</label>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                                <div class="row mb-3">
+                                    <div class="col-sm-9 offset-sm-3">
+                                        <button type="button" class="btn btn-success px-4">Actualizar Cuenta</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Layout 3: Formulario en Línea Alineado al Centro -->
+                        <div class="mb-5">
+                            <h6 class="fw-bold mb-3 border-bottom pb-2">
+                                <i class="fas fa-arrows-alt-h text-warning me-2"></i>3. Formulario en Línea (.row.g-3.align-items-center)
+                            </h6>
+                            <form class="row g-3 align-items-center">
+                                <div class="col-auto">
+                                    <label for="inlineFormInput" class="visually-hidden">Nombre</label>
+                                    <input type="text" class="form-control" id="inlineFormInput" placeholder="Nombre completo">
+                                </div>
+                                <div class="col-auto">
+                                    <label for="inlineFormUsername" class="visually-hidden">Usuario</label>
+                                    <div class="input-group">
+                                        <div class="input-group-text">@</div>
+                                        <input type="text" class="form-control" id="inlineFormUsername" placeholder="Usuario">
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <div class="form-check m-0">
+                                        <input class="form-check-input" type="checkbox" id="inlineRemember">
+                                        <label class="form-check-label" for="inlineRemember">Recordarme</label>
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <button type="button" class="btn btn-warning text-dark px-3">Acceder</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Layout 4: Formulario de Filtros (Alineación Inferior) -->
+                        <div>
+                            <h6 class="fw-bold mb-3 border-bottom pb-2">
+                                <i class="fas fa-filter text-info me-2"></i>4. Formulario de Filtros (Alineación Inferior: .row.g-3.align-items-end)
+                            </h6>
+                            <p class="text-muted small mb-3">
+                                Utilizando <code>.row.g-3.align-items-end</code>, el botón de acción se alinea automáticamente en la misma fila horizontal inferior que el input y el select, prescindiendo del espacio ocupado por sus respectivos labels superiores.
+                            </p>
+
+                            <form class="row g-3 align-items-end">
+                                <!-- Input con label -->
+                                <div class="col-12 col-md-4">
+                                    <label for="filterKeyword" class="form-label fw-semibold small">Buscar por palabra clave</label>
+                                    <input type="text" class="form-control" id="filterKeyword" placeholder="Ej. Cliente, Folio, Producto...">
+                                </div>
+
+                                <!-- Select con label -->
+                                <div class="col-12 col-md-4">
+                                    <label for="filterStatus" class="form-label fw-semibold small">Filtrar por Estado</label>
+                                    <select class="form-select" id="filterStatus">
+                                        <option selected>Todos los estados</option>
+                                        <option value="1">Activo</option>
+                                        <option value="2">Pendiente</option>
+                                        <option value="3">Completado</option>
+                                        <option value="4">Cancelado</option>
+                                    </select>
+                                </div>
+
+                                <!-- Botón alineado al final de la fila -->
+                                <div class="col-12 col-md-4">
+                                    <button type="submit" class="btn btn-primary w-100 d-inline-flex align-items-center justify-content-center gap-2">
+                                        <i class="fas fa-filter"></i>
+                                        <span>Aplicar Filtros</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Vendors JS Base -->
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Template JS -->
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
+

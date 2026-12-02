@@ -2,90 +2,84 @@
 
 <!DOCTYPE html>
 
-<html lang="es" data-bs-theme="dark" xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0B0521" />
+<html lang="es" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar sesión | Permisos Dg</title>
+    <link rel="shortcut icon" href="assets/img/favicon.ico">
+
+    <!-- Vendors Base -->
     <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
     <link href="assets/css/all.min.css" rel="stylesheet" />
+    <link href="assets/plugins/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+
+    <!-- Auth CSS -->
     <link href="assets/css/auth.css" rel="stylesheet" />
 </head>
-<body class="auth-body d-flex align-items-center">
-    <main class="container">
-        <div class="row justify-content-center">
-            <div class="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
-                <section class="card auth-card border-0 rounded-4">
-                    <div class="card-body">
-                        <div class="auth-logo d-flex justify-content-center">
-                            <img src="assets/img/dg-ag.png" alt="Logo Dg&amp;Ag" class="auth-logo-img" />
-                        </div>
 
-                        <div class="text-center auth-heading">
-                            <h1 class="card-title h4 mb-1">Iniciar Sesión</h1>
-                            <p class="mb-0">Ingresa tus credenciales para acceder</p>
-                        </div>
+<body class="auth-body min-vh-100 d-flex align-items-center justify-content-center p-3">
 
-                        <form id="loginForm" action="Login.aspx" method="post">
-                            <div class="auth-field">
-                                <label for="correo" class="form-label">Correo electrónico</label>
-                                <div class="input-group">
-                                    <span class="input-group-text bg-transparent border-end-0 text-body-secondary" aria-hidden="true">
-                                        <i class="fa-solid fa-envelope"></i>
-                                    </span>
-                                    <input type="email" class="form-control border-start-0" id="correo" name="correo"
-                                           placeholder="nombre@ejemplo.com" autocomplete="email" required />
-                                </div>
-                            </div>
+    <div class="w-100" style="max-width: 400px;">
+        <!-- Login Card -->
+        <div class="card auth-card position-relative mt-5 shadow-lg border-0 rounded-4">
+            <!-- Floating Logo on Top Border -->
+            <div class="auth-logo position-absolute top-0 start-50 translate-middle">
+                <a href="#">
+                    <img src="assets/img/dg-ag.png" alt="El_Zero_Byte" class="img-fluid auth-logo-img">
+                </a>
+            </div>
 
-                            <div class="auth-field">
-                                <label for="contrasena" class="form-label">Contraseña</label>
-                                <div class="input-group">
-                                    <span class="input-group-text bg-transparent border-end-0 text-body-secondary" aria-hidden="true">
-                                        <i class="fa-solid fa-lock"></i>
-                                    </span>
-                                    <input type="password" class="form-control border-start-0" id="contrasena" name="contrasena"
-                                           placeholder="Ingrese su contraseña" autocomplete="current-password" required />
-                                    <button type="button" class="btn btn-password-toggle" aria-label="Mostrar contraseña"
-                                            aria-controls="contrasena" onclick="alternarContrasena()">
-                                        <i class="fa-solid fa-eye" aria-hidden="true"></i>
-                                    </button>
-                                </div>
-                            </div>
+            <div class="card-body p-4 pt-5 mt-2">
+                <h4 class="card-title fw-bold text-center mt-2 mb-2">Iniciar Sesión</h4>
+                <p class="text-center text-white-50 small mb-4">Ingresa tus credenciales para acceder</p>
 
-                            <div class="d-flex justify-content-between align-items-center auth-options">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="recordarme" name="recordarme" />
-                                    <label class="form-check-label" for="recordarme">Recordarme</label>
-                                </div>
-                                <a href="#" class="small">¿Olvidó su contraseña?</a>
-                            </div>
-
-                            <button type="submit" class="btn btn-primary w-100">
-                                <i class="fa-solid fa-right-to-bracket me-2" aria-hidden="true"></i>
-                                Iniciar sesión
-                            </button>
-                        </form>
+                <!-- Email -->
+                <div class="mb-3">
+                    <label for="emailInput" class="form-label">Correo Electrónico</label>
+                    <div class="input-group">
+                        <input type="email" class="form-control" id="emailInput" placeholder="usuario@elzerobyte.com" autocomplete="email">
                     </div>
-                </section>
+                </div>
 
+                <!-- Password -->
+                <div class="mb-3">
+                    <label for="passwordInput" class="form-label">Contraseña</label>
+                    <div class="input-group">
+                        <input type="password" class="form-control" id="passwordInput" placeholder="••••••••" autocomplete="current-password">
+                        <button class="btn btn-password-toggle" type="button" id="togglePassword" aria-label="Mostrar/Ocultar contraseña">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Options: Remember & Forgot -->
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <div class="form-check mb-0">
+                        <input class="form-check-input" type="checkbox" id="rememberMe" checked>
+                        <label class="form-check-label" for="rememberMe">
+                            Recuérdame
+                        </label>
+                    </div>
+                    <a href="#" class="small">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <!-- Submit -->
+                <button type="button" id="loginButton" class="btn btn-primary w-100">
+                    <i class="fas fa-sign-in-alt me-2"></i>Ingresar
+                </button>
             </div>
         </div>
-    </main>
+    </div>
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/plugins/sweetalert2/sweetalert2.min.js"></script>
+    <script src="assets/plugins/loadingoverlay/loadingoverlay.js"></script>
+    <script src="js/AlertasGlobal.js"></script>
 
-    <script>
-        function alternarContrasena() {
-            const campo = document.getElementById('contrasena');
-            const boton = document.querySelector('.btn-password-toggle');
-            const icono = boton.querySelector('i');
-            const mostrar = campo.type === 'password';
-
-            campo.type = mostrar ? 'text' : 'password';
-            boton.setAttribute('aria-label', mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña');
-            icono.classList.toggle('fa-eye', !mostrar);
-            icono.classList.toggle('fa-eye-slash', mostrar);
-        }
-    </script>
+    <!-- Auth JS -->
+    <script src="js/Login.js?v=<%= DateTime.Now.ToString("yyyyMMddHHmmss") %>" type="text/javascript"></script>
 </body>
+
 </html>

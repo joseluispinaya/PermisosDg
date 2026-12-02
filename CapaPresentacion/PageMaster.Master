@@ -120,7 +120,7 @@
                         <div class="collapse" id="uiUsuariosSubmenu">
                             <ul class="nav flex-column sidebar-submenu">
                                 <li class="nav-item">
-                                    <a href="#" class="nav-link d-flex align-items-center gap-2">
+                                    <a href="Usuarios.aspx" class="nav-link d-flex align-items-center gap-2">
                                         <i class="far fa-circle fa-xs me-1"></i>
                                         <span>Registro</span>
                                     </a>
@@ -223,6 +223,7 @@
 
     <!-- Template JS -->
     <script src="assets/js/app.js"></script>
+    <script src="js/AlertasGlobal.js"></script>
     <asp:ContentPlaceHolder ID="footer" runat="server"></asp:ContentPlaceHolder>
 </body>
 
