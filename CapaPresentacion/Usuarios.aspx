@@ -16,9 +16,9 @@
                             <i class="fas fa-user-plus"></i>
                         </button>
                     </div>
-                    <h6 class="fw-semibold text-uppercase small text-muted mb-2">
+                    <%--<h6 class="fw-semibold text-uppercase small text-muted mb-2">
                         <i class="fas fa-table me-2 text-primary"></i>Listado de Usuarios
-                    </h6>
+                    </h6>--%>
 
                     <div class="table-responsive">
                         <table class="table table-striped table-hover align-middle mb-0" id="tbData" style="width: 100%">

@@ -15,86 +15,21 @@ namespace CapaPresentacion
 
         }
 
-        [WebMethod(EnableSession = true)]
+        [WebMethod]
         public static Respuesta<List<DtoRol>> ListaRoles()
         {
-            var usuario = SesionHelper.UsuarioLogueado;
-
-            if (usuario == null)
-            {
-                return new Respuesta<List<DtoRol>>
-                {
-                    Estado = false,
-                    Valor = "error",
-                    Mensaje = "Su sesión ha expirado. Recargue la página.",
-                    Data = new List<DtoRol>()
-                };
-            }
-
-            try
-            {
-                return NUsuario.GetInstance().ListaRoles();
-            }
-            catch (Exception)
-            {
-                return new Respuesta<List<DtoRol>>
-                {
-                    Estado = false,
-                    Valor = "error",
-                    Mensaje = "Ocurrió un error interno al listar los roles.",
-                    Data = new List<DtoRol>()
-                };
-            }
+            return NUsuario.GetInstance().ListaRoles();
         }
 
-        [WebMethod(EnableSession = true)]
+        [WebMethod]
         public static Respuesta<List<DtoUsuarioListado>> ListaUsuarios()
         {
-            var usuario = SesionHelper.UsuarioLogueado;
-
-            if (usuario == null)
-            {
-                return new Respuesta<List<DtoUsuarioListado>>
-                {
-                    Estado = false,
-                    Valor = "error",
-                    Mensaje = "Su sesión ha expirado. Recargue la página.",
-                    Data = new List<DtoUsuarioListado>()
-                };
-            }
-
-            try
-            {
-                return NUsuario.GetInstance().ListaUsuarios();
-            }
-            catch (Exception)
-            {
-                return new Respuesta<List<DtoUsuarioListado>>
-                {
-                    Estado = false,
-                    Valor = "error",
-                    Mensaje = "Ocurrió un error interno al listar los usuarios.",
-                    Data = new List<DtoUsuarioListado>()
-                };
-            }
+            return NUsuario.GetInstance().ListaUsuarios();
         }
 
-        [WebMethod(EnableSession = true)]
+        [WebMethod]
         public static Respuesta<int> GuardarOrEditUsuario(DtoGuardarUsuario objeto)
         {
-            var usuario = SesionHelper.UsuarioLogueado;
-
-            if (usuario == null)
-            {
-                return new Respuesta<int>
-                {
-                    Estado = false,
-                    Valor = "error",
-                    Mensaje = "Su sesión ha expirado. Recargue la página.",
-                    Data = 0
-                };
-            }
-
             if (objeto == null)
             {
                 return new Respuesta<int>

@@ -80,7 +80,10 @@ function listaUsuarios() {
                     return '<button type="button" class="btn btn-outline-primary btn-sm btn-editar" title="Editar usuario"><i class="fas fa-pen"></i></button>';
                 }
             }
-        ]
+        ],
+        language: {
+            url: "https://cdn.datatables.net/plug-ins/3.1.5/i18n/es-ES.json"
+        }
     });
 }
 

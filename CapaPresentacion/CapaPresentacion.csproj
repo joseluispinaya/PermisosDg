@@ -152,6 +152,7 @@
     <Content Include="Inicio.aspx" />
     <Content Include="js\AlertasGlobal.js" />
     <Content Include="js\Login.js" />
+    <Content Include="js\MasterPage.js" />
     <Content Include="js\Usuarios.js" />
     <Content Include="Login.aspx" />
     <Content Include="Usuarios.aspx" />
