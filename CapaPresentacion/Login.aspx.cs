@@ -80,11 +80,11 @@ namespace CapaPresentacion
 
                 if (objUser.IdRol == 1)
                 {
-                    HttpContext.Current.Session["TipoUsuario"] = "Responsable";
+                    SesionHelper.SetTipoUsuario("Responsable");
                 }
                 else
                 {
-                    HttpContext.Current.Session["TipoUsuario"] = "Tecnico";
+                    SesionHelper.SetTipoUsuario("Tecnico");
                 }
 
                 return new Respuesta<DtoUsuarioLogin>
@@ -102,6 +102,33 @@ namespace CapaPresentacion
                     Estado = false,
                     Valor = "error",
                     Mensaje = "Ocurrió un error interno al iniciar sesión. Intente nuevamente."
+                };
+            }
+        }
+
+        [WebMethod(EnableSession = true)]
+        public static Respuesta<int> CerrarSesion()
+        {
+            try
+            {
+                SesionHelper.CerrarSesion();
+
+                return new Respuesta<int>
+                {
+                    Estado = true,
+                    Valor = "success",
+                    Mensaje = "Sesión cerrada correctamente.",
+                    Data = 1
+                };
+            }
+            catch (Exception)
+            {
+                return new Respuesta<int>
+                {
+                    Estado = false,
+                    Valor = "error",
+                    Mensaje = "No fue posible cerrar la sesión en el servidor.",
+                    Data = 0
                 };
             }
         }

@@ -1,9 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace CapaPresentacion
 {
@@ -11,11 +7,14 @@ namespace CapaPresentacion
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            // Response.AppendHeader("Cache-Control", "no-store");
-            // 1. Validar que exista sesión
-            // var usuario = SesionHelper.UsuarioLogueado;
-            // si no hay usuario logueado, redirigir al login
-            // Response.Redirect("~/Login.aspx");
+            Response.AppendHeader("Cache-Control", "no-store");
+
+            var usuario = SesionHelper.UsuarioLogueado;
+
+            if (usuario == null)
+            {
+                Response.Redirect("~/Login.aspx", true);
+            }
         }
     }
 }

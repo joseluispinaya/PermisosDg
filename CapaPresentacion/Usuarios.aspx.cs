@@ -12,7 +12,10 @@ namespace CapaPresentacion
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            if (!SesionHelper.EsResponsable())
+            {
+                Response.Redirect("~/AccesoDenegado.aspx", true);
+            }
         }
 
         [WebMethod]

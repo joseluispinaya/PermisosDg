@@ -112,7 +112,7 @@
                     </li>
                     
                     <!-- ocultar para Tecnico -->
-                    <li class="nav-item has-submenu">
+                    <li class="nav-item has-submenu menu-adminRol d-none">
                         <a class="nav-link text-white-50 d-flex align-items-center gap-2 collapsed"
                             href="#uiUsuariosSubmenu" data-bs-toggle="collapse" role="button" aria-expanded="false"
                             aria-controls="uiUsuariosSubmenu">
@@ -139,7 +139,7 @@
                     </li>
 
                     <!-- ocultar para Tecnico -->
-                    <li class="nav-item has-submenu">
+                    <li class="nav-item has-submenu menu-adminRol d-none">
                         <a class="nav-link text-white-50 d-flex align-items-center gap-2 collapsed" href="#formsSubmenu"
                             data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="formsSubmenu">
                             <i class="fas fa-list-ol fa-fw"></i>

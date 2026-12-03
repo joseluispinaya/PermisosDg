@@ -36,7 +36,6 @@ $(function () {
 $("#loginButton").on("click", function () {
     const correo = $("#emailInput").val().trim();
     const password = $("#passwordInput").val().trim();
-    const recordar = $("#rememberMe").is(":checked");
     const $btnLogin = $("#loginButton");
 
     // Validación inicial
@@ -77,14 +76,7 @@ $("#loginButton").on("click", function () {
 
             if (resp.Data) {
                 sessionStorage.setItem("usuarioLogueado", JSON.stringify(resp.Data));
-                // const userData = JSON.stringify(resp.Data);
-                // if (recordar) {
-                //     localStorage.setItem("usuarioLogueado", userData);
-                //     sessionStorage.removeItem("usuarioLogueado");
-                // } else {
-                //     sessionStorage.setItem("usuarioLogueado", userData);
-                //     localStorage.removeItem("usuarioLogueado");
-                // }
+                localStorage.removeItem("usuarioLogueado");
             }
 
             Toast.fire({ icon: 'success', title: resp.Mensaje || 'Sesión iniciada correctamente.' });
