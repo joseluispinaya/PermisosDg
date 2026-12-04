@@ -49,7 +49,12 @@
     <Compile Include="DTOs\DtoRol.cs" />
     <Compile Include="DTOs\DtoUsuarioListado.cs" />
     <Compile Include="DTOs\DtoUsuarioLogin.cs" />
+    <Compile Include="Entidades\EEstadoPermiso.cs" />
     <Compile Include="Entidades\EPersona.cs" />
+    <Compile Include="Entidades\ERequisitoTipoPermiso.cs" />
+    <Compile Include="Entidades\ERolParticipante.cs" />
+    <Compile Include="Entidades\ETipoExcepcion.cs" />
+    <Compile Include="Entidades\ETipoPermiso.cs" />
     <Compile Include="Entidades\EUsuario.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Responses\Respuesta.cs" />
