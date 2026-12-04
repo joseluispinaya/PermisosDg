@@ -42,10 +42,14 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DTOs\DtoCambiarPasswordUsuario.cs" />
+    <Compile Include="DTOs\DtoGuardarPersona.cs" />
     <Compile Include="DTOs\DtoGuardarUsuario.cs" />
+    <Compile Include="DTOs\DtoPersonaFiltro.cs" />
+    <Compile Include="DTOs\DtoPersonaListadoPaginado.cs" />
     <Compile Include="DTOs\DtoRol.cs" />
     <Compile Include="DTOs\DtoUsuarioListado.cs" />
     <Compile Include="DTOs\DtoUsuarioLogin.cs" />
+    <Compile Include="Entidades\EPersona.cs" />
     <Compile Include="Entidades\EUsuario.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Responses\Respuesta.cs" />

@@ -154,8 +154,10 @@
     <Content Include="js\AlertasGlobal.js" />
     <Content Include="js\Login.js" />
     <Content Include="js\MasterPage.js" />
+    <Content Include="js\Personas.js" />
     <Content Include="js\Usuarios.js" />
     <Content Include="Login.aspx" />
+    <Content Include="Personas.aspx" />
     <Content Include="Usuarios.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
@@ -187,6 +189,13 @@
     </Compile>
     <Compile Include="PageMaster.Master.designer.cs">
       <DependentUpon>PageMaster.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Personas.aspx.cs">
+      <DependentUpon>Personas.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Personas.aspx.designer.cs">
+      <DependentUpon>Personas.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SesionHelper.cs" />
