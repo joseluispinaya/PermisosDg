@@ -44,6 +44,8 @@
     <Compile Include="DTOs\DtoCambiarPasswordUsuario.cs" />
     <Compile Include="DTOs\DtoGuardarPersona.cs" />
     <Compile Include="DTOs\DtoGuardarUsuario.cs" />
+    <Compile Include="DTOs\DtoPermisoRegistrado.cs" />
+    <Compile Include="DTOs\DtoPermisoRegistro.cs" />
     <Compile Include="DTOs\DtoPersonaFiltro.cs" />
     <Compile Include="DTOs\DtoPersonaListadoPaginado.cs" />
     <Compile Include="DTOs\DtoRol.cs" />

@@ -3,7 +3,7 @@
     <link href="assets/plugins/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
     <link href="assets/plugins/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" />
     <link href="assets/plugins/flatpickr/flatpickr.min.css" rel="stylesheet" />
-    <link href="assets/plugins/select2/select2.min.css" rel="stylesheet" />
+    <%--<link href="assets/plugins/select2/select2.min.css" rel="stylesheet" />--%>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="body" runat="server">
     <div class="row mb-3">
@@ -69,10 +69,6 @@
                                             <div class="input-group input-group-sm">
                                                 <span class="input-group-text"><i class="fas fa-route me-1 text-muted"></i>Tipo de Permiso</span>
                                                 <select id="cboTipoPermiso" class="form-select">
-                                                    <option value="1">Caso 1 - Viaja Solo</option>
-                                                    <option value="2" selected>Caso 2 - Con un Progenitor</option>
-                                                    <option value="3">Caso 3 - Con Tercera Persona</option>
-                                                    <option value="4">Caso 4 - Delegación</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -86,11 +82,11 @@
                                     <div class="row g-3">
                                         <div class="col-md-5">
                                             <label for="txtMotivoViaje" class="form-label fw-semibold">Motivo del Viaje <span class="text-danger">*</span></label>
-                                            <input type="text" id="txtMotivoViaje" class="form-control" placeholder="Ej: Vacaciones familiares, torneo deportivo..." value="Vacaciones escolares" />
+                                            <input type="text" id="txtMotivoViaje" class="form-control" placeholder="Ej: Vacaciones familiares, torneo deportivo..." />
                                         </div>
                                         <div class="col-md-4">
                                             <label for="txtDestino" class="form-label fw-semibold">Destino <span class="text-danger">*</span></label>
-                                            <input type="text" id="txtDestino" class="form-control" placeholder="Ej: Trinidad - Beni" value="Santa Cruz de la Sierra" />
+                                            <input type="text" id="txtDestino" class="form-control" placeholder="Ej: Trinidad - Beni" />
                                         </div>
                                         <div class="col-md-3">
                                             <label for="txtFechaViaje" class="form-label fw-semibold">Fecha de Viaje <span class="text-danger">*</span></label>
@@ -122,22 +118,13 @@
                                     <div class="row g-3 align-items-end">
                                         <div class="col-md-5">
                                             <label for="cboPersona" class="form-label fw-semibold">Buscar Persona (CI o Nombre)</label>
-                                            <select id="cboPersona" class="form-select">
-                                                <option value="">-- Seleccione una persona --</option>
-                                                <option value="101" data-ci="7654321">Mateo Pérez Rojas (CI: 7654321)</option>
-                                                <option value="102" data-ci="4123456">Carlos Pérez Mamani (CI: 4123456)</option>
-                                                <option value="103" data-ci="5123789">María Rojas Vargas (CI: 5123789)</option>
-                                                <option value="104" data-ci="6234890">Luis Gómez Roca (CI: 6234890)</option>
+                                            <select id="cboPersona" class="form-control form-select">
+                                                <option value="">Buscar...</option>
                                             </select>
                                         </div>
                                         <div class="col-md-3">
                                             <label for="cboRolParticipante" class="form-label fw-semibold">Rol en el Permiso</label>
                                             <select id="cboRolParticipante" class="form-select">
-                                                <option value="1">Menor</option>
-                                                <option value="2">Progenitor</option>
-                                                <option value="3">Acompañante</option>
-                                                <option value="4">Delegado</option>
-                                                <option value="5">Garante</option>
                                             </select>
                                         </div>
                                         <div class="col-md-2">
@@ -174,11 +161,6 @@
                                         <div class="col-md-5">
                                             <label for="cboTipoExcepcion" class="form-label fw-semibold">Tipo de Excepción</label>
                                             <select id="cboTipoExcepcion" class="form-select">
-                                                <option value="1">Certificado de Defunción</option>
-                                                <option value="2">Certificado Médico</option>
-                                                <option value="3">Sentencia Ejecutoriada de guarda o tutela</option>
-                                                <option value="4">Poder notariado amplio y suficiente o específico</option>
-                                                <option value="5">Abandono de progenitor (Requiere 2 Garantes)</option>
                                             </select>
                                         </div>
                                         <div class="col-md-7">
@@ -209,26 +191,6 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <!-- Hardcodeado de ejemplo (en producción se llena según cboTipoPermiso) -->
-                                                <tr data-idrequisito="1">
-                                                    <td>Cédula de Identidad de la Niña, Niño y/o Adolescente <span class="badge bg-secondary ms-1">2 fotocopias</span></td>
-                                                    <td class="text-center">
-                                                        <input type="checkbox" class="form-check-input chk-original" checked /></td>
-                                                    <td class="text-center">
-                                                        <input type="checkbox" class="form-check-input chk-fotocopia" checked /></td>
-                                                </tr>
-                                                <tr data-idrequisito="2">
-                                                    <td>Cédula de Identidad de ambos progenitores <span class="badge bg-secondary ms-1">2 fotocopias</span></td>
-                                                    <td class="text-center">
-                                                        <input type="checkbox" class="form-check-input chk-original" checked /></td>
-                                                    <td class="text-center">
-                                                        <input type="checkbox" class="form-check-input chk-fotocopia" checked /></td>
-                                                </tr>
-                                                <tr data-idrequisito="4">
-                                                    <td>Presencia física de ambos progenitores para firma del formulario</td>
-                                                    <td class="text-center"><span class="badge bg-light text-dark">N/A</span></td>
-                                                    <td class="text-center"><span class="badge bg-light text-dark">N/A</span></td>
-                                                </tr>
                                             </tbody>
                                         </table>
                                     </div>
@@ -307,7 +269,7 @@
     <script src="assets/plugins/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js"></script>
     <script src="assets/plugins/flatpickr/flatpickr.min.js"></script>
     <script src="assets/plugins/flatpickr/es.js"></script>
-    <script src="assets/plugins/select2/select2.min.js"></script>
-    <script src="assets/plugins/select2/es.min.js"></script>
+    <%--<script src="assets/plugins/select2/select2.min.js"></script>
+    <script src="assets/plugins/select2/es.min.js"></script>--%>
     <script src="js/Permisos.js?v=<%= DateTime.Now.ToString("yyyyMMddHHmmss") %>" type="text/javascript"></script>
 </asp:Content>

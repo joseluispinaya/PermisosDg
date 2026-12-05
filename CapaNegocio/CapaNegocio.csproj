@@ -42,6 +42,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="NCatalogos.cs" />
+    <Compile Include="NPermiso.cs" />
     <Compile Include="NPersona.cs" />
     <Compile Include="NUsuario.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

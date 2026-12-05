@@ -155,6 +155,7 @@
     <Content Include="js\Login.js" />
     <Content Include="js\MasterPage.js" />
     <Content Include="js\Permisos.js" />
+    <Content Include="js\PermisosHarco.js" />
     <Content Include="js\Personas.js" />
     <Content Include="js\Usuarios.js" />
     <Content Include="Login.aspx" />

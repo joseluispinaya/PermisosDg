@@ -44,6 +44,7 @@
   <ItemGroup>
     <Compile Include="ConexionBD.cs" />
     <Compile Include="DCatalogos.cs" />
+    <Compile Include="DPermiso.cs" />
     <Compile Include="DPersona.cs" />
     <Compile Include="DUsuario.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

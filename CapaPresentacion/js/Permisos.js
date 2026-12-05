@@ -1,7 +1,10 @@
 ﻿
 $(document).ready(function () {
 
-    flatpickr("#txtFechaViaje", {
+    // =========================================================
+    // 1. INICIALIZACIÓN DE PLUGINS Y VARIABLES
+    // =========================================================
+    const fpFechaViaje = flatpickr("#txtFechaViaje", {
         dateFormat: "d/m/Y",
         defaultDate: "today",
         allowInput: false,
@@ -10,16 +13,158 @@ $(document).ready(function () {
 
     let currentStep = 1;
     const totalSteps = $('.wizard-step').length;
-
-    // Estado en memoria (hardcodeado para vista previa)
-    let listaParticipantes = [
-        { IdPersona: 101, NroCi: '7654321', NombreCompleto: 'Mateo Pérez Rojas', IdRolParticipante: 1, RolNombre: 'Menor', IdMenorAsociado: null, FirmoPresencialmente: false },
-        { IdPersona: 102, NroCi: '4123456', NombreCompleto: 'Carlos Pérez Mamani', IdRolParticipante: 2, RolNombre: 'Progenitor', IdMenorAsociado: null, FirmoPresencialmente: true },
-        { IdPersona: 103, NroCi: '5123789', NombreCompleto: 'María Rojas Vargas', IdRolParticipante: 2, RolNombre: 'Progenitor', IdMenorAsociado: null, FirmoPresencialmente: true }
-    ];
+    let listaParticipantes = [];
 
     // =========================================================
-    // 1. NAVEGACIÓN DEL WIZARD
+    // 2. CARGA DE CATÁLOGOS DESDE WEBMETHODS
+    // =========================================================
+    function cargarTiposPermiso() {
+        $.ajax({
+            type: "POST",
+            url: "Permisos.aspx/ListaTiposPermiso",
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                const res = response.d;
+                const cbo = $('#cboTipoPermiso');
+                cbo.empty();
+
+                if (res.Estado && res.Data.length > 0) {
+                    res.Data.forEach(item => {
+                        cbo.append(`<option value="${item.IdTipoPermiso}">${item.Nombre}</option>`);
+                    });
+                    // Disparamos el change para cargar los requisitos del primer caso
+                    cbo.trigger('change');
+                }
+            }
+        });
+    }
+
+    function cargarRolesParticipante() {
+        $.ajax({
+            type: "POST",
+            url: "Permisos.aspx/ListaRolesParticipante",
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                const res = response.d;
+                const cbo = $('#cboRolParticipante');
+                cbo.empty();
+
+                if (res.Estado && res.Data.length > 0) {
+                    res.Data.forEach(item => {
+                        cbo.append(`<option value="${item.IdRolParticipante}">${item.Nombre}</option>`);
+                    });
+                }
+            }
+        });
+    }
+
+    function cargarTiposExcepcion() {
+        $.ajax({
+            type: "POST",
+            url: "Permisos.aspx/ListaTiposExcepcion",
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                const res = response.d;
+                const cbo = $('#cboTipoExcepcion');
+                cbo.empty();
+
+                if (res.Estado && res.Data.length > 0) {
+                    res.Data.forEach(item => {
+                        cbo.append(`<option value="${item.IdTipoExcepcion}">${item.Nombre}</option>`);
+                    });
+                }
+            }
+        });
+    }
+
+    function cargarRequisitosPorTipo(idTipoPermiso) {
+        const tbody = $('#tbRequisitos tbody');
+        tbody.html('<tr><td colspan="3" class="text-center py-3">Cargando requisitos...</td></tr>');
+
+        $.ajax({
+            type: "POST",
+            url: "Permisos.aspx/ListaRequisitosPorTipoPermiso",
+            data: JSON.stringify({ idTipoPermiso: idTipoPermiso }),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                const res = response.d;
+                tbody.empty();
+
+                if (res.Estado && res.Data.length > 0) {
+                    res.Data.forEach(req => {
+                        const badgeCopias = req.CantidadFotocopias > 0
+                            ? `<span class="badge bg-secondary ms-1">${req.CantidadFotocopias} fotocopia(s)</span>`
+                            : '';
+
+                        const colOriginal = req.RequiereOriginal
+                            ? `<input type="checkbox" class="form-check-input chk-original" />`
+                            : `<span class="badge bg-secondary">N/A</span>`;
+
+                        const colFotocopia = req.CantidadFotocopias > 0
+                            ? `<input type="checkbox" class="form-check-input chk-fotocopia" />`
+                            : `<span class="badge bg-secondary">N/A</span>`;
+
+                        tbody.append(`
+                            <tr data-idrequisito="${req.IdRequisito}"
+                                data-obligatorio="${req.EsObligatorio}"
+                                data-reqoriginal="${req.RequiereOriginal}"
+                                data-reqcopias="${req.CantidadFotocopias}">
+                                <td>${req.Nombre} ${badgeCopias}</td>
+                                <td class="text-center">${colOriginal}</td>
+                                <td class="text-center">${colFotocopia}</td>
+                            </tr>
+                        `);
+                    });
+                } else {
+                    tbody.html('<tr><td colspan="3" class="text-center py-3">No se encontraron requisitos configurados.</td></tr>');
+                }
+            }
+        });
+    }
+
+    // =========================================================
+    // 3. SELECT2 CON AJAX PARA BUSCAR PERSONAS
+    // =========================================================
+    $('#cboPersona').empty().select2({
+        placeholder: "Buscar por CI, nombre o apellido...",
+        allowClear: true,
+        width: '100%',
+        language: "es",
+        minimumInputLength: 2,
+        ajax: {
+            type: "POST",
+            url: "Permisos.aspx/FiltroPersonas",
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            delay: 300,
+            data: function (params) {
+                return JSON.stringify({ busqueda: params.term || "" });
+            },
+            processResults: function (response) {
+                const res = response.d;
+                if (!res || !res.Estado || !res.Data) {
+                    return { results: [] };
+                }
+
+                return {
+                    results: res.Data.map(p => ({
+                        id: p.IdPersona,
+                        text: `${p.Apellidos} ${p.Nombres} (CI: ${p.NroCi})`,
+                        nroCi: p.NroCi,
+                        nombreCompleto: `${p.Nombres} ${p.Apellidos}`
+                    }))
+                };
+            },
+            cache: true
+        }
+    });
+
+    // =========================================================
+    // 4. NAVEGACIÓN Y VALIDACIÓN DEL WIZARD
     // =========================================================
     function updateWizard(step) {
         currentStep = step;
@@ -52,29 +197,6 @@ $(document).ready(function () {
         }
     }
 
-    $('#btnNext').on('click', function () {
-        if (!validarPasoActual(currentStep)) return;
-        if (currentStep < totalSteps) {
-            updateWizard(currentStep + 1);
-        }
-    });
-
-    $('#btnPrev').on('click', function () {
-        if (currentStep > 1) {
-            updateWizard(currentStep - 1);
-        }
-    });
-
-    $('#wizardNav .nav-link').on('click', function (e) {
-        e.preventDefault();
-        if (!$(this).hasClass('disabled')) {
-            updateWizard(parseInt($(this).data('step'), 10));
-        }
-    });
-
-    // =========================================================
-    // 2. VALIDACIONES POR PASO (EN FRONTEND)
-    // =========================================================
     function validarPasoActual(step) {
         if (step === 1) {
             if ($('#txtMotivoViaje').val().trim() === '') {
@@ -120,16 +242,64 @@ $(document).ready(function () {
             }
         }
 
+        if (step === 4) {
+            let faltanRequisitos = false;
+            $('#tbRequisitos tbody tr').each(function () {
+                const esObligatorio = $(this).data('obligatorio') === true || $(this).data('obligatorio') === 'true';
+                const reqOriginal = $(this).data('reqoriginal') === true || $(this).data('reqoriginal') === 'true';
+                const reqCopias = parseInt($(this).data('reqcopias'), 10) > 0;
+
+                if (esObligatorio) {
+                    const origOk = !reqOriginal || $(this).find('.chk-original').is(':checked');
+                    const copOk = !reqCopias || $(this).find('.chk-fotocopia').is(':checked');
+                    if (!origOk || !copOk) {
+                        faltanRequisitos = true;
+                    }
+                }
+            });
+
+            if (faltanRequisitos) {
+                alertaBasica('Requisitos incompletos', 'Debe verificar todos los originales y fotocopias obligatorias antes de continuar.', 'warning');
+                return false;
+            }
+        }
+
         return true;
     }
 
+    $('#btnNext').on('click', function () {
+        if (!validarPasoActual(currentStep)) return;
+        if (currentStep < totalSteps) {
+            updateWizard(currentStep + 1);
+        }
+    });
+
+    $('#btnPrev').on('click', function () {
+        if (currentStep > 1) {
+            updateWizard(currentStep - 1);
+        }
+    });
+
+    $('#wizardNav .nav-link').on('click', function (e) {
+        e.preventDefault();
+        if (!$(this).hasClass('disabled')) {
+            updateWizard(parseInt($(this).data('step'), 10));
+        }
+    });
+
     // =========================================================
-    // 3. EVENTOS DINÁMICOS DE LOS PASOS
+    // 5. EVENTOS DINÁMICOS DE LOS PASOS
     // =========================================================
     $('#cboTipoPermiso').on('change', function () {
-        const esDelegacion = $(this).val() === '4';
+        const idTipo = parseInt($(this).val(), 10);
+        const esDelegacion = idTipo === 4;
+
         $('#divInstitucion').toggleClass('d-none', !esDelegacion);
         if (!esDelegacion) $('#txtInstitucion').val('');
+
+        if (idTipo > 0) {
+            cargarRequisitosPorTipo(idTipo);
+        }
     });
 
     $('#chkTieneExcepcion').on('change', function () {
@@ -138,6 +308,8 @@ $(document).ready(function () {
         if (!activo) {
             $('#txtDetalleRespaldo').val('');
             $('#alertaGarantes').addClass('d-none');
+        } else {
+            $('#cboTipoExcepcion').trigger('change');
         }
     });
 
@@ -146,7 +318,7 @@ $(document).ready(function () {
     });
 
     // =========================================================
-    // 4. TABLA DE PARTICIPANTES (AGREGAR / ELIMINAR)
+    // 6. TABLA DE PARTICIPANTES (AGREGAR / ELIMINAR)
     // =========================================================
     function renderizarTablaParticipantes() {
         const tbody = $('#tbParticipantes tbody');
@@ -184,13 +356,14 @@ $(document).ready(function () {
     }
 
     $('#btnAgregarParticipante').on('click', function () {
-        const select = $('#cboPersona option:selected');
-        const idPersona = parseInt(select.val(), 10);
-
-        if (!idPersona) {
-            alertaBasica('Atención', 'Seleccione una persona primero.', 'warning');
+        const seleccion = $('#cboPersona').select2('data');
+        if (!seleccion || seleccion.length === 0 || !seleccion[0].id) {
+            alertaBasica('Atención', 'Busque y seleccione una persona primero.', 'warning');
             return;
         }
+
+        const persona = seleccion[0];
+        const idPersona = parseInt(persona.id, 10);
 
         if (listaParticipantes.some(p => p.IdPersona === idPersona)) {
             alertaBasica('Duplicado', 'Esta persona ya fue agregada al permiso.', 'warning');
@@ -199,8 +372,8 @@ $(document).ready(function () {
 
         listaParticipantes.push({
             IdPersona: idPersona,
-            NroCi: select.data('ci'),
-            NombreCompleto: select.text().split(' (CI:')[0],
+            NroCi: persona.nroCi,
+            NombreCompleto: persona.nombreCompleto,
             IdRolParticipante: parseInt($('#cboRolParticipante').val(), 10),
             RolNombre: $('#cboRolParticipante option:selected').text(),
             IdMenorAsociado: null,
@@ -208,7 +381,7 @@ $(document).ready(function () {
         });
 
         renderizarTablaParticipantes();
-        $('#cboPersona').val('').trigger('change');
+        $('#cboPersona').val(null).trigger('change');
     });
 
     $(document).on('click', '.btn-quitar', function () {
@@ -218,7 +391,7 @@ $(document).ready(function () {
     });
 
     // =========================================================
-    // 5. OBTENER CHECKLIST DE DOCUMENTOS (typ_PermisoDocumento)
+    // 7. CHECKLIST, RESUMEN Y ENVÍO REAL AL WEBMETHOD
     // =========================================================
     function obtenerDocumentosVerificados() {
         const documentos = [];
@@ -232,7 +405,7 @@ $(document).ready(function () {
 
             documentos.push({
                 IdRequisito: idRequisito,
-                IdPersona: null, // Opcional en BD
+                IdPersona: null,
                 OriginalVerificado: chkOriginal.length > 0 ? chkOriginal.is(':checked') : false,
                 FotocopiasEntregadas: chkFotocopia.length > 0 ? chkFotocopia.is(':checked') : false
             });
@@ -241,55 +414,87 @@ $(document).ready(function () {
         return documentos;
     }
 
-    // =========================================================
-    // 6. RESUMEN Y ARMADO DEL PAYLOAD EXACTO PARA WEBMETHOD
-    // =========================================================
     function actualizarResumenFinal() {
         $('#lblResumenCaso').text($('#cboTipoPermiso option:selected').text());
-        $('#lblResumenDestino').text($('#txtDestino').val() || 'Sin definir');
+        $('#lblResumenDestino').text($('#txtDestino').val().trim() || 'Sin definir');
         $('#lblResumenParticipantes').text(listaParticipantes.length);
     }
 
+    function limpiarFormulario() {
+        listaParticipantes = [];
+        renderizarTablaParticipantes();
+
+        $('#txtMotivoViaje').val('');
+        $('#txtDestino').val('');
+        $('#txtObservaciones').val('');
+        $('#txtInstitucion').val('');
+        fpFechaViaje.setDate(new Date());
+
+        $('#chkTieneExcepcion').prop('checked', false).trigger('change');
+        $('#cboTipoPermiso').prop('selectedIndex', 0).trigger('change');
+        updateWizard(1);
+    }
+
     $('#btnFinish').on('click', function () {
-        // Estructura exacta para: RegistrarPermiso(DtoPermisoRegistro request)
         const request = {
-            // Cabecera (Permisos)
             IdTipoPermiso: parseInt($('#cboTipoPermiso').val(), 10),
             Origen: 'Riberalta',
             Destino: $('#txtDestino').val().trim(),
-            FechaViaje: $('#txtFechaViaje').val().trim(), // Formato dd/MM/yyyy (Flatpickr)
+            FechaViaje: $('#txtFechaViaje').val().trim(),
             MotivoViaje: $('#txtMotivoViaje').val().trim(),
             InstitucionSolicitante: $('#txtInstitucion').val().trim() || null,
             Observaciones: $('#txtObservaciones').val().trim() || null,
-
-            // TVP 1: dbo.typ_PermisoParticipante
             Participantes: listaParticipantes.map(p => ({
                 IdPersona: p.IdPersona,
                 IdRolParticipante: p.IdRolParticipante,
                 IdMenorAsociado: p.IdMenorAsociado,
                 FirmoPresencialmente: p.FirmoPresencialmente
             })),
-
-            // TVP 2: dbo.typ_PermisoDocumento
             Documentos: obtenerDocumentosVerificados(),
-
-            // TVP 3: dbo.typ_PermisoExcepcion
             Excepciones: $('#chkTieneExcepcion').is(':checked') ? [{
                 IdTipoExcepcion: parseInt($('#cboTipoExcepcion').val(), 10),
                 DetalleRespaldo: $('#txtDetalleRespaldo').val().trim()
             }] : []
         };
 
-        // En el $.ajax de WebForms se envía envuelto con el nombre del parámetro del WebMethod:
-        const payloadAjax = { request: request };
+        $.LoadingOverlay("show");
 
-        console.log('Payload exacto para Permisos.aspx/RegistrarPermiso:', JSON.stringify(payloadAjax, null, 2));
-        alertaBasica('Vista Previa Lista', 'Abre la consola (F12) para verificar el JSON con Cabecera + 3 TVPs.', 'success');
+        $.ajax({
+            type: "POST",
+            url: "Permisos.aspx/RegistrarPermiso",
+            data: JSON.stringify({ request: request }),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                $.LoadingOverlay("hide");
+                const res = response.d;
+
+                if (res.Estado) {
+                    const idPermiso = res.Data.IdPermisoGenerado;
+                    const codigo = res.Data.CodigoGenerado;
+
+                    alertaBasica('Permiso Emitido', `${res.Mensaje}`, 'success');
+                    console.log('Permiso generado listo para PDF:', { idPermiso, codigo });
+
+                    limpiarFormulario();
+                } else {
+                    alertaBasica('Atención', res.Mensaje, res.Valor || 'warning');
+                }
+            },
+            error: function () {
+                $.LoadingOverlay("hide");
+                alertaBasica('Error', 'Ocurrió un error de comunicación con el servidor.', 'error');
+            }
+        });
     });
 
-    // Inicialización
+    // =========================================================
+    // 8. ARRANQUE INICIAL
+    // =========================================================
+    cargarTiposPermiso();
+    cargarRolesParticipante();
+    cargarTiposExcepcion();
     renderizarTablaParticipantes();
     updateWizard(1);
 });
-
 // fin del script de gestión de permisos
