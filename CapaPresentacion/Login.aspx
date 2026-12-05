@@ -39,7 +39,7 @@
                 <div class="mb-3">
                     <label for="emailInput" class="form-label">Correo Electrónico</label>
                     <div class="input-group">
-                        <input type="email" class="form-control" id="emailInput" placeholder="usuario@elzerobyte.com" autocomplete="email">
+                        <input type="email" class="form-control" id="emailInput" placeholder="usuario@elzerobyte.com" autocomplete="email" value="joseluisdelta1@gmail.com">
                     </div>
                 </div>
 
@@ -47,7 +47,7 @@
                 <div class="mb-3">
                     <label for="passwordInput" class="form-label">Contraseña</label>
                     <div class="input-group">
-                        <input type="password" class="form-control" id="passwordInput" placeholder="••••••••" autocomplete="current-password">
+                        <input type="password" class="form-control" id="passwordInput" placeholder="••••••••" autocomplete="current-password" value="7645321">
                         <button class="btn btn-password-toggle" type="button" id="togglePassword" aria-label="Mostrar/Ocultar contraseña">
                             <i class="fas fa-eye"></i>
                         </button>

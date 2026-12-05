@@ -1,14 +1,21 @@
 ﻿
 $(document).ready(function () {
 
+    flatpickr("#txtFechaViaje", {
+        dateFormat: "d/m/Y",
+        defaultDate: "today",
+        allowInput: false,
+        locale: "es"
+    });
+
     let currentStep = 1;
     const totalSteps = $('.wizard-step').length;
 
-    // Estado en memoria (datos hardcodeados iniciales solo para vista previa)
+    // Estado en memoria (hardcodeado para vista previa)
     let listaParticipantes = [
-        { IdPersona: 101, NroCi: '7654321', NombreCompleto: 'Mateo Pérez Rojas', IdRolParticipante: 1, RolNombre: 'Menor', FirmoPresencialmente: false },
-        { IdPersona: 102, NroCi: '4123456', NombreCompleto: 'Carlos Pérez Mamani', IdRolParticipante: 2, RolNombre: 'Progenitor', FirmoPresencialmente: true },
-        { IdPersona: 103, NroCi: '5123789', NombreCompleto: 'María Rojas Vargas', IdRolParticipante: 2, RolNombre: 'Progenitor', FirmoPresencialmente: true }
+        { IdPersona: 101, NroCi: '7654321', NombreCompleto: 'Mateo Pérez Rojas', IdRolParticipante: 1, RolNombre: 'Menor', IdMenorAsociado: null, FirmoPresencialmente: false },
+        { IdPersona: 102, NroCi: '4123456', NombreCompleto: 'Carlos Pérez Mamani', IdRolParticipante: 2, RolNombre: 'Progenitor', IdMenorAsociado: null, FirmoPresencialmente: true },
+        { IdPersona: 103, NroCi: '5123789', NombreCompleto: 'María Rojas Vargas', IdRolParticipante: 2, RolNombre: 'Progenitor', IdMenorAsociado: null, FirmoPresencialmente: true }
     ];
 
     // =========================================================
@@ -46,6 +53,7 @@ $(document).ready(function () {
     }
 
     $('#btnNext').on('click', function () {
+        if (!validarPasoActual(currentStep)) return;
         if (currentStep < totalSteps) {
             updateWizard(currentStep + 1);
         }
@@ -65,26 +73,80 @@ $(document).ready(function () {
     });
 
     // =========================================================
-    // 2. EVENTOS DINÁMICOS DE LOS PASOS
+    // 2. VALIDACIONES POR PASO (EN FRONTEND)
     // =========================================================
-    // Mostrar campo Institución solo en Caso 4 (Delegación)
+    function validarPasoActual(step) {
+        if (step === 1) {
+            if ($('#txtMotivoViaje').val().trim() === '') {
+                alertaBasica('Atención', 'Debe ingresar el motivo del viaje.', 'warning');
+                return false;
+            }
+            if ($('#txtDestino').val().trim() === '') {
+                alertaBasica('Atención', 'Debe ingresar el destino del viaje.', 'warning');
+                return false;
+            }
+            if ($('#txtFechaViaje').val().trim() === '') {
+                alertaBasica('Atención', 'Debe seleccionar la fecha de viaje.', 'warning');
+                return false;
+            }
+            if ($('#cboTipoPermiso').val() === '4' && $('#txtInstitucion').val().trim() === '') {
+                alertaBasica('Atención', 'Para delegaciones debe ingresar la institución solicitante.', 'warning');
+                return false;
+            }
+        }
+
+        if (step === 2) {
+            const tieneMenor = listaParticipantes.some(p => p.IdRolParticipante === 1);
+            if (!tieneMenor) {
+                alertaBasica('Atención', 'Debe agregar al menos un Menor (NNA) al permiso.', 'warning');
+                return false;
+            }
+        }
+
+        if (step === 3 && $('#chkTieneExcepcion').is(':checked')) {
+            const idExcepcion = parseInt($('#cboTipoExcepcion').val(), 10);
+            const detalle = $('#txtDetalleRespaldo').val().trim();
+
+            if (detalle === '') {
+                alertaBasica('Atención', 'Debe ingresar el detalle o número del documento de respaldo.', 'warning');
+                return false;
+            }
+            if (idExcepcion === 5) {
+                const garantesFirmados = listaParticipantes.filter(p => p.IdRolParticipante === 5 && p.FirmoPresencialmente).length;
+                if (garantesFirmados < 2) {
+                    alertaBasica('Garantes requeridos', 'Por abandono de progenitor debe registrar al menos 2 Garantes con firma presencial en el Paso 2.', 'warning');
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    // =========================================================
+    // 3. EVENTOS DINÁMICOS DE LOS PASOS
+    // =========================================================
     $('#cboTipoPermiso').on('change', function () {
         const esDelegacion = $(this).val() === '4';
         $('#divInstitucion').toggleClass('d-none', !esDelegacion);
+        if (!esDelegacion) $('#txtInstitucion').val('');
     });
 
-    // Mostrar/Ocultar sección de Excepciones
     $('#chkTieneExcepcion').on('change', function () {
-        $('#divExcepcionContenido').toggleClass('d-none', !$(this).is(':checked'));
+        const activo = $(this).is(':checked');
+        $('#divExcepcionContenido').toggleClass('d-none', !activo);
+        if (!activo) {
+            $('#txtDetalleRespaldo').val('');
+            $('#alertaGarantes').addClass('d-none');
+        }
     });
 
-    // Mostrar alerta de 2 garantes si selecciona Abandono (ID 5)
     $('#cboTipoExcepcion').on('change', function () {
         $('#alertaGarantes').toggleClass('d-none', $(this).val() !== '5');
     });
 
     // =========================================================
-    // 3. TABLA DE PARTICIPANTES (AGREGAR / ELIMINAR)
+    // 4. TABLA DE PARTICIPANTES (AGREGAR / ELIMINAR)
     // =========================================================
     function renderizarTablaParticipantes() {
         const tbody = $('#tbParticipantes tbody');
@@ -126,13 +188,12 @@ $(document).ready(function () {
         const idPersona = parseInt(select.val(), 10);
 
         if (!idPersona) {
-            Swal.fire('Atención', 'Seleccione una persona primero.', 'warning');
+            alertaBasica('Atención', 'Seleccione una persona primero.', 'warning');
             return;
         }
 
-        // Evitar duplicados en la lista
         if (listaParticipantes.some(p => p.IdPersona === idPersona)) {
-            Swal.fire('Duplicado', 'Esta persona ya fue agregada al permiso.', 'warning');
+            alertaBasica('Duplicado', 'Esta persona ya fue agregada al permiso.', 'warning');
             return;
         }
 
@@ -142,11 +203,12 @@ $(document).ready(function () {
             NombreCompleto: select.text().split(' (CI:')[0],
             IdRolParticipante: parseInt($('#cboRolParticipante').val(), 10),
             RolNombre: $('#cboRolParticipante option:selected').text(),
+            IdMenorAsociado: null,
             FirmoPresencialmente: $('#chkFirmo').is(':checked')
         });
 
         renderizarTablaParticipantes();
-        $('#cboPersona').val('');
+        $('#cboPersona').val('').trigger('change');
     });
 
     $(document).on('click', '.btn-quitar', function () {
@@ -156,7 +218,31 @@ $(document).ready(function () {
     });
 
     // =========================================================
-    // 4. RESUMEN Y ENVÍO FINAL (PAYLOAD LISTO PARA WEBMETHOD)
+    // 5. OBTENER CHECKLIST DE DOCUMENTOS (typ_PermisoDocumento)
+    // =========================================================
+    function obtenerDocumentosVerificados() {
+        const documentos = [];
+
+        $('#tbRequisitos tbody tr').each(function () {
+            const idRequisito = parseInt($(this).data('idrequisito'), 10);
+            if (!idRequisito) return;
+
+            const chkOriginal = $(this).find('.chk-original');
+            const chkFotocopia = $(this).find('.chk-fotocopia');
+
+            documentos.push({
+                IdRequisito: idRequisito,
+                IdPersona: null, // Opcional en BD
+                OriginalVerificado: chkOriginal.length > 0 ? chkOriginal.is(':checked') : false,
+                FotocopiasEntregadas: chkFotocopia.length > 0 ? chkFotocopia.is(':checked') : false
+            });
+        });
+
+        return documentos;
+    }
+
+    // =========================================================
+    // 6. RESUMEN Y ARMADO DEL PAYLOAD EXACTO PARA WEBMETHOD
     // =========================================================
     function actualizarResumenFinal() {
         $('#lblResumenCaso').text($('#cboTipoPermiso option:selected').text());
@@ -165,24 +251,40 @@ $(document).ready(function () {
     }
 
     $('#btnFinish').on('click', function () {
-        // Armamos el objeto exacto que luego recibirá tu [WebMethod] RegistrarPermiso
-        const payload = {
+        // Estructura exacta para: RegistrarPermiso(DtoPermisoRegistro request)
+        const request = {
+            // Cabecera (Permisos)
             IdTipoPermiso: parseInt($('#cboTipoPermiso').val(), 10),
-            Origen: $('#txtOrigen').val().trim(),
+            Origen: 'Riberalta',
             Destino: $('#txtDestino').val().trim(),
-            FechaViaje: $('#txtFechaViaje').val(),
+            FechaViaje: $('#txtFechaViaje').val().trim(), // Formato dd/MM/yyyy (Flatpickr)
             MotivoViaje: $('#txtMotivoViaje').val().trim(),
             InstitucionSolicitante: $('#txtInstitucion').val().trim() || null,
             Observaciones: $('#txtObservaciones').val().trim() || null,
-            Participantes: listaParticipantes,
+
+            // TVP 1: dbo.typ_PermisoParticipante
+            Participantes: listaParticipantes.map(p => ({
+                IdPersona: p.IdPersona,
+                IdRolParticipante: p.IdRolParticipante,
+                IdMenorAsociado: p.IdMenorAsociado,
+                FirmoPresencialmente: p.FirmoPresencialmente
+            })),
+
+            // TVP 2: dbo.typ_PermisoDocumento
+            Documentos: obtenerDocumentosVerificados(),
+
+            // TVP 3: dbo.typ_PermisoExcepcion
             Excepciones: $('#chkTieneExcepcion').is(':checked') ? [{
                 IdTipoExcepcion: parseInt($('#cboTipoExcepcion').val(), 10),
                 DetalleRespaldo: $('#txtDetalleRespaldo').val().trim()
             }] : []
         };
 
-        console.log('Payload listo para WebMethod:', payload);
-        Swal.fire('Vista Previa', 'Revisa la consola (F12) para ver el JSON listo para enviar a usp_RegistrarPermiso.', 'success');
+        // En el $.ajax de WebForms se envía envuelto con el nombre del parámetro del WebMethod:
+        const payloadAjax = { request: request };
+
+        console.log('Payload exacto para Permisos.aspx/RegistrarPermiso:', JSON.stringify(payloadAjax, null, 2));
+        alertaBasica('Vista Previa Lista', 'Abre la consola (F12) para verificar el JSON con Cabecera + 3 TVPs.', 'success');
     });
 
     // Inicialización

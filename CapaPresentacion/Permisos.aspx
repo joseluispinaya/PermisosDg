@@ -1,7 +1,9 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/PageMaster.Master" AutoEventWireup="true" CodeBehind="Permisos.aspx.cs" Inherits="CapaPresentacion.Permisos" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-        <link href="assets/plugins/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    <link href="assets/plugins/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
     <link href="assets/plugins/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" />
+    <link href="assets/plugins/flatpickr/flatpickr.min.css" rel="stylesheet" />
+    <link href="assets/plugins/select2/select2.min.css" rel="stylesheet" />
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="body" runat="server">
     <div class="row mb-3">
@@ -57,44 +59,58 @@
 
                                 <!-- PASO 1: DATOS DEL VIAJE Y TIPO DE PERMISO -->
                                 <div class="wizard-step" data-step="1">
-                                    <h6 class="text-uppercase fw-bold small mb-3 text-primary">
-                                        <i class="fas fa-route me-1"></i>Paso 1: Tipo de Permiso y Datos del Viaje
-                                    </h6>
+                                    <div class="row g-3 align-items-end mb-3">
+                                        <div class="col-md-5">
+                                            <h6 class="text-uppercase fw-bold small text-primary">
+                                                <i class="fas fa-route me-1"></i>Paso 1: Tipo de Permiso y Datos del Viaje
+                                            </h6>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <div class="input-group input-group-sm">
+                                                <span class="input-group-text"><i class="fas fa-route me-1 text-muted"></i>Tipo de Permiso</span>
+                                                <select id="cboTipoPermiso" class="form-select">
+                                                    <option value="1">Caso 1 - Viaja Solo</option>
+                                                    <option value="2" selected>Caso 2 - Con un Progenitor</option>
+                                                    <option value="3">Caso 3 - Con Tercera Persona</option>
+                                                    <option value="4">Caso 4 - Delegación</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 text-center">
+                                            <span class="badge text-bg-success p-2 d-inline-flex align-items-center gap-1">
+                                                <i class="fas fa-shield-alt"></i>
+                                                <span>ORIGEN | RIBERALTA</span>
+                                            </span>
+                                        </div>
+                                    </div>
                                     <div class="row g-3">
-                                        <div class="col-md-6">
-                                            <label for="cboTipoPermiso" class="form-label fw-semibold">Caso / Tipo de Permiso <span class="text-danger">*</span></label>
-                                            <select id="cboTipoPermiso" class="form-select">
-                                                <option value="1">Caso 1 - Viaja Solo</option>
-                                                <option value="2" selected>Caso 2 - Con un Progenitor</option>
-                                                <option value="3">Caso 3 - Con Tercera Persona</option>
-                                                <option value="4">Caso 4 - Delegación</option>
-                                            </select>
+                                        <div class="col-md-5">
+                                            <label for="txtMotivoViaje" class="form-label fw-semibold">Motivo del Viaje <span class="text-danger">*</span></label>
+                                            <input type="text" id="txtMotivoViaje" class="form-control" placeholder="Ej: Vacaciones familiares, torneo deportivo..." value="Vacaciones escolares" />
                                         </div>
-                                        <div class="col-md-3">
-                                            <label for="txtOrigen" class="form-label fw-semibold">Origen</label>
-                                            <input type="text" id="txtOrigen" class="form-control" value="Riberalta" />
-                                        </div>
-                                        <div class="col-md-3">
-                                            <label for="txtFechaViaje" class="form-label fw-semibold">Fecha de Viaje <span class="text-danger">*</span></label>
-                                            <input type="date" id="txtFechaViaje" class="form-control" value="2026-12-10" />
-                                        </div>
-                                        <div class="col-md-6">
+                                        <div class="col-md-4">
                                             <label for="txtDestino" class="form-label fw-semibold">Destino <span class="text-danger">*</span></label>
                                             <input type="text" id="txtDestino" class="form-control" placeholder="Ej: Trinidad - Beni" value="Santa Cruz de la Sierra" />
                                         </div>
-                                        <div class="col-md-6">
-                                            <label for="txtMotivoViaje" class="form-label fw-semibold">Motivo del Viaje <span class="text-danger">*</span></label>
-                                            <input type="text" id="txtMotivoViaje" class="form-control" placeholder="Ej: Vacaciones familiares, torneo deportivo..." value="Vacaciones escolares" />
+                                        <div class="col-md-3">
+                                            <label for="txtFechaViaje" class="form-label fw-semibold">Fecha de Viaje <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fas fa-calendar-day text-muted"></i></span>
+                                                <input type="text" id="txtFechaViaje" class="form-control" autocomplete="off" />
+                                            </div>
+                                        </div>
+
+                                        
+                                        <div class="col-md-12">
+                                            <label for="txtObservaciones" class="form-label fw-semibold">Observaciones (Opcional)</label>
+                                            <input type="text" id="txtObservaciones" class="form-control" placeholder="Anotaciones adicionales del técnico..." />
                                         </div>
                                         <!-- Solo visible en Caso 4 (Delegación) -->
                                         <div class="col-md-12 d-none" id="divInstitucion">
                                             <label for="txtInstitucion" class="form-label fw-semibold">Institución Solicitante (Delegación) <span class="text-danger">*</span></label>
                                             <input type="text" id="txtInstitucion" class="form-control" placeholder="Ej: Unidad Educativa / Asociación Deportiva..." />
                                         </div>
-                                        <div class="col-md-12">
-                                            <label for="txtObservaciones" class="form-label fw-semibold">Observaciones (Opcional)</label>
-                                            <textarea id="txtObservaciones" class="form-control" rows="2" placeholder="Anotaciones adicionales del técnico..."></textarea>
-                                        </div>
+
                                     </div>
                                 </div>
 
@@ -104,7 +120,7 @@
                                         <i class="fas fa-users me-1"></i>Paso 2: Agregar Participantes (Menores, Progenitores, Acompañantes, Garantes)
                                     </h6>
                                     <div class="row g-3 align-items-end">
-                                        <div class="col-md-4">
+                                        <div class="col-md-5">
                                             <label for="cboPersona" class="form-label fw-semibold">Buscar Persona (CI o Nombre)</label>
                                             <select id="cboPersona" class="form-select">
                                                 <option value="">-- Seleccione una persona --</option>
@@ -124,10 +140,10 @@
                                                 <option value="5">Garante</option>
                                             </select>
                                         </div>
-                                        <div class="col-md-3">
+                                        <div class="col-md-2">
                                             <div class="form-check form-switch pb-2">
                                                 <input class="form-check-input" type="checkbox" id="chkFirmo" checked />
-                                                <label class="form-check-label fw-semibold" for="chkFirmo">Firmó presencialmente</label>
+                                                <label class="form-check-label fw-semibold" for="chkFirmo">Firmó</label>
                                             </div>
                                         </div>
                                         <div class="col-md-2 d-grid">
@@ -136,7 +152,7 @@
                                             </button>
                                         </div>
                                     </div>
-                                    <div class="alert alert-info mt-3 mb-0 py-2 small">
+                                    <div class="alert alert-info mt-3 mb-3 py-2 small">
                                         <i class="fas fa-info-circle me-1"></i>
                                         Los participantes agregados se listan en la tabla inferior para su verificación antes de emitir el permiso.
                                     </div>
@@ -185,7 +201,7 @@
                                     </h6>
                                     <div class="table-responsive">
                                         <table class="table table-bordered table-hover align-middle mb-0" id="tbRequisitos">
-                                            <thead class="table-light">
+                                            <thead>
                                                 <tr>
                                                     <th>Requisito Obligatorio</th>
                                                     <th class="text-center" style="width: 160px;">Original Verificado</th>
@@ -264,7 +280,7 @@
                 <div class="card-body">
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0" id="tbParticipantes">
-                            <thead class="table-light">
+                            <thead>
                                 <tr>
                                     <th>CI</th>
                                     <th>Nombre Completo</th>
@@ -289,5 +305,9 @@
     <script src="assets/plugins/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
     <script src="assets/plugins/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
     <script src="assets/plugins/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js"></script>
+    <script src="assets/plugins/flatpickr/flatpickr.min.js"></script>
+    <script src="assets/plugins/flatpickr/es.js"></script>
+    <script src="assets/plugins/select2/select2.min.js"></script>
+    <script src="assets/plugins/select2/es.min.js"></script>
     <script src="js/Permisos.js?v=<%= DateTime.Now.ToString("yyyyMMddHHmmss") %>" type="text/javascript"></script>
 </asp:Content>
