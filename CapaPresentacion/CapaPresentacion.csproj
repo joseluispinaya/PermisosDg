@@ -150,8 +150,10 @@
     <Content Include="assets\plugins\switchery\switchery.min.js" />
     <Content Include="assets\plugins\toastr\toastr.min.css" />
     <Content Include="assets\plugins\toastr\toastr.min.js" />
+    <Content Include="FormularioPermiso.aspx" />
     <Content Include="Inicio.aspx" />
     <Content Include="js\AlertasGlobal.js" />
+    <Content Include="js\FormularioPermiso.js" />
     <Content Include="js\Login.js" />
     <Content Include="js\MasterPage.js" />
     <Content Include="js\Permisos.js" />
@@ -171,6 +173,13 @@
     </Compile>
     <Compile Include="AccesoDenegado.aspx.designer.cs">
       <DependentUpon>AccesoDenegado.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormularioPermiso.aspx.cs">
+      <DependentUpon>FormularioPermiso.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormularioPermiso.aspx.designer.cs">
+      <DependentUpon>FormularioPermiso.aspx</DependentUpon>
     </Compile>
     <Compile Include="Inicio.aspx.cs">
       <DependentUpon>Inicio.aspx</DependentUpon>

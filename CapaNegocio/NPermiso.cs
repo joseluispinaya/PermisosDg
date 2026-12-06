@@ -30,5 +30,9 @@ namespace CapaNegocio
             DataTable dtDocumentos,
             DataTable dtExcepciones)
             => DPermiso.GetInstance().RegistrarPermiso(objeto, idUsuarioEmisor, fechaViaje, dtParticipantes, dtDocumentos, dtExcepciones);
+
+        public Respuesta<DtoPermisoCompleto> ObtenerPermisoCompleto(int idPermiso = 0, string codigo = null) 
+            => DPermiso.GetInstance().ObtenerPermisoCompleto(idPermiso, codigo);
+
     }
 }

@@ -61,6 +61,37 @@ function alertaTimer(titulo, tiempo = 3000) {
     });
 }
 
+function alertaRedireccion(titulo, mensaje, urlDestino, icono = 'success', tiempoMs = 2500) {
+    let timerInterval;
+
+    Swal.fire({
+        title: titulo,
+        html: `${mensaje}<br><small class="text-body-secondary">Redirigiendo en <b></b> segundos...</small>`,
+        icon: icono,
+        timer: tiempoMs,
+        timerProgressBar: true,
+        showConfirmButton: false,
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        didOpen: () => {
+            const b = Swal.getPopup().querySelector("b");
+            const actualizarContador = () => {
+                const restante = Swal.getTimerLeft();
+                if (b && restante !== undefined) {
+                    b.textContent = Math.ceil(restante / 1000);
+                }
+            };
+            actualizarContador();
+            timerInterval = setInterval(actualizarContador, 100);
+        },
+        willClose: () => {
+            clearInterval(timerInterval);
+        }
+    }).then(() => {
+        window.location.href = urlDestino;
+    });
+}
+
 // 4. Alerta con Contenido HTML Personalizado
 function alertaHtmlPersonalizada(titulo, smshtml, icono) {
     Swal.fire({

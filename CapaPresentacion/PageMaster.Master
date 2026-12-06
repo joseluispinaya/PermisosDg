@@ -230,7 +230,8 @@
 
     <!-- Template JS -->
     <script src="assets/js/app.js"></script>
-    <script src="js/AlertasGlobal.js"></script>
+    <%--<script src="js/AlertasGlobal.js"></script>--%>
+    <script src="js/AlertasGlobal.js?v=<%= DateTime.Now.ToString("yyyyMMddHHmmss") %>" type="text/javascript"></script>
     <script src="js/MasterPage.js?v=<%= DateTime.Now.ToString("yyyyMMddHHmmss") %>" type="text/javascript"></script>
     <asp:ContentPlaceHolder ID="footer" runat="server"></asp:ContentPlaceHolder>
 </body>

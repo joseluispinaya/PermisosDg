@@ -206,7 +206,13 @@ $(document).ready(function () {
     }
 
     function validarPasoActual(step) {
+        const idTipoPermiso = parseInt($('#cboTipoPermiso').val(), 10);
+
         if (step === 1) {
+            if (!idTipoPermiso) {
+                alertaBasica('Atención', 'Debe seleccionar el tipo de permiso.', 'warning');
+                return false;
+            }
             if ($('#txtMotivoViaje').val().trim() === '') {
                 alertaBasica('Atención', 'Debe ingresar el motivo del viaje.', 'warning');
                 return false;
@@ -219,40 +225,90 @@ $(document).ready(function () {
                 alertaBasica('Atención', 'Debe seleccionar la fecha de viaje.', 'warning');
                 return false;
             }
-            if ($('#cboTipoPermiso').val() === '4' && $('#txtInstitucion').val().trim() === '') {
+            if (idTipoPermiso === 4 && $('#txtInstitucion').val().trim() === '') {
                 alertaBasica('Atención', 'Para delegaciones debe ingresar la institución solicitante.', 'warning');
                 return false;
             }
         }
 
         if (step === 2) {
-            const tieneMenor = listaParticipantes.some(p => p.IdRolParticipante === 1);
-            if (!tieneMenor) {
+            if (listaParticipantes.length === 0) {
+                alertaBasica('Atención', 'Debe agregar los participantes del permiso.', 'warning');
+                return false;
+            }
+
+            const menores = listaParticipantes.filter(p => p.IdRolParticipante === 1).length;
+            const progenitoresFirmados = listaParticipantes.filter(p => p.IdRolParticipante === 2 && p.FirmoPresencialmente).length;
+            const acompanantesFirmados = listaParticipantes.filter(p => p.IdRolParticipante === 3 && p.FirmoPresencialmente).length;
+            const delegados = listaParticipantes.filter(p => p.IdRolParticipante === 4).length;
+
+            if (menores < 1) {
                 alertaBasica('Atención', 'Debe agregar al menos un Menor (NNA) al permiso.', 'warning');
+                return false;
+            }
+
+            // Casos 1, 2 y 3 requieren al menos 1 progenitor (el 2do se valida en Paso 3 según si hay excepción)
+            if ((idTipoPermiso === 1 || idTipoPermiso === 2 || idTipoPermiso === 3) && progenitoresFirmados < 1) {
+                alertaBasica('Progenitor requerido', 'Debe agregar al menos un Progenitor con firma presencial.', 'warning');
+                return false;
+            }
+
+            // Caso 3: Con Tercera Persona
+            if (idTipoPermiso === 3 && acompanantesFirmados < 1) {
+                alertaBasica('Acompañante requerido', 'Para el Caso 3 debe agregar al menos un Acompañante con firma presencial.', 'warning');
+                return false;
+            }
+
+            // Caso 4: Delegación
+            if (idTipoPermiso === 4 && delegados < 1) {
+                alertaBasica('Delegado requerido', 'Para el Caso 4 (Delegación) debe agregar al menos un Delegado o responsable del grupo.', 'warning');
                 return false;
             }
         }
 
-        if (step === 3 && $('#chkTieneExcepcion').is(':checked')) {
-            const idExcepcion = parseInt($('#cboTipoExcepcion').val(), 10);
-            const detalle = $('#txtDetalleRespaldo').val().trim();
+        if (step === 3) {
+            const tieneExcepcion = $('#chkTieneExcepcion').is(':checked');
 
-            if (detalle === '') {
-                alertaBasica('Atención', 'Debe ingresar el detalle o número del documento de respaldo.', 'warning');
-                return false;
-            }
-            if (idExcepcion === 5) {
-                const garantesFirmados = listaParticipantes.filter(p => p.IdRolParticipante === 5 && p.FirmoPresencialmente).length;
-                if (garantesFirmados < 2) {
-                    alertaBasica('Garantes requeridos', 'Por abandono de progenitor debe registrar al menos 2 Garantes con firma presencial en el Paso 2.', 'warning');
+            if (!tieneExcepcion) {
+                // Sin excepción, los Casos 1, 2 y 3 exigen ambos progenitores con firma presencial
+                if (idTipoPermiso === 1 || idTipoPermiso === 2 || idTipoPermiso === 3) {
+                    const progenitoresFirmados = listaParticipantes.filter(p => p.IdRolParticipante === 2 && p.FirmoPresencialmente).length;
+                    if (progenitoresFirmados < 2) {
+                        alertaBasica(
+                            'Falta un progenitor',
+                            'Este caso requiere la firma presencial de ambos progenitores (2). Si falta uno, active la casilla de excepción.',
+                            'warning'
+                        );
+                        return false;
+                    }
+                }
+            } else {
+                const idExcepcion = parseInt($('#cboTipoExcepcion').val(), 10);
+                const detalle = $('#txtDetalleRespaldo').val().trim();
+
+                if (detalle === '') {
+                    alertaBasica('Atención', 'Debe ingresar el detalle o número del documento de respaldo.', 'warning');
                     return false;
+                }
+                if (idExcepcion === 5) {
+                    const garantesFirmados = listaParticipantes.filter(p => p.IdRolParticipante === 5 && p.FirmoPresencialmente).length;
+                    if (garantesFirmados < 2) {
+                        alertaBasica('Garantes requeridos', 'Por abandono de progenitor debe registrar al menos 2 Garantes con firma presencial en el Paso 2.', 'warning');
+                        return false;
+                    }
                 }
             }
         }
 
         if (step === 4) {
+            const filasRequisitos = $('#tbRequisitos tbody tr[data-idrequisito]');
+            if (filasRequisitos.length === 0) {
+                alertaBasica('Atención', 'No hay requisitos cargados para verificar.', 'warning');
+                return false;
+            }
+
             let faltanRequisitos = false;
-            $('#tbRequisitos tbody tr').each(function () {
+            filasRequisitos.each(function () {
                 const esObligatorio = $(this).data('obligatorio') === true || $(this).data('obligatorio') === 'true';
                 const reqOriginal = $(this).data('reqoriginal') === true || $(this).data('reqoriginal') === 'true';
                 const reqCopias = parseInt($(this).data('reqcopias'), 10) > 0;
@@ -445,6 +501,22 @@ $(document).ready(function () {
     }
 
     $('#btnFinish').on('click', function () {
+        // Re-validamos todos los pasos antes de enviar al WebMethod
+        // (protege contra eliminar participantes desde la tabla estando en el Paso 5)
+        for (let s = 1; s <= 4; s++) {
+            if (!validarPasoActual(s)) {
+                updateWizard(s);
+                return;
+            }
+        }
+
+        const documentos = obtenerDocumentosVerificados();
+        if (documentos.length === 0) {
+            alertaBasica('Atención', 'Debe verificar los requisitos obligatorios antes de emitir el permiso.', 'warning');
+            updateWizard(4);
+            return;
+        }
+
         const request = {
             IdTipoPermiso: parseInt($('#cboTipoPermiso').val(), 10),
             Origen: 'Riberalta',
@@ -459,7 +531,7 @@ $(document).ready(function () {
                 IdMenorAsociado: p.IdMenorAsociado,
                 FirmoPresencialmente: p.FirmoPresencialmente
             })),
-            Documentos: obtenerDocumentosVerificados(),
+            Documentos: documentos,
             Excepciones: $('#chkTieneExcepcion').is(':checked') ? [{
                 IdTipoExcepcion: parseInt($('#cboTipoExcepcion').val(), 10),
                 DetalleRespaldo: $('#txtDetalleRespaldo').val().trim()
@@ -480,12 +552,19 @@ $(document).ready(function () {
 
                 if (res.Estado) {
                     const idPermiso = res.Data.IdPermisoGenerado;
-                    const codigo = res.Data.CodigoGenerado;
 
-                    alertaBasica('Permiso Emitido', `${res.Mensaje}`, 'success');
-                    console.log('Permiso generado listo para PDF:', { idPermiso, codigo });
+                    alertaRedireccion(
+                        'Permiso Emitido',
+                        res.Mensaje,
+                        `FormularioPermiso.aspx?idPermiso=${idPermiso}`,
+                        'success',
+                        2500
+                    );
 
-                    limpiarFormulario();
+                    // const codigo = res.Data.CodigoGenerado;
+                    // alertaBasica('Permiso Emitido', `${res.Mensaje}`, 'success');
+                    // console.log('Permiso generado listo para PDF:', { idPermiso, codigo });
+                    // limpiarFormulario();
                 } else {
                     alertaBasica('Atención', res.Mensaje, res.Valor || 'warning');
                 }
