@@ -74,7 +74,7 @@
                                         </div>
                                         <div class="col-md-2 text-center">
                                             <span class="badge text-bg-success p-2 d-inline-flex align-items-center gap-1">
-                                                <i class="fas fa-shield-alt"></i>
+                                                <i class="fas fa-location-dot"></i>
                                                 <span>ORIGEN | RIBERALTA</span>
                                             </span>
                                         </div>

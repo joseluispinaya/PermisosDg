@@ -4,9 +4,17 @@ $(document).ready(function () {
     // =========================================================
     // 1. INICIALIZACIÓN DE PLUGINS Y VARIABLES
     // =========================================================
-    const fpFechaViaje = flatpickr("#txtFechaViaje", {
+    // const fpFechaViaje = flatpickr("#txtFechaViaje", {
+    //     dateFormat: "d/m/Y",
+    //     defaultDate: "today",
+    //     allowInput: false,
+    //     locale: "es"
+    // });
+
+    flatpickr("#txtFechaViaje", {
         dateFormat: "d/m/Y",
         defaultDate: "today",
+        minDate: "today",
         allowInput: false,
         locale: "es"
     });
@@ -428,7 +436,8 @@ $(document).ready(function () {
         $('#txtDestino').val('');
         $('#txtObservaciones').val('');
         $('#txtInstitucion').val('');
-        fpFechaViaje.setDate(new Date());
+        //fpFechaViaje.setDate(new Date());
+        document.querySelector("#txtFechaViaje")._flatpickr.setDate("today");
 
         $('#chkTieneExcepcion').prop('checked', false).trigger('change');
         $('#cboTipoPermiso').prop('selectedIndex', 0).trigger('change');
