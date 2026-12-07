@@ -1,7 +1,8 @@
-using System.Collections.Generic;
 using CapaDatos;
 using CapaEntidad.DTOs;
 using CapaEntidad.Responses;
+using System;
+using System.Collections.Generic;
 
 namespace CapaNegocio
 {
@@ -45,5 +46,16 @@ namespace CapaNegocio
         {
             return DUsuario.GetInstance().CambiarPasswordUsuario(usuario);
         }
+
+        public Respuesta<List<DtoControlAcceso>> ListarControlAcceso(DateTime? fechaInicio, DateTime? fechaFin, int idUsuario = 0)
+        {
+            return DUsuario.GetInstance().ListarControlAcceso(fechaInicio, fechaFin, idUsuario);
+        }
+
+        public void RegistrarAcceso(int idUsuario, string direccionIP = null, bool exitoso = true)
+        {
+            DUsuario.GetInstance().RegistrarAcceso(idUsuario, direccionIP, exitoso);
+        }
+
     }
 }

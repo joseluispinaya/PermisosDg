@@ -255,6 +255,88 @@ namespace CapaDatos
             }
         }
 
+        public Respuesta<List<DtoControlAcceso>> ListarControlAcceso(DateTime? fechaInicio, DateTime? fechaFin, int idUsuario = 0)
+        {
+            var lista = new List<DtoControlAcceso>();
+
+            try
+            {
+                using (SqlConnection con = ConexionBD.GetInstance().ConexionDB())
+                using (SqlCommand cmd = new SqlCommand("usp_ListarControlAcceso", con))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.Add("@IdUsuario", SqlDbType.Int).Value = idUsuario;
+                    cmd.Parameters.Add("@FechaInicio", SqlDbType.Date).Value = fechaInicio.HasValue ? (object)fechaInicio.Value : DBNull.Value;
+                    cmd.Parameters.Add("@FechaFin", SqlDbType.Date).Value = fechaFin.HasValue ? (object)fechaFin.Value : DBNull.Value;
+
+
+                    con.Open();
+
+                    using (SqlDataReader dr = cmd.ExecuteReader())
+                    {
+                        while (dr.Read())
+                        {
+                            lista.Add(new DtoControlAcceso
+                            {
+                                IdAcceso = Convert.ToInt32(dr["IdAcceso"]),
+                                IdUsuario = Convert.ToInt32(dr["IdUsuario"]),
+                                Usuario = dr["Usuario"].ToString(),
+                                NombreRol = dr["NombreRol"].ToString(),
+                                FechaHoraLocal = dr["FechaHoraLocal"].ToString(),
+                                DireccionIP = dr["DireccionIP"].ToString(),
+                                Exitoso = Convert.ToBoolean(dr["Exitoso"])
+                            });
+                        }
+                    }
+                }
+
+                return new Respuesta<List<DtoControlAcceso>>
+                {
+                    Estado = true,
+                    Valor = "success",
+                    Mensaje = "Resultado exitoso",
+                    Data = lista
+                };
+            }
+            catch (Exception ex)
+            {
+                return new Respuesta<List<DtoControlAcceso>>
+                {
+                    Estado = false,
+                    Valor = "error",
+                    Mensaje = "Error " + ex.Message,
+                    Data = new List<DtoControlAcceso>()
+                };
+            }
+        }
+
+        public void RegistrarAcceso(int idUsuario, string direccionIP = null, bool exitoso = true)
+        {
+            try
+            {
+                using (SqlConnection con = ConexionBD.GetInstance().ConexionDB())
+                using (SqlCommand cmd = new SqlCommand("usp_RegistrarAcceso", con))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.Add("@IdUsuario", SqlDbType.Int).Value = idUsuario;
+                    cmd.Parameters.Add("@DireccionIP", SqlDbType.NVarChar, 45).Value = string.IsNullOrWhiteSpace(direccionIP)
+                        ? (object)DBNull.Value
+                        : direccionIP.Trim();
+                    cmd.Parameters.Add("@Exitoso", SqlDbType.Bit).Value = exitoso;
+
+                    con.Open();
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch (Exception)
+            {
+                // Se captura el error pero no se lanza (throw) para que, 
+                // si la BD de auditoría falla, no le impida al usuario entrar al sistema.
+            }
+        }
+
+        
+
         private Respuesta<int> CrearRespuestaOperacion(int resultado)
         {
             switch (resultado)

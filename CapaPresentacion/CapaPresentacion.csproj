@@ -92,6 +92,7 @@
     <None Include="assets\ejemplos-plantilla\ui-buttons.html" />
     <None Include="assets\ejemplos-plantilla\ui-cards.html" />
     <None Include="assets\ejemplos-plantilla\ui-general.html" />
+    <Content Include="assets\css\verificacion.css" />
     <Content Include="assets\img\dg-ag.png" />
     <Content Include="assets\img\favicon.ico" />
     <Content Include="assets\img\logo-sm.png" />
@@ -150,9 +151,13 @@
     <Content Include="assets\plugins\switchery\switchery.min.js" />
     <Content Include="assets\plugins\toastr\toastr.min.css" />
     <Content Include="assets\plugins\toastr\toastr.min.js" />
+    <Content Include="Buscador.aspx" />
+    <Content Include="ControlAcceso.aspx" />
     <Content Include="FormularioPermiso.aspx" />
     <Content Include="Inicio.aspx" />
     <Content Include="js\AlertasGlobal.js" />
+    <Content Include="js\Buscador.js" />
+    <Content Include="js\ControlAcceso.js" />
     <Content Include="js\FormularioPermiso.js" />
     <Content Include="js\Login.js" />
     <Content Include="js\MasterPage.js" />
@@ -160,10 +165,12 @@
     <Content Include="js\PermisosHarco.js" />
     <Content Include="js\Personas.js" />
     <Content Include="js\Usuarios.js" />
+    <Content Include="js\VerificacionPermiso.js" />
     <Content Include="Login.aspx" />
     <Content Include="Permisos.aspx" />
     <Content Include="Personas.aspx" />
     <Content Include="Usuarios.aspx" />
+    <Content Include="VerificacionPermiso.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -173,6 +180,20 @@
     </Compile>
     <Compile Include="AccesoDenegado.aspx.designer.cs">
       <DependentUpon>AccesoDenegado.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Buscador.aspx.cs">
+      <DependentUpon>Buscador.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Buscador.aspx.designer.cs">
+      <DependentUpon>Buscador.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ControlAcceso.aspx.cs">
+      <DependentUpon>ControlAcceso.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ControlAcceso.aspx.designer.cs">
+      <DependentUpon>ControlAcceso.aspx</DependentUpon>
     </Compile>
     <Compile Include="FormularioPermiso.aspx.cs">
       <DependentUpon>FormularioPermiso.aspx</DependentUpon>
@@ -226,6 +247,13 @@
       <DependentUpon>Usuarios.aspx</DependentUpon>
     </Compile>
     <Compile Include="Utilidades.cs" />
+    <Compile Include="VerificacionPermiso.aspx.cs">
+      <DependentUpon>VerificacionPermiso.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="VerificacionPermiso.aspx.designer.cs">
+      <DependentUpon>VerificacionPermiso.aspx</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Content Include="assets\css\fonts\bootstrap-icons.woff" />

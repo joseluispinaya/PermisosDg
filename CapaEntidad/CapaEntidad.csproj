@@ -42,8 +42,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DTOs\DtoCambiarPasswordUsuario.cs" />
+    <Compile Include="DTOs\DtoControlAcceso.cs" />
     <Compile Include="DTOs\DtoGuardarPersona.cs" />
     <Compile Include="DTOs\DtoGuardarUsuario.cs" />
+    <Compile Include="DTOs\DtoPermisoBusqueda.cs" />
     <Compile Include="DTOs\DtoPermisoCompleto.cs" />
     <Compile Include="DTOs\DtoPermisoRegistrado.cs" />
     <Compile Include="DTOs\DtoPermisoRegistro.cs" />

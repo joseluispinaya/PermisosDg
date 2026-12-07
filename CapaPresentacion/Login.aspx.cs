@@ -30,8 +30,10 @@ namespace CapaPresentacion
 
             try
             {
+                var utilidades = Utilidades.GetInstance();
                 var correo = Correo.Trim().ToLowerInvariant();
                 var clave = Clave.Trim();
+                string ipCliente = utilidades.ObtenerIpCliente();
 
                 var resp = NUsuario.GetInstance().LoginUsuario(correo);
 
@@ -51,6 +53,7 @@ namespace CapaPresentacion
 
                 if (!objUser.Activo)
                 {
+                    NUsuario.GetInstance().RegistrarAcceso(objUser.IdUsuario, ipCliente, false);
                     return new Respuesta<DtoUsuarioLogin>
                     {
                         Estado = false,
@@ -64,6 +67,8 @@ namespace CapaPresentacion
 
                 if (!passCorrecta)
                 {
+                    NUsuario.GetInstance().RegistrarAcceso(objUser.IdUsuario, ipCliente, false);
+
                     return new Respuesta<DtoUsuarioLogin>
                     {
                         Estado = false,
@@ -77,6 +82,7 @@ namespace CapaPresentacion
 
                 // Guardamos en sesión el objeto limpio
                 SesionHelper.SetUsuarioLogueado(objUser);
+                NUsuario.GetInstance().RegistrarAcceso(objUser.IdUsuario, ipCliente, true);
 
                 if (objUser.IdRol == 1)
                 {

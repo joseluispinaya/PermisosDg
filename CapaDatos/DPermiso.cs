@@ -1,8 +1,9 @@
-using System;
-using System.Data;
-using System.Data.SqlClient;
 using CapaEntidad.DTOs;
 using CapaEntidad.Responses;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
 
 namespace CapaDatos
 {
@@ -280,6 +281,68 @@ namespace CapaDatos
                     Valor = "error",
                     Mensaje = "Error al obtener el permiso: " + ex.Message,
                     Data = null
+                };
+            }
+        }
+
+        public Respuesta<List<DtoPermisoBusqueda>> BuscarPermisos(
+            string tipoBusqueda,
+            DateTime? fechaInicio,
+            DateTime? fechaFin,
+            string filtro,
+            int idEstadoPermiso)
+        {
+            var lista = new List<DtoPermisoBusqueda>();
+
+            try
+            {
+                using (SqlConnection con = ConexionBD.GetInstance().ConexionDB())
+                using (SqlCommand cmd = new SqlCommand("usp_BuscarPermisos", con))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.Add("@TipoBusqueda", SqlDbType.NVarChar, 10).Value = tipoBusqueda;
+                    cmd.Parameters.Add("@FechaInicio", SqlDbType.Date).Value = fechaInicio.HasValue ? (object)fechaInicio.Value : DBNull.Value;
+                    cmd.Parameters.Add("@FechaFin", SqlDbType.Date).Value = fechaFin.HasValue ? (object)fechaFin.Value : DBNull.Value;
+                    cmd.Parameters.Add("@Filtro", SqlDbType.NVarChar, 100).Value = string.IsNullOrWhiteSpace(filtro) ? (object)DBNull.Value : filtro.Trim();
+                    cmd.Parameters.Add("@IdEstadoPermiso", SqlDbType.Int).Value = idEstadoPermiso;
+
+                    con.Open();
+
+                    using (SqlDataReader dr = cmd.ExecuteReader())
+                    {
+                        while (dr.Read())
+                        {
+                            lista.Add(new DtoPermisoBusqueda
+                            {
+                                IdPermiso = Convert.ToInt32(dr["IdPermiso"]),
+                                CodigoCorrelativo = dr["CodigoCorrelativo"].ToString(),
+                                TipoPermiso = dr["TipoPermiso"].ToString(),
+                                NombreMenor = dr["NombreMenor"].ToString(),
+                                IdEstadoEfectivo = Convert.ToInt32(dr["IdEstadoEfectivo"]),
+                                EstadoPermiso = dr["EstadoPermiso"].ToString(),
+                                UsuarioEmisor = dr["UsuarioEmisor"].ToString(),
+                                FechaEmisionLocal = dr["FechaEmisionLocal"].ToString()
+                            });
+                        }
+                    }
+                }
+
+                return new Respuesta<List<DtoPermisoBusqueda>>
+                {
+                    Estado = true,
+                    Valor = "success",
+                    Mensaje = "Búsqueda realizada correctamente.",
+                    Data = lista
+                };
+            }
+            catch (Exception ex)
+            {
+                return new Respuesta<List<DtoPermisoBusqueda>>
+                {
+                    Estado = false,
+                    Valor = "error",
+                    Mensaje = "Error al buscar permisos: " + ex.Message,
+                    Data = new List<DtoPermisoBusqueda>()
                 };
             }
         }

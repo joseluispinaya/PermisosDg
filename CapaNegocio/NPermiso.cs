@@ -1,8 +1,9 @@
-using System;
-using System.Data;
 using CapaDatos;
 using CapaEntidad.DTOs;
 using CapaEntidad.Responses;
+using System;
+using System.Collections.Generic;
+using System.Data;
 
 namespace CapaNegocio
 {
@@ -33,6 +34,15 @@ namespace CapaNegocio
 
         public Respuesta<DtoPermisoCompleto> ObtenerPermisoCompleto(int idPermiso = 0, string codigo = null) 
             => DPermiso.GetInstance().ObtenerPermisoCompleto(idPermiso, codigo);
+
+        public Respuesta<List<DtoPermisoBusqueda>> BuscarPermisos(
+            string tipoBusqueda,
+            DateTime? fechaInicio,
+            DateTime? fechaFin,
+            string filtro,
+            int idEstadoPermiso)
+            => DPermiso.GetInstance().BuscarPermisos(tipoBusqueda, fechaInicio, fechaFin, filtro, idEstadoPermiso);
+
 
     }
 }
