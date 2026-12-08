@@ -43,7 +43,7 @@ function inicializarTabla() {
         ordering: false, // Respetamos el ORDER BY FechaHoraAcceso DESC de SQL
         pageLength: 10,
         language: {
-            url: "https://cdn.datatables.net/plug-ins/3.1.5/i18n/es-ES.json", // Ajusta si usas texto inline
+            url: "assets/plugins/datatables.net/es-ES.json", // Ajusta si usas texto inline
             emptyTable: "No se encontraron registros de acceso con los filtros seleccionados.",
             zeroRecords: "No se encontraron coincidencias."
         },

@@ -346,5 +346,235 @@ namespace CapaDatos
                 };
             }
         }
+
+        public Respuesta<bool> AnularPermiso(int idPermiso, int idUsuario, string motivo)
+        {
+            try
+            {
+                using (SqlConnection con = ConexionBD.GetInstance().ConexionDB())
+                using (SqlCommand cmd = new SqlCommand("usp_AnularPermiso", con))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    cmd.Parameters.Add("@IdPermiso", SqlDbType.Int).Value = idPermiso;
+                    cmd.Parameters.Add("@IdUsuario", SqlDbType.Int).Value = idUsuario;
+                    cmd.Parameters.Add("@Motivo", SqlDbType.NVarChar, 500).Value = string.IsNullOrWhiteSpace(motivo)
+                        ? string.Empty
+                        : motivo.Trim();
+
+                    SqlParameter pResultado = new SqlParameter("@Resultado", SqlDbType.Int)
+                    {
+                        Direction = ParameterDirection.Output
+                    };
+                    cmd.Parameters.Add(pResultado);
+
+                    con.Open();
+                    cmd.ExecuteNonQuery();
+
+                    int resultado = Convert.ToInt32(pResultado.Value);
+
+                    switch (resultado)
+                    {
+                        case 1:
+                            return new Respuesta<bool>
+                            {
+                                Estado = true,
+                                Valor = "success",
+                                Mensaje = "Permiso anulado correctamente.",
+                                Data = true
+                            };
+                        case 2:
+                            return new Respuesta<bool>
+                            {
+                                Estado = false,
+                                Valor = "warning",
+                                Mensaje = "El motivo de anulación es obligatorio.",
+                                Data = false
+                            };
+                        case 3:
+                            return new Respuesta<bool>
+                            {
+                                Estado = false,
+                                Valor = "warning",
+                                Mensaje = "El permiso no existe o ya se encuentra anulado.",
+                                Data = false
+                            };
+                        default:
+                            return new Respuesta<bool>
+                            {
+                                Estado = false,
+                                Valor = "error",
+                                Mensaje = "No fue posible anular el permiso en la base de datos.",
+                                Data = false
+                            };
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                return new Respuesta<bool>
+                {
+                    Estado = false,
+                    Valor = "error",
+                    Mensaje = "Error al anular el permiso: " + ex.Message,
+                    Data = false
+                };
+            }
+        }
+
+        public Respuesta<List<DtoAuditoriaPermiso>> ListarAuditoriaPorPermiso(int idPermiso)
+        {
+            var lista = new List<DtoAuditoriaPermiso>();
+
+            try
+            {
+                using (SqlConnection con = ConexionBD.GetInstance().ConexionDB())
+                using (SqlCommand cmd = new SqlCommand("usp_ListarAuditoriaPorPermiso", con))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.Add("@IdPermiso", SqlDbType.Int).Value = idPermiso;
+
+                    con.Open();
+
+                    using (SqlDataReader dr = cmd.ExecuteReader())
+                    {
+                        while (dr.Read())
+                        {
+                            lista.Add(new DtoAuditoriaPermiso
+                            {
+                                IdAuditoria = Convert.ToInt32(dr["IdAuditoria"]),
+                                Usuario = dr["Usuario"].ToString(),
+                                NombreRol = dr["NombreRol"].ToString(),
+                                Accion = dr["Accion"].ToString(),
+                                Detalle = dr["Detalle"].ToString(),
+                                FechaHoraLocal = dr["FechaHoraLocal"].ToString()
+                            });
+                        }
+                    }
+                }
+
+                return new Respuesta<List<DtoAuditoriaPermiso>>
+                {
+                    Estado = true,
+                    Valor = "success",
+                    Mensaje = "Auditoría obtenida correctamente.",
+                    Data = lista
+                };
+            }
+            catch (Exception ex)
+            {
+                return new Respuesta<List<DtoAuditoriaPermiso>>
+                {
+                    Estado = false,
+                    Valor = "error",
+                    Mensaje = "Error al obtener la auditoría: " + ex.Message,
+                    Data = new List<DtoAuditoriaPermiso>()
+                };
+            }
+        }
+
+
+        public Respuesta<List<DtoReportePorFuncionario>> ReportePermisosPorFuncionario(int idUsuario, DateTime fechaInicio, DateTime fechaFin)
+        {
+            var lista = new List<DtoReportePorFuncionario>();
+
+            try
+            {
+                using (SqlConnection con = ConexionBD.GetInstance().ConexionDB())
+                using (SqlCommand cmd = new SqlCommand("usp_ReportePermisosPorFuncionario", con))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.Add("@IdUsuario", SqlDbType.Int).Value = idUsuario;
+                    cmd.Parameters.Add("@FechaInicio", SqlDbType.Date).Value = fechaInicio.Date;
+                    cmd.Parameters.Add("@FechaFin", SqlDbType.Date).Value = fechaFin.Date;
+
+                    con.Open();
+
+                    using (SqlDataReader dr = cmd.ExecuteReader())
+                    {
+                        while (dr.Read())
+                        {
+                            lista.Add(new DtoReportePorFuncionario
+                            {
+                                IdTipoPermiso = Convert.ToInt32(dr["IdTipoPermiso"]),
+                                TipoPermiso = dr["TipoPermiso"].ToString(),
+                                TotalPorTipo = Convert.ToInt32(dr["TotalPorTipo"]),
+                                TotalEmitidos = Convert.ToInt32(dr["TotalEmitidos"])
+                            });
+                        }
+                    }
+                }
+
+                return new Respuesta<List<DtoReportePorFuncionario>>
+                {
+                    Estado = true,
+                    Valor = "success",
+                    Mensaje = "Reporte generado correctamente.",
+                    Data = lista
+                };
+            }
+            catch (Exception ex)
+            {
+                return new Respuesta<List<DtoReportePorFuncionario>>
+                {
+                    Estado = false,
+                    Valor = "error",
+                    Mensaje = "Error al generar el reporte por funcionario: " + ex.Message,
+                    Data = new List<DtoReportePorFuncionario>()
+                };
+            }
+        }
+
+        public Respuesta<List<DtoReporteGeneralFuncionario>> ReporteGeneralFuncionarios(DateTime fechaInicio, DateTime fechaFin)
+        {
+            var lista = new List<DtoReporteGeneralFuncionario>();
+
+            try
+            {
+                using (SqlConnection con = ConexionBD.GetInstance().ConexionDB())
+                using (SqlCommand cmd = new SqlCommand("usp_ReporteGeneralFuncionarios", con))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.Add("@FechaInicio", SqlDbType.Date).Value = fechaInicio.Date;
+                    cmd.Parameters.Add("@FechaFin", SqlDbType.Date).Value = fechaFin.Date;
+
+                    con.Open();
+
+                    using (SqlDataReader dr = cmd.ExecuteReader())
+                    {
+                        while (dr.Read())
+                        {
+                            lista.Add(new DtoReporteGeneralFuncionario
+                            {
+                                IdUsuario = Convert.ToInt32(dr["IdUsuario"]),
+                                Funcionario = dr["Funcionario"].ToString(),
+                                NombreRol = dr["NombreRol"].ToString(),
+                                TotalEmitidos = Convert.ToInt32(dr["TotalEmitidos"])
+                            });
+                        }
+                    }
+                }
+
+                return new Respuesta<List<DtoReporteGeneralFuncionario>>
+                {
+                    Estado = true,
+                    Valor = "success",
+                    Mensaje = "Reporte general generado correctamente.",
+                    Data = lista
+                };
+            }
+            catch (Exception ex)
+            {
+                return new Respuesta<List<DtoReporteGeneralFuncionario>>
+                {
+                    Estado = false,
+                    Valor = "error",
+                    Mensaje = "Error al generar el reporte general: " + ex.Message,
+                    Data = new List<DtoReporteGeneralFuncionario>()
+                };
+            }
+        }
+
+
     }
 }

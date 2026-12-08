@@ -12,6 +12,12 @@ namespace CapaPresentacion
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (SesionHelper.UsuarioLogueado == null)
+            {
+                Response.Redirect("~/Login.aspx", true);
+                return;
+            }
+
             if (!SesionHelper.EsResponsable())
             {
                 Response.Redirect("~/AccesoDenegado.aspx", true);

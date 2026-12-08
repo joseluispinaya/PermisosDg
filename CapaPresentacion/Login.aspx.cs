@@ -33,7 +33,7 @@ namespace CapaPresentacion
                 var utilidades = Utilidades.GetInstance();
                 var correo = Correo.Trim().ToLowerInvariant();
                 var clave = Clave.Trim();
-                string ipCliente = utilidades.ObtenerIpCliente();
+                //string ipCliente = utilidades.ObtenerIpCliente();
 
                 var resp = NUsuario.GetInstance().LoginUsuario(correo);
 
@@ -53,7 +53,7 @@ namespace CapaPresentacion
 
                 if (!objUser.Activo)
                 {
-                    NUsuario.GetInstance().RegistrarAcceso(objUser.IdUsuario, ipCliente, false);
+                    //NUsuario.GetInstance().RegistrarAcceso(objUser.IdUsuario, ipCliente, false);
                     return new Respuesta<DtoUsuarioLogin>
                     {
                         Estado = false,
@@ -63,11 +63,11 @@ namespace CapaPresentacion
                 }
 
                 // Verificamos la contraseña (BCrypt)
-                bool passCorrecta = Utilidades.GetInstance().Verify(clave, objUser.PasswordHash);
+                bool passCorrecta = utilidades.Verify(clave, objUser.PasswordHash);
 
                 if (!passCorrecta)
                 {
-                    NUsuario.GetInstance().RegistrarAcceso(objUser.IdUsuario, ipCliente, false);
+                    //NUsuario.GetInstance().RegistrarAcceso(objUser.IdUsuario, ipCliente, false);
 
                     return new Respuesta<DtoUsuarioLogin>
                     {
@@ -82,7 +82,7 @@ namespace CapaPresentacion
 
                 // Guardamos en sesión el objeto limpio
                 SesionHelper.SetUsuarioLogueado(objUser);
-                NUsuario.GetInstance().RegistrarAcceso(objUser.IdUsuario, ipCliente, true);
+                //NUsuario.GetInstance().RegistrarAcceso(objUser.IdUsuario, ipCliente, true);
 
                 if (objUser.IdRol == 1)
                 {

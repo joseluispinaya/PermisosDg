@@ -135,6 +135,12 @@
                                         <span>Control de Acceso</span>
                                     </a>
                                 </li>
+                                <li class="nav-item">
+                                    <a href="ControlPermisos.aspx" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Control de Permisos</span>
+                                    </a>
+                                </li>
                             </ul>
                         </div>
                     </li>
@@ -196,9 +202,9 @@
                         <div class="collapse" id="reportesSubmenu">
                             <ul class="nav flex-column sidebar-submenu">
                                 <li class="nav-item">
-                                    <a href="#" class="nav-link d-flex align-items-center gap-2">
+                                    <a href="InformePermisos.aspx" class="nav-link d-flex align-items-center gap-2">
                                         <i class="far fa-circle fa-xs me-1"></i>
-                                        <span>Permiso</span>
+                                        <span>Informe Permiso</span>
                                     </a>
                                 </li>
                                 <li class="nav-item">

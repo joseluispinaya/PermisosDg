@@ -82,7 +82,7 @@ function listaUsuarios() {
             }
         ],
         language: {
-            url: "https://cdn.datatables.net/plug-ins/3.1.5/i18n/es-ES.json"
+            url: "assets/plugins/datatables.net/es-ES.json"
         }
     });
 }

@@ -95,6 +95,7 @@
     <Content Include="assets\css\verificacion.css" />
     <Content Include="assets\img\dg-ag.png" />
     <Content Include="assets\img\favicon.ico" />
+    <Content Include="assets\img\gamr.png" />
     <Content Include="assets\img\logo-sm.png" />
     <Content Include="assets\img\logo-zero.png" />
     <Content Include="assets\img\no-image.png" />
@@ -153,12 +154,16 @@
     <Content Include="assets\plugins\toastr\toastr.min.js" />
     <Content Include="Buscador.aspx" />
     <Content Include="ControlAcceso.aspx" />
+    <Content Include="ControlPermisos.aspx" />
     <Content Include="FormularioPermiso.aspx" />
+    <Content Include="InformePermisos.aspx" />
     <Content Include="Inicio.aspx" />
     <Content Include="js\AlertasGlobal.js" />
     <Content Include="js\Buscador.js" />
     <Content Include="js\ControlAcceso.js" />
+    <Content Include="js\ControlPermisos.js" />
     <Content Include="js\FormularioPermiso.js" />
+    <Content Include="js\InformePermisos.js" />
     <Content Include="js\Login.js" />
     <Content Include="js\MasterPage.js" />
     <Content Include="js\Permisos.js" />
@@ -195,12 +200,26 @@
     <Compile Include="ControlAcceso.aspx.designer.cs">
       <DependentUpon>ControlAcceso.aspx</DependentUpon>
     </Compile>
+    <Compile Include="ControlPermisos.aspx.cs">
+      <DependentUpon>ControlPermisos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ControlPermisos.aspx.designer.cs">
+      <DependentUpon>ControlPermisos.aspx</DependentUpon>
+    </Compile>
     <Compile Include="FormularioPermiso.aspx.cs">
       <DependentUpon>FormularioPermiso.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="FormularioPermiso.aspx.designer.cs">
       <DependentUpon>FormularioPermiso.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="InformePermisos.aspx.cs">
+      <DependentUpon>InformePermisos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="InformePermisos.aspx.designer.cs">
+      <DependentUpon>InformePermisos.aspx</DependentUpon>
     </Compile>
     <Compile Include="Inicio.aspx.cs">
       <DependentUpon>Inicio.aspx</DependentUpon>
@@ -267,6 +286,7 @@
     <Content Include="assets\webfonts\fa-solid-900.woff2" />
     <Content Include="assets\webfonts\fa-v4compatibility.ttf" />
     <Content Include="assets\webfonts\fa-v4compatibility.woff2" />
+    <Content Include="assets\plugins\datatables.net\es-ES.json" />
     <None Include="packages.config" />
     <Content Include="PageMaster.Master" />
     <None Include="Web.Debug.config">

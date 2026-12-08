@@ -41,6 +41,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DTOs\DtoAuditoriaPermiso.cs" />
     <Compile Include="DTOs\DtoCambiarPasswordUsuario.cs" />
     <Compile Include="DTOs\DtoControlAcceso.cs" />
     <Compile Include="DTOs\DtoGuardarPersona.cs" />
@@ -51,6 +52,8 @@
     <Compile Include="DTOs\DtoPermisoRegistro.cs" />
     <Compile Include="DTOs\DtoPersonaFiltro.cs" />
     <Compile Include="DTOs\DtoPersonaListadoPaginado.cs" />
+    <Compile Include="DTOs\DtoReporteGeneralFuncionario.cs" />
+    <Compile Include="DTOs\DtoReportePorFuncionario.cs" />
     <Compile Include="DTOs\DtoRol.cs" />
     <Compile Include="DTOs\DtoUsuarioListado.cs" />
     <Compile Include="DTOs\DtoUsuarioLogin.cs" />

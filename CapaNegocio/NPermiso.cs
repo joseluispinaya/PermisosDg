@@ -43,6 +43,18 @@ namespace CapaNegocio
             int idEstadoPermiso)
             => DPermiso.GetInstance().BuscarPermisos(tipoBusqueda, fechaInicio, fechaFin, filtro, idEstadoPermiso);
 
+        public Respuesta<bool> AnularPermiso(int idPermiso, int idUsuario, string motivo) 
+            => DPermiso.GetInstance().AnularPermiso(idPermiso, idUsuario, motivo);
+
+        public Respuesta<List<DtoAuditoriaPermiso>> ListarAuditoriaPorPermiso(int idPermiso)
+            => DPermiso.GetInstance().ListarAuditoriaPorPermiso(idPermiso);
+
+
+        public Respuesta<List<DtoReportePorFuncionario>> ReportePermisosPorFuncionario(int idUsuario, DateTime fechaInicio, DateTime fechaFin) 
+            => DPermiso.GetInstance().ReportePermisosPorFuncionario(idUsuario, fechaInicio, fechaFin);
+
+        public Respuesta<List<DtoReporteGeneralFuncionario>> ReporteGeneralFuncionarios(DateTime fechaInicio, DateTime fechaFin)
+            => DPermiso.GetInstance().ReporteGeneralFuncionarios(fechaInicio, fechaFin);
 
     }
 }
