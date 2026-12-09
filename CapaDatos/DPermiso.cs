@@ -575,6 +575,28 @@ namespace CapaDatos
             }
         }
 
+        public void RegistrarImpresionPermiso(int idPermiso, int idUsuario, string detalle = "Impresión / descarga de documento PDF")
+        {
+            try
+            {
+                using (SqlConnection con = ConexionBD.GetInstance().ConexionDB())
+                using (SqlCommand cmd = new SqlCommand("usp_RegistrarImpresionPermiso", con))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.Add("@IdPermiso", SqlDbType.Int).Value = idPermiso;
+                    cmd.Parameters.Add("@IdUsuario", SqlDbType.Int).Value = idUsuario;
+                    cmd.Parameters.Add("@Detalle", SqlDbType.NVarChar, 200).Value = detalle;
+
+                    con.Open();
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch (Exception)
+            {
+                // Se captura el error pero no se lanza (throw) para que, 
+                // si la BD de auditoría falla, no le impida al usuario entrar al sistema.
+            }
+        }
 
     }
 }

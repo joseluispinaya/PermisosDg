@@ -71,6 +71,51 @@
                 $body.removeClass('sidebar-mobile-show');
             }
         });
+
+        // --------------------------------------------------------------------------
+        // Active Menu & Submenu Highlight (Auto-detección por URL)
+        // --------------------------------------------------------------------------
+        const currentPage = window.location.pathname.split('/').pop().toLowerCase() || 'inicio.aspx';
+        // if (currentPage === 'formulariopermiso.aspx') currentPage = 'permisos.aspx';
+
+        $('#sidebar .sidebar-nav a.nav-link').each(function () {
+            const $link = $(this);
+            const href = ($link.attr('href') || '').trim();
+
+            // Ignorar enlaces vacíos, "#" o disparadores de collapse
+            if (!href || href === '#' || href.startsWith('#')) return;
+
+            const linkPage = href.split('/').pop().split('?')[0].toLowerCase();
+
+            if (linkPage === currentPage) {
+                // 1. Marcar el enlace actual como activo
+                $link.addClass('active').removeClass('text-white-50');
+
+                // Si es un sub-item con círculo vacío (far fa-circle), cambiarlo a relleno (fas fa-circle)
+                const $subIcon = $link.find('i.fa-circle');
+                if ($subIcon.length) {
+                    $subIcon.removeClass('far').addClass('fas');
+                }
+
+                // 2. Si está dentro de un Dropdown Collapse, abrirlo y resaltar el padre
+                const $collapse = $link.closest('.collapse');
+                if ($collapse.length) {
+                    $collapse.addClass('show');
+
+                    const $parentToggle = $collapse.prev('a[data-bs-toggle="collapse"]');
+                    if ($parentToggle.length) {
+                        $parentToggle
+                            .removeClass('collapsed text-white-50')
+                            .addClass('text-white')
+                            .attr('aria-expanded', 'true');
+
+                        // Resaltar ícono principal y texto igual que en la plantilla
+                        $parentToggle.find('i:first').addClass('text-primary');
+                        $parentToggle.find('span').addClass('fw-semibold');
+                    }
+                }
+            }
+        });
     });
 
 })(jQuery);

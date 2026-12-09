@@ -2,12 +2,14 @@
 const { jsPDF } = window.jspdf;
 
 let v_IdPermiso = 0;
+let esModoNuevo = false;
 let datosCompleto = null;
 let qrBase64Global = "";
 
 $(document).ready(function () {
     const urlParams = new URLSearchParams(window.location.search);
     const idPermisoUrl = urlParams.get('idPermiso');
+    const esNuevoParam = urlParams.get('esNuevo');
 
     if (!idPermisoUrl || isNaN(parseInt(idPermisoUrl, 10)) || parseInt(idPermisoUrl, 10) <= 0) {
         Toast.fire({ icon: "error", title: "Falta parámetro válido para generar el Formulario." });
@@ -18,6 +20,7 @@ $(document).ready(function () {
     }
 
     v_IdPermiso = parseInt(idPermisoUrl, 10);
+    esModoNuevo = (esNuevoParam === 'true');
     cargarInformacion();
 });
 
@@ -194,8 +197,69 @@ $("#btnReporte").on("click", function () {
         Toast.fire({ icon: "warning", title: "Aún no se cargaron los datos del permiso." });
         return;
     }
-    reportePermiso();
+
+    // LÓGICA CONDICIONAL
+    if (esModoNuevo) {
+        // Toast.fire({ icon: 'info', title: 'Generar Nuevo Permiso' });
+        reportePermiso();
+    } else {
+        const codigo = $("#lblCodigoCorrelativo").text().trim() || "Sin código";
+        const tipoPermiso = $("#lblTipoPermiso").text().trim() || "Sin tipo de permiso";
+
+        Swal.fire({
+            title: `¿Reimprimir permiso ${codigo}?`,
+            html: `<p class="small mb-2">Tipo de permiso: <strong>${tipoPermiso}</strong></p>`,
+            icon: 'warning',
+            input: 'textarea',
+            inputLabel: 'Motivo de la reimpresión (Obligatorio)',
+            inputPlaceholder: 'Ej: Documento extraviado',
+            showCancelButton: true,
+            confirmButtonColor: '#dc3545',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: '<i class="fas fa-print me-1"></i>Sí, Reimprimir',
+            cancelButtonText: 'Cancelar',
+            inputValidator: (value) => {
+                if (!value || value.trim().length < 5) {
+                    return 'Debe ingresar un motivo válido (mínimo 5 caracteres).';
+                }
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                registrarImpresionPermiso(result.value.trim());
+            }
+        });
+    }
+    //console.log("reporte generado");
+    //reportePermiso();
 });
+
+function registrarImpresionPermiso(motivo) {
+
+    $.ajax({
+        type: "POST",
+        url: "FormularioPermiso.aspx/RegistrarImpresionPermiso",
+        data: JSON.stringify({
+            idPermiso: v_IdPermiso,
+            motivo: motivo
+        }),
+        contentType: "application/json; charset=utf-8",
+        dataType: "json",
+        success: function (response) {
+            const res = response.d;
+
+            if (res && res.Estado) {
+                reportePermiso();
+                // alertaBasica('Permiso Reimpreso', res.Mensaje, 'success');
+            } else {
+                alertaBasica('Atención', res ? res.Mensaje : 'No fue posible reimprimir el permiso.', res ? res.Valor : 'warning');
+            }
+        },
+        error: function (xhr, ajaxOptions, thrownError) {
+            console.error(xhr.status + " \n" + xhr.responseText, "\n" + thrownError);
+            alertaBasica('Error', 'Ocurrió un error de comunicación con el servidor.', 'error');
+        }
+    });
+}
 
 function reportePermiso() {
     const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
@@ -412,7 +476,10 @@ function reportePermiso() {
     );
 
     // Descargar el PDF (si prefieres abrirlo en otra pestaña usa: window.open(doc.output('bloburl'), '_blank');)
-    doc.save(`Permiso_${cab.CodigoCorrelativo}.pdf`);
+    //doc.save(`Permiso_${cab.CodigoCorrelativo}.pdf`);
+
+    const pdfUrl = doc.output('bloburl');
+    window.open(pdfUrl, '_blank');
 }
 
 // fin del script de generación de PDF del permiso de viaje

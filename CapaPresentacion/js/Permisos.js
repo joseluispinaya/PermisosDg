@@ -556,7 +556,7 @@ $(document).ready(function () {
                     alertaRedireccion(
                         'Permiso Emitido',
                         res.Mensaje,
-                        `FormularioPermiso.aspx?idPermiso=${idPermiso}`,
+                        `FormularioPermiso.aspx?idPermiso=${idPermiso}&esNuevo=true`,
                         'success',
                         2500
                     );

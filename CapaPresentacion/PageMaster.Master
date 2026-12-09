@@ -21,7 +21,9 @@
     <link href="assets/plugins/select2/select2.min.css" rel="stylesheet" />
 
     <!-- Template CSS -->
-    <link href="assets/css/app.css" rel="stylesheet" />
+    <link href="assets/css/app.css?v=<%= DateTime.Now.ToString("yyyyMMddHHmmss") %>" rel="stylesheet" />
+    <link href="assets/css/loadingzero.css" rel="stylesheet" />
+    <%--<link href="assets/css/app.css" rel="stylesheet" />--%>
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
 </head>
@@ -248,7 +250,8 @@
     <script src="assets/plugins/select2/es.min.js"></script>
 
     <!-- Template JS -->
-    <script src="assets/js/app.js"></script>
+    <script src="assets/js/app.js?v=<%= DateTime.Now.ToString("yyyyMMddHHmmss") %>" type="text/javascript"></script>
+    <%--<script src="assets/js/app.js"></script>--%>
     <%--<script src="js/AlertasGlobal.js"></script>--%>
     <script src="js/AlertasGlobal.js?v=<%= DateTime.Now.ToString("yyyyMMddHHmmss") %>" type="text/javascript"></script>
     <script src="js/MasterPage.js?v=<%= DateTime.Now.ToString("yyyyMMddHHmmss") %>" type="text/javascript"></script>

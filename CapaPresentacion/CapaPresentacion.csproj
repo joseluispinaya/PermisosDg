@@ -92,12 +92,15 @@
     <None Include="assets\ejemplos-plantilla\ui-buttons.html" />
     <None Include="assets\ejemplos-plantilla\ui-cards.html" />
     <None Include="assets\ejemplos-plantilla\ui-general.html" />
+    <Content Include="assets\css\loadingzero.css" />
     <Content Include="assets\css\verificacion.css" />
     <Content Include="assets\img\dg-ag.png" />
+    <Content Include="assets\img\dglogo.svg" />
     <Content Include="assets\img\favicon.ico" />
     <Content Include="assets\img\gamr.png" />
     <Content Include="assets\img\logo-sm.png" />
     <Content Include="assets\img\logo-zero.png" />
+    <Content Include="assets\img\logoprue.svg" />
     <Content Include="assets\img\no-image.png" />
     <Content Include="assets\img\user\user-1.jpg" />
     <Content Include="assets\img\user\user-2.jpg" />
@@ -164,6 +167,7 @@
     <Content Include="js\ControlPermisos.js" />
     <Content Include="js\FormularioPermiso.js" />
     <Content Include="js\InformePermisos.js" />
+    <Content Include="js\Inicio.js" />
     <Content Include="js\Login.js" />
     <Content Include="js\MasterPage.js" />
     <Content Include="js\Permisos.js" />

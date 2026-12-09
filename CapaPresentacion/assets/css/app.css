@@ -191,9 +191,14 @@ body {
         overflow: visible !important;
     }
 
-    body.sidenav-toggled #sidebar .nav-item.has-submenu {
-        position: relative;
-    }
+        body.sidenav-toggled #sidebar .nav-item.has-submenu {
+            position: relative;
+        }
+
+            /* Ocultar submenús abiertos (.show) cuando el sidebar está contraído */
+            body.sidenav-toggled #sidebar .nav-item.has-submenu > .collapse.show {
+                display: none;
+            }
 
     /* Submenú flotante al pasar el cursor en modo contraído */
     body.sidenav-toggled #sidebar .nav-item.has-submenu:hover > .collapse,

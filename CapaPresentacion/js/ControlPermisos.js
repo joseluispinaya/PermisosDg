@@ -222,7 +222,7 @@ $('#tbData tbody').on('click', '.btn-detalle', function () {
     let data = tablaData.row(fila).data();
 
     //window.open(`FormularioPermiso.aspx?idPermiso=${data.IdPermiso}`, '_blank');
-    window.location.href = `FormularioPermiso.aspx?idPermiso=${data.IdPermiso}`;
+    window.location.href = `FormularioPermiso.aspx?idPermiso=${data.IdPermiso}&esNuevo=false`;
 });
 
 // 2. ABRIR MODAL DE AUDITORÍA
@@ -313,7 +313,7 @@ function cargarAuditoriaPermiso(idPermiso) {
                                 <div class="fw-semibold">${item.Usuario}</div>
                                 <div class="text-body-secondary" style="font-size: 0.72rem;">${item.NombreRol}</div>
                             </td>
-                            <td>${item.Detalle || '<span class="text-body-secondary">-</span>'}</td>
+                            <td>${item.Detalle}</td>
                         </tr>
                     `;
                 });

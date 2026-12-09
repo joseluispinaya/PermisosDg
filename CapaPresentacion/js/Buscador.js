@@ -112,7 +112,8 @@ function buscarPermisos() {
     // Limpiar resultados anteriores si no se cumplen las condiciones de búsqueda
     $('#tbData tbody').html('<tr><td colspan="7" class="text-center py-3 text-body-secondary">Buscando permisos...</td></tr>');
 
-    $.LoadingOverlay("show");
+    //$.LoadingOverlay("show");
+    $.LoadingOverlay("show", { text: "Buscando permisos..." });
 
     $.ajax({
         type: "POST",
@@ -166,7 +167,7 @@ function renderizarResultados(lista) {
                 <td>${item.UsuarioEmisor}</td>
                 <td>${item.FechaEmisionLocal}</td>
                 <td>
-                    <a href="FormularioPermiso.aspx?idPermiso=${item.IdPermiso}"
+                    <a href="FormularioPermiso.aspx?idPermiso=${item.IdPermiso}&esNuevo=false"
                        class="btn btn-sm btn-outline-primary rounded-pill px-3 d-inline-flex align-items-center gap-1"
                        title="Ver y Reimprimir Permiso">
                         <i class="fas fa-print"></i>

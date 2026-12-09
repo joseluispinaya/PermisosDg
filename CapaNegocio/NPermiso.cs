@@ -56,5 +56,8 @@ namespace CapaNegocio
         public Respuesta<List<DtoReporteGeneralFuncionario>> ReporteGeneralFuncionarios(DateTime fechaInicio, DateTime fechaFin)
             => DPermiso.GetInstance().ReporteGeneralFuncionarios(fechaInicio, fechaFin);
 
+        public void RegistrarImpresionPermiso(int idPermiso, int idUsuario, string detalle = "Impresión / descarga de documento PDF") 
+            => DPermiso.GetInstance().RegistrarImpresionPermiso(idPermiso, idUsuario, detalle);
+
     }
 }
