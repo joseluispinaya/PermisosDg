@@ -169,11 +169,13 @@
     <Content Include="js\Permisos.js" />
     <Content Include="js\PermisosHarco.js" />
     <Content Include="js\Personas.js" />
+    <Content Include="js\ReporteGeneral.js" />
     <Content Include="js\Usuarios.js" />
     <Content Include="js\VerificacionPermiso.js" />
     <Content Include="Login.aspx" />
     <Content Include="Permisos.aspx" />
     <Content Include="Personas.aspx" />
+    <Content Include="ReporteGeneral.aspx" />
     <Content Include="Usuarios.aspx" />
     <Content Include="VerificacionPermiso.aspx" />
     <Content Include="Web.config" />
@@ -257,6 +259,13 @@
       <DependentUpon>Personas.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReporteGeneral.aspx.cs">
+      <DependentUpon>ReporteGeneral.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ReporteGeneral.aspx.designer.cs">
+      <DependentUpon>ReporteGeneral.aspx</DependentUpon>
+    </Compile>
     <Compile Include="SesionHelper.cs" />
     <Compile Include="Usuarios.aspx.cs">
       <DependentUpon>Usuarios.aspx</DependentUpon>

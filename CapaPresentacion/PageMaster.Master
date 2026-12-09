@@ -141,6 +141,12 @@
                                         <span>Control de Permisos</span>
                                     </a>
                                 </li>
+                                <li class="nav-item">
+                                    <a href="ReporteGeneral.aspx" class="nav-link d-flex align-items-center gap-2">
+                                        <i class="far fa-circle fa-xs me-1"></i>
+                                        <span>Reporte General</span>
+                                    </a>
+                                </li>
                             </ul>
                         </div>
                     </li>
