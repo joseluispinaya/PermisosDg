@@ -47,7 +47,7 @@
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table class="table table-striped table-hover align-middle mb-0" id="tbData" style="width: 100%">
+                        <table class="table table-striped table-hover align-middle mb-0" id="tbData" style="width: 100%; font-size: 13px;">
                             <thead>
                                 <tr>
                                     <th>Nombre Persona</th>

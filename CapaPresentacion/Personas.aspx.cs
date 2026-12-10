@@ -17,9 +17,22 @@ namespace CapaPresentacion
 
         }
 
-        [WebMethod]
+        [WebMethod(EnableSession = true)]
         public static Respuesta<int> GuardarOrEditPersona(DtoGuardarPersona objeto)
         {
+            var usuario = SesionHelper.UsuarioLogueado;
+
+            if (usuario == null)
+            {
+                return new Respuesta<int>
+                {
+                    Estado = false,
+                    Valor = "warning",
+                    Mensaje = "Su sesión ha expirado. Recargue la página.",
+                    Data = 0
+                };
+            }
+
             if (objeto == null)
             {
                 return new Respuesta<int>

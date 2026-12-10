@@ -551,6 +551,53 @@ html[data-bs-theme="dark"] .swal2-toast {
     color: #e2e8f0 !important;
 }
 
+/* SweetAlert2 Colored Toasts (Solo Modo Claro) */
+html[data-bs-theme="light"] .colored-toast.swal2-icon-success {
+    background-color: #198754 !important; /* Verde Bootstrap (o #a5dc86 si prefieres el pastel) */
+}
+
+html[data-bs-theme="light"] .colored-toast.swal2-icon-error {
+    background-color: #dc3545 !important; /* Rojo Bootstrap (o #f27474) */
+}
+
+html[data-bs-theme="light"] .colored-toast.swal2-icon-warning {
+    background-color: #f59e0b !important; /* Ámbar con buen contraste (o #f8bb86) */
+}
+
+html[data-bs-theme="light"] .colored-toast.swal2-icon-info {
+    background-color: #0dcaf0 !important; /* Celeste Bootstrap (o #3fc3ee) */
+}
+
+html[data-bs-theme="light"] .colored-toast.swal2-icon-question {
+    background-color: #6c757d !important; /* Gris Bootstrap (o #87adbd) */
+}
+
+/* Textos, botón cerrar y barra de progreso en blanco para modo claro */
+html[data-bs-theme="light"] .colored-toast .swal2-title,
+html[data-bs-theme="light"] .colored-toast .swal2-close,
+html[data-bs-theme="light"] .colored-toast .swal2-html-container {
+    color: #ffffff !important;
+}
+
+html[data-bs-theme="light"] .colored-toast .swal2-timer-progress-bar {
+    background-color: rgba(255, 255, 255, 0.55) !important;
+}
+
+/* Ícono en blanco solo en modo claro (así en modo oscuro mantiene sus colores originales) */
+html[data-bs-theme="light"] .colored-toast .swal2-icon {
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+
+html[data-bs-theme="light"] .colored-toast .swal2-success-ring {
+    border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+html[data-bs-theme="light"] .colored-toast [class^="swal2-success-line"],
+html[data-bs-theme="light"] .colored-toast [class^="swal2-x-mark-line"] {
+    background-color: #ffffff !important;
+}
+
 /* --------------------------------------------------------------------------
    Form Plugins (Select2, Flatpickr, Datepicker, Timepicker)
    -------------------------------------------------------------------------- */

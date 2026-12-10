@@ -2,13 +2,12 @@
 $(document).ready(function () {
 
     // Configuración global por defecto (afecta a cualquier .LoadingOverlay("show") sin opciones)
-    $.LoadingOverlaySetup({
-        background: "rgba(11, 5, 33, 0.65)",
-        image: "assets/img/dglogo.svg",
-        imageAnimation: "1.5s fadein",
-        //imageResizeFactor: 1,
-        imageColor: "#ffcc00"
-    });
+    // $.LoadingOverlaySetup({
+    //     background: "rgba(11, 5, 33, 0.65)",
+    //     image: "assets/img/dglogo.svg",
+    //     imageAnimation: "1.5s fadein",
+    //     imageColor: "#ffcc00"
+    // });
 
     // ---------------------------------------------------------
     // 1. LOGO SVG + TEXTO DINÁMICO (Cambia el mensaje en vivo)
@@ -16,9 +15,10 @@ $(document).ready(function () {
     $('#btnLoadinPer').on('click', function () {
         $("#loadEjem").LoadingOverlay("show", {
             text: "Conectando...",
-            textClass: "lo-texto-elegante",
-            textResizeFactor: 0.28
+            textResizeFactor: 0.15
         });
+
+        //$("#loadEjem").LoadingOverlay("show", { text: "Conectando..." });
 
         setTimeout(() => {
             $("#loadEjem").LoadingOverlay("text", "Cargando datos...");
@@ -30,18 +30,27 @@ $(document).ready(function () {
     });
 
     // ---------------------------------------------------------
-    // 2. FONT AWESOME + GLASSMORPHISM (Sin imagen SVG)
+    // 2. FONT AWESOME + GLASSMORPHISM (Sin imagen SVG) image: "", // Oculta el SVG global
     // ---------------------------------------------------------
     $('#btnLoadinFa').on('click', function () {
+        // $("#loadEjem").LoadingOverlay("show", {
+        //     image: "",
+        //     backgroundClass: "lo-bg-glass",
+        //     fontawesome: "fas fa-shield-alt",
+        //     fontawesomeColor: "#38bdf8",
+        //     fontawesomeAnimation: "1.2s pulse",
+        //     text: "Verificando seguridad...",
+        //     textClass: "lo-texto-elegante",
+        //     textResizeFactor: 0.25
+        // });
+
         $("#loadEjem").LoadingOverlay("show", {
-            image: "", // Oculta el SVG global
-            backgroundClass: "lo-bg-glass",
+            image: "",
             fontawesome: "fas fa-shield-alt",
             fontawesomeColor: "#38bdf8",
             fontawesomeAnimation: "1.2s pulse",
             text: "Verificando seguridad...",
-            textClass: "lo-texto-elegante",
-            textResizeFactor: 0.25
+            textResizeFactor: 0.15
         });
 
         setTimeout(() => {
@@ -51,23 +60,21 @@ $(document).ready(function () {
 
     // ---------------------------------------------------------
     // 3. BARRA DE PROGRESO EN VIVO (0% a 100%)
-    // ---------------------------------------------------------
+    // progressFixedPosition: "top", // Puede ser "top", "bottom" o "" (centrada)
     $('#btnLoadinProgreso').on('click', function () {
         let porcentaje = 0;
 
         $("#loadEjem").LoadingOverlay("show", {
             image: "",
-            backgroundClass: "lo-bg-glass",
             fontawesome: "fas fa-file-pdf",
             fontawesomeColor: "#22c55e",
             progress: true,
             progressColor: "#22c55e",
-            progressFixedPosition: "top", // Puede ser "top", "bottom" o "" (centrada)
+            progressFixedPosition: "bottom",
             progressResizeFactor: 0.12,
             fontawesomeResizeFactor: 0.52,
             text: "Generando reporte: 0%",
-            textClass: "lo-texto-elegante",
-            textResizeFactor: 0.22
+            textResizeFactor: 0.15
         });
 
         const intervalo = setInterval(() => {
@@ -86,18 +93,16 @@ $(document).ready(function () {
 
     // ---------------------------------------------------------
     // 4. SPINNER 100% PERSONALIZADO CON HTML + CSS (custom)
-    // ---------------------------------------------------------
+    // customAutoResize: false, // Respeta los 54x54px exactos de tu CSS
     $('#btnLoadinCustom').on('click', function () {
         const spinnerHtml = $("<div>", { class: "lo-neon-ring" });
 
         $("#loadEjem").LoadingOverlay("show", {
             image: "",
-            backgroundClass: "lo-bg-glass",
             custom: spinnerHtml,
-            customAutoResize: false, // Respeta los 54x54px exactos de tu CSS
+            customAutoResize: false,
             text: "Procesando solicitud...",
-            textClass: "lo-texto-elegante",
-            textResizeFactor: 0.22
+            textResizeFactor: 0.15
         });
 
         setTimeout(() => {
@@ -110,15 +115,32 @@ $(document).ready(function () {
     // ---------------------------------------------------------
     $('#btnLoadinPagina').on('click', function () {
         $.LoadingOverlay("show", {
-            backgroundClass: "lo-bg-glass",
-            text: "Guardando cambios en el servidor...",
-            textClass: "lo-texto-elegante",
-            textResizeFactor: 0.22
+            text: "Guardando cambios en el servidor..."
         });
 
         setTimeout(() => {
             $.LoadingOverlay("hide");
         }, 2500);
+    });
+
+    $('#btnToastInfo').on('click', function () {
+        Toast.fire({ icon: "info", title: "Alerta tipo info" });
+    });
+
+    $('#btnToastWarning').on('click', function () {
+        Toast.fire({ icon: "warning", title: "Alerta tipo warning" });
+    });
+
+    $('#btnToastSuccess').on('click', function () {
+        Toast.fire({ icon: "success", title: "Alerta tipo success" });
+    });
+
+    $('#btnToastQuestion').on('click', function () {
+        Toast.fire({ icon: "question", title: "Alerta tipo question" });
+    });
+
+    $('#btnToastError').on('click', function () {
+        Toast.fire({ icon: "error", title: "Alerta tipo error" });
     });
 
 });

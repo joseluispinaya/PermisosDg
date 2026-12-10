@@ -2,7 +2,7 @@
 $.LoadingOverlaySetup({
     backgroundClass: "lo-bg-glass",
     image: "assets/img/dglogo.svg",
-    imageAnimation: "1.5s fadein",
+    imageAnimation: "1.5s pulse",  // imageAnimation: "1.5s fadein",
     imageColor: "#ffcc00",
     imageResizeFactor: 1.8, // Multiplica el tamaño solo de la imagen (prueba entre 1.5 y 2.5)
     maxSize: 160,           // Tope máximo base en píxeles

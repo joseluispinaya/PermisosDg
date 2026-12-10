@@ -92,7 +92,7 @@
                                             <label for="txtFechaViaje" class="form-label fw-semibold">Fecha de Viaje <span class="text-danger">*</span></label>
                                             <div class="input-group">
                                                 <span class="input-group-text"><i class="fas fa-calendar-day text-muted"></i></span>
-                                                <input type="text" id="txtFechaViaje" class="form-control" autocomplete="off" />
+                                                <input type="text" id="txtFechaViaje" class="form-control" autocomplete="off" readonly />
                                             </div>
                                         </div>
 
@@ -112,9 +112,15 @@
 
                                 <!-- PASO 2: PARTICIPANTES -->
                                 <div class="wizard-step d-none" data-step="2">
-                                    <h6 class="text-uppercase fw-bold small mb-3 text-primary">
-                                        <i class="fas fa-users me-1"></i>Paso 2: Agregar Participantes (Menores, Progenitores, Acompañantes, Garantes)
-                                    </h6>
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <h6 class="text-uppercase fw-bold small mb-0 text-primary">
+                                            <i class="fas fa-users me-1"></i>Paso 2: Agregar Participantes (Menores, Progenitores, Acompañantes, Garantes)
+                                        </h6>
+                                        <button type="button" id="btnAddPersona" class="btn btn-primary btn-sm rounded-pill px-4 d-inline-flex align-items-center gap-2 shadow-sm">
+                                            <i class="fas fa-user-plus"></i>
+                                            <span>Registrar</span>
+                                        </button>
+                                    </div>
                                     <div class="row g-3 align-items-end">
                                         <div class="col-md-5">
                                             <label for="cboPersona" class="form-label fw-semibold">Buscar Persona (CI o Nombre)</label>
@@ -261,6 +267,93 @@
 
         </div>
     </div>
+
+    <div class="modal fade" id="modalPersona" tabindex="-1" aria-labelledby="modalPersonaLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="modalPersonaLabel">
+                        <i class="fas fa-user-plus text-primary me-2"></i>Registrar Persona
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="txtNroCi" class="form-label fw-semibold small">Nro. CI <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-id-card text-muted"></i></span>
+                                <input type="text" id="txtNroCi" name="NroCi" class="form-control modelze" maxlength="20" autocomplete="off" />
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="txtNombres" class="form-label fw-semibold small">Nombres <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user text-muted"></i></span>
+                                <input type="text" id="txtNombres" name="Nombres" class="form-control modelze" maxlength="100" autocomplete="off" />
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="txtApellidos" class="form-label fw-semibold small">Apellidos <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user text-muted"></i></span>
+                                <input type="text" id="txtApellidos" name="Apellidos" class="form-control modelze" maxlength="100" autocomplete="off" />
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="cboSexo" class="form-label fw-semibold small">Sexo <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-venus-mars text-muted"></i></span>
+                                <select id="cboSexo" name="Sexo" class="form-select">
+                                    <option value="">Seleccione</option>
+                                    <option value="F">Femenino</option>
+                                    <option value="M">Masculino</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="txtFecha" class="form-label fw-semibold small">Fecha de Nacimiento <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-calendar-day text-muted"></i></span>
+                                <input type="text" id="txtFecha" name="FechaNacimientoStr" class="form-control modelze" autocomplete="off" readonly />
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="txtCelular" class="form-label fw-semibold small">Celular</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-phone text-muted"></i></span>
+                                <input type="text" id="txtCelular" name="Celular" class="form-control modelze" maxlength="20" autocomplete="off" />
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="txtDireccion" class="form-label fw-semibold small">Dirección</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-map-marker-alt text-muted"></i></span>
+                                <input type="text" id="txtDireccion" name="Direccion" class="form-control modelze" maxlength="200" autocomplete="off" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger rounded-pill" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>Cancelar
+                    </button>
+                    <button id="btnGuardarPer" type="button" class="btn btn-primary rounded-pill px-4">
+                        <i class="fas fa-save me-2"></i>Guardar Registro
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="footer" runat="server">
     <script src="assets/plugins/datatables.net/js/jquery.dataTables.min.js"></script>

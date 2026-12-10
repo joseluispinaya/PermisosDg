@@ -74,6 +74,15 @@
                         <button type="button" id="btnLoadinCustom" class="btn btn-danger">4. Neón Custom CSS</button>
                         <button type="button" id="btnLoadinPagina" class="btn btn-warning">5. Pantalla Completa</button>
                     </div>
+
+                    <h6 class="fw-semibold text-uppercase small text-muted mb-3">Botones Toast</h6>
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <button type="button" id="btnToastInfo" class="btn btn-primary">1. Toast info</button>
+                        <button type="button" id="btnToastWarning" class="btn btn-secondary">2. Toast warning</button>
+                        <button type="button" id="btnToastSuccess" class="btn btn-success">3. Toast success</button>
+                        <button type="button" id="btnToastQuestion" class="btn btn-secondary">4. Toast question</button>
+                        <button type="button" id="btnToastError" class="btn btn-danger">5. Toast error</button>
+                    </div>
                 </div>
             </div>
         </div>

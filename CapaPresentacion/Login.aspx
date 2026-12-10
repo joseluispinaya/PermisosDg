@@ -17,6 +17,7 @@
 
     <!-- Auth CSS -->
     <link href="assets/css/auth.css" rel="stylesheet" />
+    <link href="assets/css/loadingzero.css" rel="stylesheet" />
 </head>
 
 <body class="auth-body min-vh-100 d-flex align-items-center justify-content-center p-3">

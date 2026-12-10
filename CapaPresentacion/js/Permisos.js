@@ -30,6 +30,7 @@ $(document).ready(function () {
         $.ajax({
             type: "POST",
             url: "Permisos.aspx/ListaTiposPermiso",
+            data: "{}",
             contentType: "application/json; charset=utf-8",
             dataType: "json",
             success: function (response) {
@@ -52,6 +53,7 @@ $(document).ready(function () {
         $.ajax({
             type: "POST",
             url: "Permisos.aspx/ListaRolesParticipante",
+            data: "{}",
             contentType: "application/json; charset=utf-8",
             dataType: "json",
             success: function (response) {
@@ -72,6 +74,7 @@ $(document).ready(function () {
         $.ajax({
             type: "POST",
             url: "Permisos.aspx/ListaTiposExcepcion",
+            data: "{}",
             contentType: "application/json; charset=utf-8",
             dataType: "json",
             success: function (response) {
@@ -585,4 +588,99 @@ $(document).ready(function () {
     renderizarTablaParticipantes();
     updateWizard(1);
 });
+
+// EVENTO: ABRIR MODAL PARA NUEVO REGISTRO PERSONA
+$("#btnAddPersona").on("click", function () {
+    // limpiarFormularioModal();
+
+    // Limpia todos los inputs que tengan la clase 'modelze'
+    $(".modelze").val("");
+    $("#cboSexo").val("");
+
+    flatpickr("#txtFecha", {
+        dateFormat: "d/m/Y",
+        defaultDate: "today",
+        maxDate: "today",
+        allowInput: false,
+        locale: "es"
+    });
+
+    //document.querySelector("#txtFecha")._flatpickr.setDate("today");
+
+    $("#modalPersona").modal("show");
+});
+
+// EVENTO: GUARDAR
+$("#btnGuardarPer").on("click", function () {
+
+    const inputs = $("#modalPersona input.modelze").serializeArray();
+    const inputs_sin_valor = inputs.filter((item) => item.value.trim() === "");
+
+    if (inputs_sin_valor.length > 0) {
+        const nombreCampo = inputs_sin_valor[0].name;
+        Toast.fire({ icon: "warning", title: `Debe completar el campo: ${nombreCampo}` });
+
+        // El selector ahora funcionará correctamente porque quitamos el espacio del 'name' en el HTML
+        $(`input[name="${nombreCampo}"]`).focus();
+        return;
+    }
+
+    if ($("#cboSexo").val() === "") {
+        Toast.fire({ icon: "warning", title: "Debe seleccionar el sexo." });
+        return;
+    }
+
+    let fechaNacimientoStr = $("#txtFecha").val().trim();
+    const partes = fechaNacimientoStr.split("/");
+    if (partes.length !== 3) {
+        Toast.fire({ icon: "warning", title: "La fecha de nacimiento no es válida." });
+        return;
+    }
+
+    const fechaNacimiento = new Date(parseInt(partes[2], 10), parseInt(partes[1], 10) - 1, parseInt(partes[0], 10));
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    if (fechaNacimiento > hoy) {
+        Toast.fire({ icon: "warning", title: "La fecha de nacimiento no puede ser mayor a hoy." });
+        return;
+    }
+
+    $("#btnGuardarPer").prop("disabled", true);
+
+    const objeto = {
+        IdPersona: 0,
+        NroCi: $("#txtNroCi").val().trim(),
+        Nombres: $("#txtNombres").val().trim(),
+        Apellidos: $("#txtApellidos").val().trim(),
+        Sexo: $("#cboSexo").val(),
+        FechaNacimientoStr: fechaNacimientoStr,
+        Celular: $("#txtCelular").val().trim(),
+        Direccion: $("#txtDireccion").val().trim()
+    };
+
+    $("#modalPersona").find("div.modal-content").LoadingOverlay("show");
+
+    $.ajax({
+        url: "Personas.aspx/GuardarOrEditPersona",
+        type: "POST",
+        contentType: "application/json; charset=utf-8",
+        dataType: "json",
+        data: JSON.stringify({ objeto: objeto })
+    }).done(function (resp) {
+        resp = resp.d || {};
+        Toast.fire({ icon: resp.Valor || "info", title: resp.Mensaje || "Proceso finalizado." });
+
+        if (resp.Estado) {
+            $("#modalPersona").modal("hide");
+        }
+    }).fail(function (xhr) {
+        console.error(xhr);
+        Toast.fire({ icon: "error", title: "Ocurrió un error al guardar la persona." });
+    }).always(function () {
+        $("#btnGuardarPer").prop("disabled", false);
+        $("#modalPersona").find("div.modal-content").LoadingOverlay("hide");
+    });
+
+});
+
 // fin del script de gestión de permisos
