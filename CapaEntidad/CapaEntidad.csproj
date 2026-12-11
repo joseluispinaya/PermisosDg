@@ -41,6 +41,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DTOs\DtoAlertaPersona.cs" />
     <Compile Include="DTOs\DtoAuditoriaPermiso.cs" />
     <Compile Include="DTOs\DtoCambiarPasswordUsuario.cs" />
     <Compile Include="DTOs\DtoControlAcceso.cs" />

@@ -84,6 +84,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="AccesoDenegado.aspx" />
+    <Content Include="AlertasPersona.aspx" />
     <Content Include="assets\css\all.min.css" />
     <Content Include="assets\css\app.css" />
     <Content Include="assets\css\auth.css" />
@@ -163,6 +164,7 @@
     <Content Include="InformePermisos.aspx" />
     <Content Include="Inicio.aspx" />
     <Content Include="js\AlertasGlobal.js" />
+    <Content Include="js\AlertasPersona.js" />
     <Content Include="js\Buscador.js" />
     <Content Include="js\ControlAcceso.js" />
     <Content Include="js\ControlPermisos.js" />
@@ -192,6 +194,13 @@
     </Compile>
     <Compile Include="AccesoDenegado.aspx.designer.cs">
       <DependentUpon>AccesoDenegado.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AlertasPersona.aspx.cs">
+      <DependentUpon>AlertasPersona.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AlertasPersona.aspx.designer.cs">
+      <DependentUpon>AlertasPersona.aspx</DependentUpon>
     </Compile>
     <Compile Include="Buscador.aspx.cs">
       <DependentUpon>Buscador.aspx</DependentUpon>

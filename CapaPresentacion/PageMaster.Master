@@ -21,9 +21,9 @@
     <link href="assets/plugins/select2/select2.min.css" rel="stylesheet" />
 
     <!-- Template CSS -->
-    <link href="assets/css/app.css?v=<%= DateTime.Now.ToString("yyyyMMddHHmmss") %>" rel="stylesheet" />
+    <link href="assets/css/app.css?v=2.0.1" rel="stylesheet">
+    <%--<link href="assets/css/app.css?v=<%= DateTime.Now.ToString("yyyyMMddHHmmss") %>" rel="stylesheet" />--%>
     <link href="assets/css/loadingzero.css" rel="stylesheet" />
-    <%--<link href="assets/css/app.css" rel="stylesheet" />--%>
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
 </head>
@@ -195,6 +195,13 @@
                         </a>
                     </li>
 
+                    <li class="nav-item menu-adminRol d-none">
+                        <a href="AlertasPersona.aspx" class="nav-link text-white-50 d-flex align-items-center gap-2">
+                            <i class="fas fa-user fa-fw"></i>
+                            <span>Reporte de Alerta</span>
+                        </a>
+                    </li>
+
                     <li class="nav-item">
                         <a href="Buscador.aspx" class="nav-link text-white-50 d-flex align-items-center gap-2">
                             <i class="fas fa-search fa-fw"></i>
@@ -217,12 +224,12 @@
                                         <span>Informe Permiso</span>
                                     </a>
                                 </li>
-                                <li class="nav-item">
+                                <%--<li class="nav-item">
                                     <a href="#" class="nav-link d-flex align-items-center gap-2">
                                         <i class="far fa-circle fa-xs me-1"></i>
                                         <span>Atenciones</span>
                                     </a>
-                                </li>
+                                </li>--%>
                             </ul>
                         </div>
                     </li>
@@ -252,11 +259,12 @@
     <script src="assets/plugins/select2/es.min.js"></script>
 
     <!-- Template JS -->
-    <script src="assets/js/app.js?v=<%= DateTime.Now.ToString("yyyyMMddHHmmss") %>" type="text/javascript"></script>
-    <%--<script src="assets/js/app.js"></script>--%>
-    <%--<script src="js/AlertasGlobal.js"></script>--%>
-    <script src="js/AlertasGlobal.js?v=<%= DateTime.Now.ToString("yyyyMMddHHmmss") %>" type="text/javascript"></script>
-    <script src="js/MasterPage.js?v=<%= DateTime.Now.ToString("yyyyMMddHHmmss") %>" type="text/javascript"></script>
+    <%--<script src="assets/js/app.js?v=<%= DateTime.Now.ToString("yyyyMMddHHmmss") %>" type="text/javascript"></script>--%>
+    <script src="assets/js/app.js"></script>
+    <script src="js/AlertasGlobal.js"></script>
+    <%--<script src="js/AlertasGlobal.js?v=<%= DateTime.Now.ToString("yyyyMMddHHmmss") %>" type="text/javascript"></script>--%>
+    <%--<script src="js/MasterPage.js?v=<%= DateTime.Now.ToString("yyyyMMddHHmmss") %>" type="text/javascript"></script>--%>
+    <script src="js/MasterPage.js?v=1.0.2" type="text/javascript"></script>
     <asp:ContentPlaceHolder ID="footer" runat="server"></asp:ContentPlaceHolder>
 </body>
 

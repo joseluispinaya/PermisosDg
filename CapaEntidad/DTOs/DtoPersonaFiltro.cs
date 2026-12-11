@@ -11,6 +11,29 @@ namespace CapaEntidad.DTOs
         public string Sexo { get; set; }
         public DateTime? FechaNacimiento { get; set; }
         public string Celular { get; set; }
+        public bool Estado { get; set; }
+        public string MotivoAlerta { get; set; }
+        public int EdadNumero
+        {
+            get
+            {
+                if (!FechaNacimiento.HasValue)
+                {
+                    return 0;
+                }
+
+                DateTime hoy = DateTime.Today;
+                DateTime nacimiento = FechaNacimiento.Value.Date;
+                int edad = hoy.Year - nacimiento.Year;
+
+                if (nacimiento > hoy.AddYears(-edad))
+                {
+                    edad--;
+                }
+
+                return edad < 0 ? 0 : edad;
+            }
+        }
         public string Edad
         {
             get
@@ -20,13 +43,12 @@ namespace CapaEntidad.DTOs
                     return string.Empty;
                 }
 
-                int edad = DateTime.Today.Year - FechaNacimiento.Value.Year;
-                if (edad < 0)
+                if (EdadNumero < 1)
                 {
-                    edad = 0;
+                    return "Menor de 1 año";
                 }
 
-                return edad == 1 ? "1 año" : edad + " años";
+                return EdadNumero == 1 ? "1 año" : $"{EdadNumero} años";
             }
         }
     }

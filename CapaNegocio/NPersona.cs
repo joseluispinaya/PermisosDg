@@ -33,5 +33,12 @@ namespace CapaNegocio
 
         public Respuesta<EPersona> ObtenerPersonaPorCi(string nroCi)
             => DPersona.GetInstance().ObtenerPersonaPorCi(nroCi);
+
+        public Respuesta<bool> CambiarEstadoPersona(int idPersona, int idUsuario, bool estado, string detalle) 
+            => DPersona.GetInstance().CambiarEstadoPersona(idPersona, idUsuario, estado, detalle);
+
+        public Respuesta<List<DtoAlertaPersona>> ListarAlertasPorPersona(int idPersona)
+            => DPersona.GetInstance().ListarAlertasPorPersona(idPersona);
+
     }
 }

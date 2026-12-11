@@ -161,7 +161,9 @@ namespace CapaDatos
                                 FechaNacimiento = reader["FechaNacimiento"] == DBNull.Value
                                     ? (DateTime?)null
                                     : Convert.ToDateTime(reader["FechaNacimiento"]),
-                                Celular = reader["Celular"].ToString()
+                                Celular = reader["Celular"].ToString(),
+                                Estado = Convert.ToBoolean(reader["Estado"]),
+                                MotivoAlerta = reader["MotivoAlerta"].ToString()
                             });
                         }
                     }
@@ -272,5 +274,115 @@ namespace CapaDatos
                     };
             }
         }
+
+        public Respuesta<bool> CambiarEstadoPersona(int idPersona, int idUsuario, bool estado, string detalle)
+        {
+            var respuesta = new Respuesta<bool>
+            {
+                Estado = false,
+                Valor = "error",
+                Mensaje = "No fue posible actualizar el estado de la persona.",
+                Data = false
+            };
+
+            try
+            {
+                using (SqlConnection con = ConexionBD.GetInstance().ConexionDB())
+                using (SqlCommand cmd = new SqlCommand("usp_CambiarEstadoPersona", con))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.Add("@IdPersona", SqlDbType.Int).Value = idPersona;
+                    cmd.Parameters.Add("@IdUsuario", SqlDbType.Int).Value = idUsuario;
+                    cmd.Parameters.Add("@Estado", SqlDbType.Bit).Value = estado;
+                    cmd.Parameters.Add("@Detalle", SqlDbType.NVarChar, 500).Value = detalle.Trim();
+
+                    var paramResultado = new SqlParameter("@Resultado", SqlDbType.Bit)
+                    {
+                        Direction = ParameterDirection.Output
+                    };
+                    var paramMensaje = new SqlParameter("@Mensaje", SqlDbType.NVarChar, 250)
+                    {
+                        Direction = ParameterDirection.Output
+                    };
+
+                    cmd.Parameters.Add(paramResultado);
+                    cmd.Parameters.Add(paramMensaje);
+
+                    con.Open();
+                    cmd.ExecuteNonQuery();
+
+                    bool resultado = paramResultado.Value != DBNull.Value && Convert.ToBoolean(paramResultado.Value);
+                    string mensaje = paramMensaje.Value != DBNull.Value ? paramMensaje.Value.ToString() : string.Empty;
+
+                    respuesta.Estado = resultado;
+                    respuesta.Data = resultado;
+                    respuesta.Valor = resultado ? "success" : "warning";
+                    respuesta.Mensaje = !string.IsNullOrWhiteSpace(mensaje)
+                        ? mensaje
+                        : (resultado ? "Estado actualizado correctamente." : "No se pudo completar la operación.");
+                }
+            }
+            catch (Exception ex)
+            {
+                respuesta.Estado = false;
+                respuesta.Data = false;
+                respuesta.Valor = "error";
+                respuesta.Mensaje = "Error en base de datos: " + ex.Message;
+            }
+
+            return respuesta;
+        }
+
+        public Respuesta<List<DtoAlertaPersona>> ListarAlertasPorPersona(int idPersona)
+        {
+            var respuesta = new Respuesta<List<DtoAlertaPersona>>
+            {
+                Estado = false,
+                Valor = "error",
+                Mensaje = "No fue posible obtener el historial de alertas.",
+                Data = new List<DtoAlertaPersona>()
+            };
+
+            try
+            {
+                using (SqlConnection con = ConexionBD.GetInstance().ConexionDB())
+                using (SqlCommand cmd = new SqlCommand("usp_ListarAlertasPorPersona", con))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.Add("@IdPersona", SqlDbType.Int).Value = idPersona;
+
+                    con.Open();
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            respuesta.Data.Add(new DtoAlertaPersona
+                            {
+                                IdAlerta = Convert.ToInt32(reader["IdAlerta"]),
+                                IdPersona = Convert.ToInt32(reader["IdPersona"]),
+                                IdUsuario = Convert.ToInt32(reader["IdUsuario"]),
+                                Usuario = reader["Usuario"].ToString(),
+                                EstadoAplicado = Convert.ToBoolean(reader["EstadoAplicado"]),
+                                Detalle = reader["Detalle"].ToString(),
+                                FechaHora = Convert.ToDateTime(reader["FechaHora"])
+                            });
+                        }
+                    }
+                }
+
+                respuesta.Estado = true;
+                respuesta.Valor = "success";
+                respuesta.Mensaje = "Historial de alertas obtenido correctamente.";
+            }
+            catch (Exception ex)
+            {
+                respuesta.Data = new List<DtoAlertaPersona>();
+                respuesta.Mensaje = "Error en base de datos: " + ex.Message;
+            }
+
+            return respuesta;
+        }
+
     }
 }

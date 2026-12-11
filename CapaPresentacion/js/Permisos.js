@@ -164,13 +164,15 @@ $(document).ready(function () {
                 return {
                     results: res.Data.map(p => ({
                         id: p.IdPersona,
-                        text: `${p.Apellidos} ${p.Nombres} (CI: ${p.NroCi})`,
+                        text: `${p.Apellidos} ${p.Nombres} (CI: ${p.NroCi})${p.Estado ? '' : ' [RESTRINGIDO]'}`,
                         nroCi: p.NroCi,
-                        nombreCompleto: `${p.Nombres} ${p.Apellidos}`
+                        nombreCompleto: `${p.Nombres} ${p.Apellidos}`,
+                        estado: p.Estado,
+                        motivoAlerta: p.MotivoAlerta || "Sin detalle especificado."
                     }))
                 };
             },
-            cache: true
+            cache: false
         }
     });
 
@@ -431,6 +433,37 @@ $(document).ready(function () {
 
         const persona = seleccion[0];
         const idPersona = parseInt(persona.id, 10);
+
+        // 1. Validar si la persona tiene restricción activa (Estado = 0 / false)
+        if (persona.estado === false) {
+            const motivoSeguro = $('<div>').text(persona.motivoAlerta).html();
+
+            Swal.fire({
+                icon: 'error',
+                title: 'Persona con Restricción Activa',
+                html: `
+                    <div class="text-start small">
+                        <p class="mb-2">No está permitido emitir permisos de viaje para:</p>
+                        <div class="border rounded-3 p-2 mb-3 bg-body-tertiary">
+                            <div class="fw-bold">${persona.nombreCompleto}</div>
+                            <div class="text-body-secondary">C.I.: ${persona.nroCi}</div>
+                        </div>
+                        <div class="alert alert-danger py-2 px-3 mb-0">
+                            <div class="fw-bold mb-1">
+                                <i class="fas fa-exclamation-triangle me-1"></i>Motivo de la Alerta:
+                            </div>
+                            <div>${motivoSeguro}</div>
+                        </div>
+                    </div>
+                `,
+                confirmButtonText: 'Entendido',
+                confirmButtonColor: '#dc3545',
+                allowOutsideClick: false
+            });
+
+            $('#cboPersona').val(null).trigger('change');
+            return;
+        }
 
         if (listaParticipantes.some(p => p.IdPersona === idPersona)) {
             alertaBasica('Duplicado', 'Esta persona ya fue agregada al permiso.', 'warning');
