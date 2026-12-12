@@ -46,13 +46,20 @@
     <Reference Include="BCrypt-Net-Next, Version=4.2.0.0, Culture=neutral, PublicKeyToken=1e11be04b6288443, processorArchitecture=MSIL">
       <HintPath>..\packages\BCrypt.Net-Next.4.2.0\lib\net48\BCrypt-Net-Next.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=11.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.11.0.1\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
     </Reference>
+    <Reference Include="System.IO.Pipelines, Version=11.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Pipelines.11.0.1\lib\net462\System.IO.Pipelines.dll</HintPath>
+    </Reference>
     <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
     </Reference>
+    <Reference Include="System.Net.Http" />
     <Reference Include="System.Numerics" />
     <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
@@ -60,6 +67,16 @@
     <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
     </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=11.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.11.0.1\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=11.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.11.0.1\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
@@ -85,6 +102,7 @@
   <ItemGroup>
     <Content Include="AccesoDenegado.aspx" />
     <Content Include="AlertasPersona.aspx" />
+    <Content Include="AsistenteVirtual.aspx" />
     <Content Include="assets\css\all.min.css" />
     <Content Include="assets\css\app.css" />
     <Content Include="assets\css\auth.css" />
@@ -95,6 +113,7 @@
     <None Include="assets\ejemplos-plantilla\ui-general.html" />
     <Content Include="assets\css\loadingzero.css" />
     <Content Include="assets\css\verificacion.css" />
+    <Content Include="assets\img\ai.png" />
     <Content Include="assets\img\dg-ag.png" />
     <Content Include="assets\img\dglogo.svg" />
     <Content Include="assets\img\favicon.ico" />
@@ -103,6 +122,7 @@
     <Content Include="assets\img\logo-zero.png" />
     <Content Include="assets\img\logoprue.svg" />
     <Content Include="assets\img\no-image.png" />
+    <Content Include="assets\img\user.png" />
     <Content Include="assets\img\user\user-1.jpg" />
     <Content Include="assets\img\user\user-2.jpg" />
     <Content Include="assets\img\user\user-3.jpg" />
@@ -160,14 +180,17 @@
     <Content Include="ControlAcceso.aspx" />
     <Content Include="ControlPermisos.aspx" />
     <Content Include="Default.aspx" />
+    <Content Include="Demunar.aspx" />
     <Content Include="FormularioPermiso.aspx" />
     <Content Include="InformePermisos.aspx" />
     <Content Include="Inicio.aspx" />
     <Content Include="js\AlertasGlobal.js" />
     <Content Include="js\AlertasPersona.js" />
+    <Content Include="js\AsistenteVirtual.js" />
     <Content Include="js\Buscador.js" />
     <Content Include="js\ControlAcceso.js" />
     <Content Include="js\ControlPermisos.js" />
+    <Content Include="js\Demunar.js" />
     <Content Include="js\FormularioPermiso.js" />
     <Content Include="js\InformePermisos.js" />
     <Content Include="js\Inicio.js" />
@@ -202,6 +225,14 @@
     <Compile Include="AlertasPersona.aspx.designer.cs">
       <DependentUpon>AlertasPersona.aspx</DependentUpon>
     </Compile>
+    <Compile Include="AsistenteIA.cs" />
+    <Compile Include="AsistenteVirtual.aspx.cs">
+      <DependentUpon>AsistenteVirtual.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AsistenteVirtual.aspx.designer.cs">
+      <DependentUpon>AsistenteVirtual.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Buscador.aspx.cs">
       <DependentUpon>Buscador.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -229,6 +260,13 @@
     </Compile>
     <Compile Include="Default.aspx.designer.cs">
       <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Demunar.aspx.cs">
+      <DependentUpon>Demunar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Demunar.aspx.designer.cs">
+      <DependentUpon>Demunar.aspx</DependentUpon>
     </Compile>
     <Compile Include="FormularioPermiso.aspx.cs">
       <DependentUpon>FormularioPermiso.aspx</DependentUpon>
@@ -374,5 +412,7 @@
       <ErrorText>Este proyecto hace referencia a los paquetes NuGet que faltan en este equipo. Use la restauración de paquetes NuGet para descargarlos. Para obtener más información, consulte http://go.microsoft.com/fwlink/?LinkID=322105. El archivo que falta es {0}.</ErrorText>
     </PropertyGroup>
     <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets'))" />
   </Target>
+  <Import Project="..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" />
 </Project>
